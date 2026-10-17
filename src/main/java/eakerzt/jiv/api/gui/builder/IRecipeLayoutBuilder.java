@@ -1,6 +1,7 @@
 package eakerzt.jiv.api.gui.builder;
 
 import eakerzt.jiv.api.gui.placement.IPlaceable;
+import eakerzt.jiv.api.gui.buttons.RecipeButtonDirection;
 import eakerzt.jiv.api.recipe.IFocusGroup;
 import eakerzt.jiv.api.recipe.RecipeIngredientRole;
 import eakerzt.jiv.api.recipe.category.IRecipeCategory;
@@ -105,13 +106,24 @@ public interface IRecipeLayoutBuilder {
 	IIngredientAcceptor<?> addInvisibleIngredients(RecipeIngredientRole recipeIngredientRole);
 
 	/**
-	 * Moves the recipe transfer button's position relative to the recipe layout.
+	 * Moves the anchor of the whole recipe-button group relative to the recipe layout.
+	 * This includes transfer, bookmark and plugin buttons; see {@link #setRecipeButtonDirection}.
 	 * By default, the recipe transfer button is at the bottom, to the right of the recipe.
 	 * If it doesn't fit there, you can use this to move it when you init the recipe layout.
 	 *
 	 * @since 9.3.0
 	 */
 	void moveRecipeTransferButton(int posX, int posY);
+
+	/**
+	 * Sets the growth direction of the whole recipe-button group, including transfer,
+	 * bookmark and plugin buttons. The default is {@link RecipeButtonDirection#UP}.
+	 * The anchor set by {@link #moveRecipeTransferButton(int, int)} is the rightmost
+	 * button for LEFT. Visible buttons keep their logical left-to-right order, and
+	 * a hidden transfer button does not move the bookmark away from the right edge.
+	 * Horizontal groups do not wrap; reserve room for all visible buttons.
+	 */
+	void setRecipeButtonDirection(RecipeButtonDirection direction);
 
 	/**
 	 * Adds a shapeless icon to the top right of the recipe,

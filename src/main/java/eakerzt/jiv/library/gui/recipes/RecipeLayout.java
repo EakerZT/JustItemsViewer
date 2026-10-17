@@ -1,6 +1,7 @@
 package eakerzt.jiv.library.gui.recipes;
 
 import eakerzt.jiv.api.gui.IRecipeLayoutDrawable;
+import eakerzt.jiv.api.gui.buttons.RecipeButtonDirection;
 import eakerzt.jiv.api.gui.drawable.IDrawable;
 import eakerzt.jiv.api.gui.drawable.IDrawableAnimated;
 import eakerzt.jiv.api.gui.drawable.IDrawableStatic;
@@ -86,6 +87,7 @@ public class RecipeLayout<R> implements IRecipeLayoutDrawable<R>, IRecipeExtrasB
 	private final IScalableDrawable recipeBackground;
 	private final int recipeBorderPadding;
 	private final ImmutableRect2i recipeTransferButtonArea;
+	private final RecipeButtonLayout recipeButtonLayout;
 	private final @Nullable ShapelessIcon shapelessIcon;
 	private final RecipeLayoutInputHandler<R> inputHandler;
 	private boolean extrasCreated = false;
@@ -127,6 +129,23 @@ public class RecipeLayout<R> implements IRecipeLayoutDrawable<R>, IRecipeExtrasB
 		CycleTicker cycleTicker,
 		IFocusGroup focuses
 	) {
+		this(recipeCategory, recipeCategoryDecorators, recipe, recipeBackground, recipeBorderPadding,
+			shapelessIcon, recipeTransferButtonPos, RecipeButtonDirection.UP, slots, cycleTicker, focuses);
+	}
+
+	public RecipeLayout(
+		IRecipeCategory<R> recipeCategory,
+		Collection<IRecipeCategoryDecorator<R>> recipeCategoryDecorators,
+		R recipe,
+		IScalableDrawable recipeBackground,
+		int recipeBorderPadding,
+		@Nullable ShapelessIcon shapelessIcon,
+		ImmutablePoint2i recipeTransferButtonPos,
+		RecipeButtonDirection recipeButtonDirection,
+		List<RecipeSlot> slots,
+		CycleTicker cycleTicker,
+		IFocusGroup focuses
+	) {
 		this.recipeCategory = recipeCategory;
 		this.recipeCategoryDecorators = recipeCategoryDecorators;
 		this.slottedWidgets = new ArrayList<>();
@@ -151,6 +170,8 @@ public class RecipeLayout<R> implements IRecipeLayoutDrawable<R>, IRecipeExtrasB
 			RECIPE_BUTTON_SIZE,
 			RECIPE_BUTTON_SIZE
 		);
+		this.recipeButtonLayout = new RecipeButtonLayout(recipeTransferButtonArea, recipeButtonDirection,
+			recipeCategory.getHeight() + recipeBorderPadding * 2);
 
 		this.recipe = recipe;
 		this.recipeBackground = recipeBackground;
@@ -344,18 +365,12 @@ public class RecipeLayout<R> implements IRecipeLayoutDrawable<R>, IRecipeExtrasB
 
 	@Override
 	public Rect2i getSideButtonArea(int buttonIndex) {
-		Rect2i buttonArea = recipeTransferButtonArea.toMutable();
-		if (buttonIndex > 0) {
-			int maxRows = (getRectWithBorder().getHeight() + RECIPE_BUTTON_SPACING) / (buttonArea.getHeight() + RECIPE_BUTTON_SPACING);
-			int xIndex = buttonIndex / maxRows;
-			int yIndex = buttonIndex % maxRows;
-			int xOffset = xIndex * (buttonArea.getWidth() + RECIPE_BUTTON_SPACING);
-			int yOffset = yIndex * (buttonArea.getHeight() + RECIPE_BUTTON_SPACING);
+		return recipeButtonLayout.getArea(buttonIndex);
+	}
 
-			buttonArea.setX(buttonArea.getX() + xOffset);
-			buttonArea.setY(buttonArea.getY() - yOffset);
-		}
-		return buttonArea;
+	@Override
+	public Rect2i getSideButtonArea(int buttonIndex, int visibleButtonCount) {
+		return recipeButtonLayout.getArea(buttonIndex, visibleButtonCount);
 	}
 
 	@Override

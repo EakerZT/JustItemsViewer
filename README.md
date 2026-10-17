@@ -14,6 +14,8 @@ Release notes: [0.0.1-alpha-5](CHANGELOG.md). Maven Central: [0.0.1-alpha-5](htt
 
 ## Features
 
+For self-hosted prerelease publishing and dependency configuration, see the [Maven publishing guide](SELF-HOSTED-MAVEN.md) (Chinese).
+
 - **Item browsing and search**: Browse items in a sidebar and filter by name, mod, or tag.
 - **Recipes and uses**: See how to make an item and which recipes use it.
 - **Item and recipe bookmarks**: Save items, fluids, or selected recipe outputs; organize workspaces and subgroups, reorder with live drag previews, and choose substitute ingredients.

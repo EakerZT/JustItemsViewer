@@ -2,6 +2,11 @@
 
 [English README](README.md) | [中文 README](README-zh-CN.md)
 
+## Unreleased
+
+- Add recipe-button direction API (`UP`, `DOWN`, `LEFT`, `RIGHT`), preserving the default upward layout. Left-growing rows retain transfer/bookmark order and right alignment when transfer is hidden. Include left overflow in width calculations.
+- 新增配方按钮排列方向 API，默认向上兼容旧布局；向左横排保持“转移、收藏”的顺序，转移隐藏时收藏保持右对齐，并正确计算左侧占用范围。
+
 ## 0.0.1-alpha-5 — 2026-10-13
 
 ### English

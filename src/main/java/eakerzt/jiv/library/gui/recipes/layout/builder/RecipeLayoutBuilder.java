@@ -1,6 +1,7 @@
 package eakerzt.jiv.library.gui.recipes.layout.builder;
 
 import eakerzt.jiv.api.gui.IRecipeLayoutDrawable;
+import eakerzt.jiv.api.gui.buttons.RecipeButtonDirection;
 import eakerzt.jiv.api.gui.builder.IIngredientAcceptor;
 import eakerzt.jiv.api.gui.builder.IRecipeLayoutBuilder;
 import eakerzt.jiv.api.gui.builder.IRecipeSlotBuilder;
@@ -54,6 +55,7 @@ public class RecipeLayoutBuilder<T> implements IRecipeLayoutBuilder {
 	private int shapelessY = -1;
 	private int recipeTransferX = -1;
 	private int recipeTransferY = -1;
+	private RecipeButtonDirection recipeButtonDirection = RecipeButtonDirection.UP;
 	private int nextSlotIndex = 0;
 
 	public RecipeLayoutBuilder(IRecipeCategory<T> recipeCategory, T recipe, IIngredientManagerInternal ingredientManager, ContextMap contextMap) {
@@ -93,6 +95,11 @@ public class RecipeLayoutBuilder<T> implements IRecipeLayoutBuilder {
 	public void moveRecipeTransferButton(int posX, int posY) {
 		this.recipeTransferX = posX;
 		this.recipeTransferY = posY;
+	}
+
+	@Override
+	public void setRecipeButtonDirection(RecipeButtonDirection direction) {
+		this.recipeButtonDirection = java.util.Objects.requireNonNull(direction, "direction");
 	}
 
 	@Override
@@ -217,6 +224,7 @@ public class RecipeLayoutBuilder<T> implements IRecipeLayoutBuilder {
 			recipeBorderPadding,
 			shapelessIcon,
 			recipeTransferButtonPosition,
+			recipeButtonDirection,
 			sortSlots(slots),
 			cycleTicker,
 			focuses

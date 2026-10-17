@@ -103,7 +103,7 @@ public interface IRecipeLayoutDrawable<R> {
 	 * @since 11.5.0
 	 */
 	default Rect2i getRecipeTransferButtonArea() {
-		return getSideButtonArea(0);
+		return getSideButtonArea(0, 2);
 	}
 
 	/**
@@ -111,15 +111,27 @@ public interface IRecipeLayoutDrawable<R> {
 	 * @since 19.1.0
 	 */
 	default Rect2i getRecipeBookmarkButtonArea() {
-		return getSideButtonArea(1);
+		return getSideButtonArea(1, 2);
 	}
 
 	/**
 	 * Get the position of an extra button area, relative to the recipe layout drawable.
 	 * These buttons are used for recipe transfer, bookmarking recipes, etc.
+	 * This overload addresses spatial positions starting at the anchor. To locate an
+	 * actual visible button in logical order, use {@link #getSideButtonArea(int, int)}.
 	 * @since 27.1.0
 	 */
 	Rect2i getSideButtonArea(int buttonIndex);
+
+	/**
+	 * Gets the area for a visible button in logical order, given the total number
+	 * of visible buttons. Unlike the spatial-index overload, this can preserve
+	 * left-to-right ordering for a group that grows left from its rightmost anchor.
+	 * Hidden buttons are not included in either argument.
+	 */
+	default Rect2i getSideButtonArea(int buttonIndex, int visibleButtonCount) {
+		return getSideButtonArea(buttonIndex);
+	}
 
 	/**
 	 * Get a view of the recipe slots for this recipe layout.

@@ -14,6 +14,10 @@ version = propertyValue("modVersion")
 val minecraftVersion = propertyValue("minecraftVersion")
 val modId = propertyValue("modId")
 val javaVersion = propertyValue("modJavaVersion").toInt()
+val publishTarget = providers.gradleProperty("publishTarget").orElse("central").get()
+require(publishTarget in setOf("central", "eaker")) {
+    "publishTarget must be 'central' or 'eaker'."
+}
 
 base {
     archivesName.set("$modId-$minecraftVersion-neoforge")
@@ -30,8 +34,10 @@ java {
 
 mavenPublishing {
     coordinates(group.toString(), "$modId-$minecraftVersion-neoforge", version.toString())
-    publishToMavenCentral(automaticRelease = false)
-    signAllPublications()
+    if (publishTarget == "central") {
+        publishToMavenCentral(automaticRelease = false)
+        signAllPublications()
+    }
 
     pom {
         name.set(propertyValue("modName"))
@@ -56,6 +62,26 @@ mavenPublishing {
             connection.set("scm:git:https://github.com/EakerZT/JustItemsViewer.git")
             developerConnection.set("scm:git:ssh://git@github.com/EakerZT/JustItemsViewer.git")
         }
+    }
+}
+
+if (publishTarget == "eaker") {
+    publishing {
+        repositories {
+            maven {
+                name = "Eaker"
+                url = uri(providers.gradleProperty("eakerRepositoryUrl")
+                    .orElse("https://maven.eaker.xyz/releases").get())
+                // Local HTTP is supported for publishing through an encrypted SSH tunnel.
+                isAllowInsecureProtocol = url.scheme == "http" && url.host in setOf("127.0.0.1", "localhost")
+                credentials(PasswordCredentials::class)
+            }
+        }
+    }
+    tasks.register("publishToEaker") {
+        group = "publishing"
+        description = "Publishes JIV to the self-hosted Eaker Maven repository."
+        dependsOn("publishAllPublicationsToEakerRepository")
     }
 }
 

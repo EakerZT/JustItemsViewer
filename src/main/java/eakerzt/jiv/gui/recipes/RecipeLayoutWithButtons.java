@@ -84,9 +84,9 @@ public final class RecipeLayoutWithButtons<R> implements IRecipeLayoutWithButton
 		}
 	}
 
-	private ImmutableRect2i getAbsoluteButtonArea(int buttonIndex) {
+	private ImmutableRect2i getAbsoluteButtonArea(int buttonIndex, int visibleButtonCount) {
 		Rect2i recipeLayoutRect = recipeLayout.getRect();
-		Rect2i buttonArea = recipeLayout.getSideButtonArea(buttonIndex);
+		Rect2i buttonArea = recipeLayout.getSideButtonArea(buttonIndex, visibleButtonCount);
 		return new ImmutableRect2i(
 			buttonArea.getX() + recipeLayoutRect.getX(),
 			buttonArea.getY() + recipeLayoutRect.getY(),
@@ -99,15 +99,24 @@ public final class RecipeLayoutWithButtons<R> implements IRecipeLayoutWithButton
 	public void updateBounds(int recipeXOffset, int recipeYOffset) {
 		Rect2i rectWithBorder = recipeLayout.getRectWithBorder();
 		Rect2i rect = recipeLayout.getRect();
+		ImmutableRect2i relativeBounds = getRelativeBounds(recipeLayout, visibleButtonCount());
 		recipeLayout.setPosition(
-			recipeXOffset - rectWithBorder.getX() + rect.getX(),
+			recipeXOffset - relativeBounds.getX(),
 			recipeYOffset - rectWithBorder.getY() + rect.getY()
 		);
+		updateButtonBounds();
+	}
 
+	private int visibleButtonCount() {
+		return (int) buttons.stream().filter(IconButton::isVisible).count();
+	}
+
+	private void updateButtonBounds() {
+		int count = visibleButtonCount();
 		int i = 0;
 		for (IconButton button : buttons) {
 			if (button.isVisible()) {
-				ImmutableRect2i buttonArea = getAbsoluteButtonArea(i);
+				ImmutableRect2i buttonArea = getAbsoluteButtonArea(i, count);
 				if (buttonArea.getWidth() * buttonArea.getHeight() > 0) {
 					button.updateBounds(buttonArea);
 				}
@@ -118,22 +127,21 @@ public final class RecipeLayoutWithButtons<R> implements IRecipeLayoutWithButton
 
 	@Override
 	public int totalWidth() {
-		Rect2i area = recipeLayout.getRect();
-		Rect2i areaWithBorder = recipeLayout.getRectWithBorder();
-		int leftBorderWidth = area.getX() - areaWithBorder.getX();
-		int rightAreaWidth = areaWithBorder.getWidth() - leftBorderWidth;
+		return getRelativeBounds(recipeLayout, visibleButtonCount()).getWidth();
+	}
 
-		int i = 0;
-		for (IconButton button : buttons) {
-			if (button.isVisible()) {
-				Rect2i buttonArea = recipeLayout.getSideButtonArea(i);
-				int buttonRight = buttonArea.getX() + buttonArea.getWidth();
-				rightAreaWidth = Math.max(buttonRight, rightAreaWidth);
-				i++;
-			}
+	/** Includes left-growing buttons so measurement and screen placement agree. */
+	static ImmutableRect2i getRelativeBounds(IRecipeLayoutDrawable<?> layout, int visibleCount) {
+		Rect2i recipe = layout.getRect();
+		Rect2i border = layout.getRectWithBorder();
+		int left = border.getX() - recipe.getX();
+		int right = left + border.getWidth();
+		for (int i = 0; i < visibleCount; i++) {
+			Rect2i button = layout.getSideButtonArea(i, visibleCount);
+			left = Math.min(left, button.getX());
+			right = Math.max(right, button.getX() + button.getWidth());
 		}
-
-		return leftBorderWidth + rightAreaWidth;
+		return new ImmutableRect2i(left, border.getY() - recipe.getY(), right - left, border.getHeight());
 	}
 
 	@Override
@@ -153,6 +161,7 @@ public final class RecipeLayoutWithButtons<R> implements IRecipeLayoutWithButton
 		for (IconButton button : buttons) {
 			button.tick();
 		}
+		updateButtonBounds();
 	}
 
 	@Override

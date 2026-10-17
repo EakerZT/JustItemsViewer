@@ -22,6 +22,11 @@ import java.util.Objects;
  * but doesn't bother building real slots or anything else for drawing on screen.
  */
 public class IngredientSupplierBuilder implements IRecipeLayoutBuilder {
+	@Override
+	public void setRecipeButtonDirection(eakerzt.jiv.api.gui.buttons.RecipeButtonDirection direction) {
+		java.util.Objects.requireNonNull(direction, "direction");
+		// Ingredient indexing deliberately ignores presentation settings.
+	}
 	private final IIngredientManagerInternal ingredientManager;
 	private final ContextMap contextMap;
 	private final Map<RecipeIngredientRole, List<IngredientSlotBuilder>> ingredientSlotBuilders;

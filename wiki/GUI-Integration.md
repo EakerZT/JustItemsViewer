@@ -4,6 +4,21 @@
 
 所有 GUI 注册都放在插件的 `registerGuiHandlers(IGuiHandlerRegistration registration)` 中。这里的 `MachineScreen` 表示自己模组的界面类，示例片段需要按自己的字段和坐标调整。
 
+## 配方侧边按钮排列
+
+在分类的 `setRecipe` 中设置整个按钮组的方向与锚点：
+
+```java
+builder.setRecipeButtonDirection(RecipeButtonDirection.LEFT);
+builder.moveRecipeTransferButton(155, 90);
+```
+
+`RecipeButtonDirection` 位于 `eakerzt.jiv.api.gui.buttons`，支持 `UP`、`DOWN`、`LEFT`、`RIGHT`，默认 `UP` 保留原有布局。按钮为 13×13，间距 2 个 GUI 像素；上述横排示例的转移按钮在 `(140,90)`、收藏按钮在 `(155,90)`。
+
+`LEFT` 的锚点是最右按钮的左上角，整个组向左扩展，但从左到右维持“转移、收藏、扩展按钮”的逻辑顺序。转移按钮隐藏时，收藏按钮留在 `(155,90)`。横排不自动换行，分类需预留足够空间；JIV 会计入向左伸出的宽度。`UP`／`DOWN` 按列排列，排满一列后向右换列，自定义锚点需为列内按钮预留高度。
+
+测量实际可见按钮时使用 `IRecipeLayoutDrawable.getSideButtonArea(visibleIndex, visibleCount)`；单参数方法按从锚点出发的空间序号定位，不包含可见数量和左右顺序调整。方向只影响显示布局，不会为未支持转移的容器自动启用配方转移。
+
 ## 点击进度条打开分类
 
 ```java
