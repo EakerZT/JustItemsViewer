@@ -155,7 +155,7 @@ public final class IngredientGridButtonNavigationLayout {
 		);
 		int maxRows = Math.min(
 			availableGridArea.height() / IngredientGridLayout.INGREDIENT_HEIGHT,
-			gridConfig.maxRows().get()
+			gridConfig.getRowLimit()
 		);
 		if (maxColumns < gridConfig.getMinColumns() || maxRows < gridConfig.getMinRows()) {
 			return initialLayout;

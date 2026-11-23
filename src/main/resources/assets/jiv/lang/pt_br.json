@@ -201,8 +201,6 @@
 
   "jiv.config.client.ingredientList": "Lista de ingredientes",
   "jiv.config.client.ingredientList.description": "Opções da lista de ingredientes (lado direito da tela).",
-  "jiv.config.client.ingredientList.maxRows": "Máximo de linhas",
-  "jiv.config.client.ingredientList.maxRows.description": "Número máximo de linhas exibidas.",
   "jiv.config.client.ingredientList.maxColumns": "Máximo de colunas",
   "jiv.config.client.ingredientList.maxColumns.description": "Número máximo de colunas exibidas.",
   "jiv.config.client.ingredientList.horizontalAlignment": "Alinhamento horizontal",
@@ -216,8 +214,6 @@
 
   "jiv.config.client.bookmarkList": "Lista de favoritos",
   "jiv.config.client.bookmarkList.description": "Opções da lista de favoritos (lado esquerdo da tela).",
-  "jiv.config.client.bookmarkList.maxRows": "Máximo de linhas",
-  "jiv.config.client.bookmarkList.maxRows.description": "Número máximo de linhas exibidas.",
   "jiv.config.client.bookmarkList.maxColumns": "Máximo de colunas",
   "jiv.config.client.bookmarkList.maxColumns.description": "Número máximo de colunas exibidas.",
   "jiv.config.client.bookmarkList.horizontalAlignment": "Alinhamento horizontal",

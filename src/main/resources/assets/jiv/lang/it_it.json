@@ -197,8 +197,6 @@
 
   "jiv.config.client.ingredientList": "Lista Ingredienti",
   "jiv.config.client.ingredientList.description": "Impostazioni correlate alla Lista Ingredienti",
-  "jiv.config.client.ingredientList.maxRows": "Righe Massime",
-  "jiv.config.client.ingredientList.maxRows.description": "Numero massimo di righe mostrate.",
   "jiv.config.client.ingredientList.maxColumns": "Colonne Massime",
   "jiv.config.client.ingredientList.maxColumns.description": "Numero massimo di colonne mostrate.",
   "jiv.config.client.ingredientList.horizontalAlignment": "Allineamento orizzontale",
@@ -214,8 +212,6 @@
 
   "jiv.config.client.bookmarkList": "Lista Segnalibri",
   "jiv.config.client.bookmarkList.description": "Impostzioni correlate alla lista segnalibri, cioè la lista degli ingredienti salvati con essi",
-  "jiv.config.client.bookmarkList.maxRows": "Righe Massime",
-  "jiv.config.client.bookmarkList.maxRows.description": "Numero massimo di righe mostrate.",
   "jiv.config.client.bookmarkList.maxColumns": "Colonne Massime",
   "jiv.config.client.bookmarkList.maxColumns.description": "Numero massimo di colonne mostrate.",
   "jiv.config.client.bookmarkList.horizontalAlignment": "Allineamento orizzontale",

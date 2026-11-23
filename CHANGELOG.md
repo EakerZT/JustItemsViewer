@@ -2,7 +2,16 @@
 
 [English README](README.md) | [中文 README](README-zh-CN.md)
 
-## Unreleased
+## 0.0.1-alpha-7 — 2026-11-23
+
+Published to Eaker Maven; anonymous downloads and SHA-256/SHA-1 checksums verified.
+已发布至 Eaker Maven，并完成匿名下载及 SHA-256／SHA-1 校验。
+
+- Remove maximum-row settings from the ingredient and bookmark sidebars; use the available screen height. Legacy sidebar row limits are ignored.
+- 移除物品栏与书签栏的最大行数设置，按可用屏幕高度展示；旧配置中的行数限制不再生效。
+
+- Fix recipe bookmark pagination beside GUI exclusions: use each row’s rendered, unblocked capacity for row breaks and page boundaries, preserving the first available cell on continuation rows. Skip rows with fewer than two usable cells and hide the overlay when none remain. Keep the configured navigation mode and sidebar width unchanged.
+- 修复 GUI 避让导致配方收藏逐行偏移：按每页各行实际可用格数计算换行与分页，续行空出第一个可用格；不足两格的行跳过，整页无合格行时隐藏书签栏。保留导航设置与栏宽。
 
 - Add recipe-button direction API (`UP`, `DOWN`, `LEFT`, `RIGHT`), preserving the default upward layout. Left-growing rows retain transfer/bookmark order and right alignment when transfer is hidden. Include left overflow in width calculations.
 - 新增配方按钮排列方向 API，默认向上兼容旧布局；向左横排保持“转移、收藏”的顺序，转移隐藏时收藏保持右对齐，并正确计算左侧占用范围。

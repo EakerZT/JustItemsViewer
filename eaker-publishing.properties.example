@@ -1,0 +1,8 @@
+# Append to your user-level ~/.gradle/gradle.properties, outside this repository.
+# Keep the Central and GPG settings alongside these entries.
+EakerUsername=jiv-publisher
+EakerPassword=REPLACE_WITH_REPOSILITE_TOKEN
+# Optional; defaults to the public HTTPS endpoint:
+# eakerRepositoryUrl=https://maven.eaker.xyz/releases
+# Publish: ./gradlew publishToEaker -PpublishTarget=eaker
+# Central: ./gradlew publishToMavenCentral -PpublishTarget=central

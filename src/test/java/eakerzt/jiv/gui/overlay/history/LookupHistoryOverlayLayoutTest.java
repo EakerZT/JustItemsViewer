@@ -297,8 +297,8 @@ public class LookupHistoryOverlayLayoutTest {
 		}
 
 		@Override
-		public IConfigValue<Integer> maxRows() {
-			return maxRows;
+		public int getRowLimit() {
+			return maxRows.get();
 		}
 
 		@Override

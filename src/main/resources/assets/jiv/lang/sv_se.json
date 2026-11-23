@@ -201,8 +201,6 @@
 
   "jiv.config.client.ingredientList": "Ingredienslista",
   "jiv.config.client.ingredientList.description": "Konfigurationsalternativ som relaterar till ingredienslistan (listan över ingredienser på höger sida av skärmen)",
-  "jiv.config.client.ingredientList.maxRows": "Max antal rader",
-  "jiv.config.client.ingredientList.maxRows.description": "Maximalt antal rader som visas.",
   "jiv.config.client.ingredientList.maxColumns": "Max antal kolunmer",
   "jiv.config.client.ingredientList.maxColumns.description": "Max antal kolumner som visas.",
   "jiv.config.client.ingredientList.horizontalAlignment": "Horisontal justering",
@@ -218,8 +216,6 @@
 
   "jiv.config.client.bookmarkList": "Bokmärkeslista",
   "jiv.config.client.bookmarkList.description": "Konfigurationsalternativ som relaterar till bokmärkeslistan (listan över bokmärkta ingredienser på vänster sida av skärmen)",
-  "jiv.config.client.bookmarkList.maxRows": "Max antal rader",
-  "jiv.config.client.bookmarkList.maxRows.description": "Max antal rader som visas.",
   "jiv.config.client.bookmarkList.maxColumns": "Max antal kolumner",
   "jiv.config.client.bookmarkList.maxColumns.description": "Max antal kolumner som visas.",
   "jiv.config.client.bookmarkList.horizontalAlignment": "Horisontal justering",

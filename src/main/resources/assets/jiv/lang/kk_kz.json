@@ -199,8 +199,6 @@
 
   "jiv.config.client.ingredientList": "Ингредиент тізімі",
   "jiv.config.client.ingredientList.description": "Ингредиент тізіміне байланысты баптаулар (экранның оң жағындағы ингредиенттер тізімі)",
-  "jiv.config.client.ingredientList.maxRows": "Макс. жолдар",
-  "jiv.config.client.ingredientList.maxRows.description": "Көрсетілетін жолдардың максималды саны.",
   "jiv.config.client.ingredientList.maxColumns": "Макс. бағандар",
   "jiv.config.client.ingredientList.maxColumns.description": "Көрсетілетін бағандардың максималды саны.",
   "jiv.config.client.ingredientList.horizontalAlignment": "Көлденең туралау",
@@ -214,8 +212,6 @@
 
   "jiv.config.client.bookmarkList": "Бетбелгі тізімі",
   "jiv.config.client.bookmarkList.description": "Бетбелгі тізіміне байланысты баптаулар (экранның сол жағындағы бетбелгіленген ингредиенттер тізімі)",
-  "jiv.config.client.bookmarkList.maxRows": "Макс. жолдар",
-  "jiv.config.client.bookmarkList.maxRows.description": "Көрсетілетін жолдардың максималды саны.",
   "jiv.config.client.bookmarkList.maxColumns": "Макс. бағандар",
   "jiv.config.client.bookmarkList.maxColumns.description": "Көрсетілетін бағандардың максималды саны.",
   "jiv.config.client.bookmarkList.horizontalAlignment": "Көлденең туралау",

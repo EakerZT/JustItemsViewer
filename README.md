@@ -8,9 +8,9 @@ Just Items Viewer (**JIV**) is an item and recipe viewer for **Minecraft 26.1.2 
 
 | Minecraft | Mod Loader | Current Version |
 | --- | --- | --- |
-| 26.1.2 | NeoForge | 0.0.1-alpha-5 |
+| 26.1.2 | NeoForge | 0.0.1-alpha-7 |
 
-Release notes: [0.0.1-alpha-5](CHANGELOG.md). Maven Central: [0.0.1-alpha-5](https://central.sonatype.com/artifact/io.github.eakerzt/jiv-26.1.2-neoforge/0.0.1-alpha-5).
+Release notes: [0.0.1-alpha-7](CHANGELOG.md). Maven repository: [Eaker Maven](https://maven.eaker.xyz/releases). The alpha-7 artifacts are published and download-verified.
 
 ## Features
 
@@ -30,7 +30,7 @@ For self-hosted prerelease publishing and dependency configuration, see the [Mav
 ## Installation
 
 1. Install **Minecraft 26.1.2** with **NeoForge 26.1.2.99 or a newer NeoForge release for Minecraft 26.1.2**.
-2. Place `jiv-26.1.2-neoforge-0.0.1-alpha-5.jar` in your game instance's `mods` folder.
+2. Place `jiv-26.1.2-neoforge-0.0.1-alpha-7.jar` in your game instance's `mods` folder.
 3. Launch the game and open your inventory.
 
 Settings and search are included. **No separate MezzConfig, MezzConfigGUI, or search library installation is required.**

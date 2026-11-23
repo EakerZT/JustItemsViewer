@@ -39,6 +39,24 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class ClientConfigMigrationTest {
+    @Test
+    public void sidebarsUseAllAvailableRowsWithoutAHeightSetting(@TempDir Path tempDir) throws IOException {
+        var watcher = ConfigFileWatcherSettings.clientDefaults().withEnabled(false);
+        var manager = new ConfigManager("Automatic Sidebar Height", watcher, watcher);
+        Path file = tempDir.resolve("jiv-client.ini");
+        var sorting = manager.createInMemorySortingConfig(Comparator.<String>naturalOrder(), true);
+        var configs = new ClientConfigs(new ConfigSchemaBuilder("jiv", file, "jiv.config.client", manager), false, sorting);
+        for (var grid : List.of(configs.getIngredientListConfig(), configs.getBookmarkListConfig())) {
+            var available = new eakerzt.jiv.common.util.ImmutableRect2i(0, 0, 180, 40 * 18 + 7);
+            var size = eakerzt.jiv.gui.overlay.ingredients.IngredientGridLayout.calculateSize(grid, available);
+            assertEquals(40 * 18, size.height());
+            assertEquals(Integer.MAX_VALUE, grid.getRowLimit());
+        }
+        String saved = Files.readString(file);
+        assertFalse(saved.contains("jiv.config.client.ingredientList.maxRows"));
+        assertFalse(saved.contains("jiv.config.client.bookmarkList.maxRows"));
+    }
+
 	@Test
 	public void bookmarkAndHistoryVisibilityDefaultsAreSavedAndEditable(@TempDir Path tempDir) {
 		ConfigFileWatcherSettings watcher = ConfigFileWatcherSettings.clientDefaults().withEnabled(false);
@@ -215,7 +233,6 @@ public class ClientConfigMigrationTest {
 
 		assertGridConfig(
 			configs.getIngredientListConfig(),
-			12,
 			7,
 			HorizontalAlignment.LEFT,
 			VerticalAlignment.BOTTOM,
@@ -225,7 +242,6 @@ public class ClientConfigMigrationTest {
 		);
 		assertGridConfig(
 			configs.getBookmarkListConfig(),
-			13,
 			6,
 			HorizontalAlignment.RIGHT,
 			VerticalAlignment.CENTER,
@@ -282,7 +298,6 @@ public class ClientConfigMigrationTest {
 
 	private static void assertGridConfig(
 		IIngredientGridConfig config,
-		int maxRows,
 		int maxColumns,
 		HorizontalAlignment horizontalAlignment,
 		VerticalAlignment verticalAlignment,
@@ -290,7 +305,7 @@ public class ClientConfigMigrationTest {
 		IngredientGridLayoutMode layoutMode,
 		IngredientGridNavigationMode navigationMode
 	) {
-		assertEquals(maxRows, config.maxRows().get());
+		assertEquals(Integer.MAX_VALUE, config.getRowLimit()); // Legacy sidebar maxRows is ignored.
 		assertEquals(maxColumns, config.maxColumns().get());
 		assertEquals(horizontalAlignment, config.horizontalAlignment().get());
 		assertEquals(verticalAlignment, config.verticalAlignment().get());

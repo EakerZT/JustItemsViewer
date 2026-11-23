@@ -8,22 +8,23 @@
 
 ## 1. 添加开发依赖
 
-JIV **0.0.1-alpha-5** 已发布到 [Maven Central](https://central.sonatype.com/artifact/io.github.eakerzt/jiv-26.1.2-neoforge/0.0.1-alpha-5)。Maven 坐标为：
+JIV **0.0.1-alpha-7** 已发布到 [Eaker Maven](https://maven.eaker.xyz/releases)。Maven 坐标为：
 
 ```text
-io.github.eakerzt:jiv-26.1.2-neoforge:0.0.1-alpha-5
+io.github.eakerzt:jiv-26.1.2-neoforge:0.0.1-alpha-7
 ```
 
-在使用 NeoForge ModDevGradle 的模组工程中添加以下依赖，即可从 Maven Central 获取：
+在使用 NeoForge ModDevGradle 的模组工程中添加以下依赖，即可从 Eaker Maven 获取：
 
 ```kotlin
 repositories {
     mavenCentral()
+    maven { url = uri("https://maven.eaker.xyz/releases") }
 }
 
 dependencies {
-    compileOnly("io.github.eakerzt:jiv-26.1.2-neoforge:0.0.1-alpha-5")
-    runtimeOnly("io.github.eakerzt:jiv-26.1.2-neoforge:0.0.1-alpha-5")
+    compileOnly("io.github.eakerzt:jiv-26.1.2-neoforge:0.0.1-alpha-7")
+    runtimeOnly("io.github.eakerzt:jiv-26.1.2-neoforge:0.0.1-alpha-7")
 }
 ```
 
@@ -37,12 +38,12 @@ dependencies {
 .\gradlew.bat build
 ```
 
-将 `build/libs/jiv-26.1.2-neoforge-0.0.1-alpha-5.jar` 复制到自己的模组工程 `libs/` 目录，再使用：
+将 `build/libs/jiv-26.1.2-neoforge-0.0.1-alpha-7.jar` 复制到自己的模组工程 `libs/` 目录，再使用：
 
 ```kotlin
 dependencies {
-    compileOnly(files("libs/jiv-26.1.2-neoforge-0.0.1-alpha-5.jar"))
-    runtimeOnly(files("libs/jiv-26.1.2-neoforge-0.0.1-alpha-5.jar"))
+    compileOnly(files("libs/jiv-26.1.2-neoforge-0.0.1-alpha-7.jar"))
+    runtimeOnly(files("libs/jiv-26.1.2-neoforge-0.0.1-alpha-7.jar"))
 }
 ```
 

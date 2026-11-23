@@ -206,8 +206,6 @@
   "jiv.config.client.search.searchIngredientAliases.description": "除原料名称外，还搜索由插件添加的原料别名（替代名称）。",
   "jiv.config.client.ingredientList": "原料列表",
   "jiv.config.client.ingredientList.description": "与原料列表（屏幕右侧的原料列表）相关的配置选项",
-  "jiv.config.client.ingredientList.maxRows": "最大行数",
-  "jiv.config.client.ingredientList.maxRows.description": "显示的最大行数。",
 
   "jiv.config.client.ingredientList.maxColumns": "最大列数",
   "jiv.config.client.ingredientList.maxColumns.description": "显示的最大列数。",
@@ -221,8 +219,6 @@
   "jiv.config.client.ingredientList.drawBackground.description": "启用该项以在原料列表后绘制背景纹理。",
   "jiv.config.client.bookmarkList": "书签列表",
   "jiv.config.client.bookmarkList.description": "与书签列表（屏幕左侧的所收藏原料列表）相关的配置选项",
-  "jiv.config.client.bookmarkList.maxRows": "最大行数",
-  "jiv.config.client.bookmarkList.maxRows.description": "显示的最大行数。",
 
   "jiv.config.client.bookmarkList.maxColumns": "最大列数",
   "jiv.config.client.bookmarkList.maxColumns.description": "显示的最大列数。",

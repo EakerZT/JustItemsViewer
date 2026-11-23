@@ -192,8 +192,6 @@
 
   "jiv.config.client.ingredientList": "物列",
   "jiv.config.client.ingredientList.description": "物列之配置。",
-  "jiv.config.client.ingredientList.maxRows": "極大行",
-  "jiv.config.client.ingredientList.maxRows.description": "可顯行之極大者。",
   "jiv.config.client.ingredientList.maxColumns": "極大列",
   "jiv.config.client.ingredientList.maxColumns.description": "可顯列之極大者。",
   "jiv.config.client.ingredientList.horizontalAlignment": "水平齊",
@@ -207,8 +205,6 @@
 
   "jiv.config.client.bookmarkList": "書籤列",
   "jiv.config.client.bookmarkList.description": "書籤列之配置",
-  "jiv.config.client.bookmarkList.maxRows": "極大行",
-  "jiv.config.client.bookmarkList.maxRows.description": "可顯行之極大者。",
   "jiv.config.client.bookmarkList.maxColumns": "極大列",
   "jiv.config.client.bookmarkList.maxColumns.description": "可顯列之極大者。",
   "jiv.config.client.bookmarkList.horizontalAlignment": "水平齊",

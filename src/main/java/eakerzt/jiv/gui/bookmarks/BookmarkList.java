@@ -235,6 +235,8 @@ public class BookmarkList implements IIngredientGridSource, IBookmarkManager {
 	}
 
 	private int layoutColumns;
+	private List<Integer> layoutRows = List.of();
+	private BookmarkPageLayout pageLayout;
 	private List<IElement<?>> layout;
 	private final Map<IBookmark, BookmarkRecipeData> recipeData = new IdentityHashMap<>();
 	private final Map<Integer, RecipeChain.Result> calculations = new HashMap<>();
@@ -480,7 +482,7 @@ public class BookmarkList implements IIngredientGridSource, IBookmarkManager {
 						if (!output
 								&& group.todo
 								&& layoutColumns > 1
-								&& cells.size() % layoutColumns == 0)
+								&& isRowStart(cells.size()))
 							cells.add(BookmarkCell.gap(groupId));
 						var ingredient = display.ingredient();
 						var key = BookmarkRecipeData.key(ingredient, ingredientManager);
@@ -533,14 +535,27 @@ public class BookmarkList implements IIngredientGridSource, IBookmarkManager {
 		return List.copyOf(cells);
 	}
 
+	private boolean isRowStart(int index) {
+		return pageLayout == null ? index % layoutColumns == 0 : pageLayout.isRowStart(index);
+	}
+
 	private void pad(List<IElement<?>> cells, int group) {
-		while (cells.size() % layoutColumns != 0) cells.add(BookmarkCell.gap(group));
+		int padding = pageLayout == null ? (layoutColumns - cells.size() % layoutColumns) % layoutColumns
+				: pageLayout.paddingToNextRow(cells.size());
+		for (int i = 0; i < padding; i++) cells.add(BookmarkCell.gap(group));
 	}
 
 	public void setLayoutColumns(int columns) {
+		setLayoutRows(columns, List.of());
+	}
+
+	/** Paged grids supply their actual unblocked row capacities; other views retain their layout. */
+	public void setLayoutRows(int columns, List<Integer> rows) {
 		columns = Math.max(1, columns);
-		if (layoutColumns != columns) {
+		if (layoutColumns != columns || !layoutRows.equals(rows)) {
 			layoutColumns = columns;
+			layoutRows = List.copyOf(rows);
+			pageLayout = rows.isEmpty() ? null : new BookmarkPageLayout(rows);
 			layout = null;
 		}
 	}

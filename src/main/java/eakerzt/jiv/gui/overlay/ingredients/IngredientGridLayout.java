@@ -24,7 +24,7 @@ public final class IngredientGridLayout {
 
 	public static ImmutableSize2i calculateSize(IIngredientGridConfig config, ImmutableRect2i availableArea) {
 		final int columns = Math.min(availableArea.getWidth() / INGREDIENT_WIDTH, config.maxColumns().get());
-		final int rows = Math.min(availableArea.getHeight() / INGREDIENT_HEIGHT, config.maxRows().get());
+		final int rows = Math.min(availableArea.getHeight() / INGREDIENT_HEIGHT, config.getRowLimit());
 		if (rows < config.getMinRows() || columns < config.getMinColumns()) {
 			return ImmutableSize2i.EMPTY;
 		}
@@ -59,6 +59,11 @@ public final class IngredientGridLayout {
 		@Nullable ImmutablePoint2i mouseExclusionPoint,
 		int smoothScrollRowPixelOffset
 	) {
+		return calculateSlots(area, exclusionAreas, mouseExclusionPoint, smoothScrollRowPixelOffset, 0);
+	}
+
+	public static List<SlotLayout> calculateSlots(ImmutableRect2i area, Set<ImmutableRect2i> exclusionAreas,
+			@Nullable ImmutablePoint2i mouseExclusionPoint, int smoothScrollRowPixelOffset, int minimumRowSlots) {
 		List<SlotLayout> slotLayouts = new ArrayList<>();
 		int rowPixelOffset = Math.clamp(smoothScrollRowPixelOffset, 0, INGREDIENT_HEIGHT - 1);
 		for (int y = area.getY() - rowPixelOffset; y < area.getY() + area.getHeight(); y += INGREDIENT_HEIGHT) {
@@ -70,7 +75,34 @@ public final class IngredientGridLayout {
 				));
 			}
 		}
+		if (minimumRowSlots > 0) {
+			for (int start = 0; start < slotLayouts.size();) {
+				int end = start, available = 0, y = slotLayouts.get(start).area().y();
+				while (end < slotLayouts.size() && slotLayouts.get(end).area().y() == y) {
+					if (!slotLayouts.get(end).blocked()) available++;
+					end++;
+				}
+				if (available < minimumRowSlots) for (int i = start; i < end; i++)
+					slotLayouts.set(i, new SlotLayout(slotLayouts.get(i).area(), true));
+				start = end;
+			}
+		}
 		return slotLayouts;
+	}
+
+	/** Capacities of rendered rows, in the same order that the renderer consumes elements. */
+	public static List<Integer> rowCapacities(List<SlotLayout> slots) {
+		List<Integer> rows = new ArrayList<>();
+		for (int start = 0; start < slots.size();) {
+			int end = start, available = 0, y = slots.get(start).area().y();
+			while (end < slots.size() && slots.get(end).area().y() == y) {
+				if (!slots.get(end).blocked()) available++;
+				end++;
+			}
+			if (available > 0) rows.add(available);
+			start = end;
+		}
+		return List.copyOf(rows);
 	}
 
 	private static boolean isSlotBlocked(

@@ -201,8 +201,6 @@
 
   "jiv.config.client.ingredientList": "アイテムリスト",
   "jiv.config.client.ingredientList.description": "アイテムリスト（画面右側のリスト）に関する設定。",
-  "jiv.config.client.ingredientList.maxRows": "最大行数",
-  "jiv.config.client.ingredientList.maxRows.description": "表示される行の最大数。",
   "jiv.config.client.ingredientList.maxColumns": "最大列数",
   "jiv.config.client.ingredientList.maxColumns.description": "表示される列の最大数。",
   "jiv.config.client.ingredientList.horizontalAlignment": "水平方向の配置",
@@ -216,8 +214,6 @@
 
   "jiv.config.client.bookmarkList": "ブックマークリスト",
   "jiv.config.client.bookmarkList.description": "ブックマークリスト（画面左側のリスト）に関する設定。",
-  "jiv.config.client.bookmarkList.maxRows": "最大行数",
-  "jiv.config.client.bookmarkList.maxRows.description": "表示される行の最大数。",
   "jiv.config.client.bookmarkList.maxColumns": "最大列数",
   "jiv.config.client.bookmarkList.maxColumns.description": "表示される列の最大数。",
   "jiv.config.client.bookmarkList.horizontalAlignment": "水平方向の配置",

@@ -8,9 +8,9 @@ Just Items Viewer（**JIV**）是一款面向 **Minecraft 26.1.2 / NeoForge** �
 
 | Minecraft | 模组加载器 | 当前版本 |
 | --- | --- | --- |
-| 26.1.2 | NeoForge | 0.0.1-alpha-5 |
+| 26.1.2 | NeoForge | 0.0.1-alpha-7 |
 
-更新说明：[0.0.1-alpha-5](CHANGELOG.md)。Maven Central：[0.0.1-alpha-5](https://central.sonatype.com/artifact/io.github.eakerzt/jiv-26.1.2-neoforge/0.0.1-alpha-5)。
+更新说明：[0.0.1-alpha-7](CHANGELOG.md)。发布仓库：[Eaker Maven](https://maven.eaker.xyz/releases)。alpha-7 已发布并完成下载校验。
 
 ## 功能
 
@@ -30,7 +30,7 @@ Just Items Viewer（**JIV**）是一款面向 **Minecraft 26.1.2 / NeoForge** �
 ## 安装
 
 1. 安装 **Minecraft 26.1.2** 和 **NeoForge 26.1.2.99 或兼容 Minecraft 26.1.2 的更新版本**。
-2. 将 `jiv-26.1.2-neoforge-0.0.1-alpha-5.jar` 放入游戏实例的 `mods` 文件夹。
+2. 将 `jiv-26.1.2-neoforge-0.0.1-alpha-7.jar` 放入游戏实例的 `mods` 文件夹。
 3. 启动游戏，打开背包。
 
 设置界面和搜索功能均已内置，**无需另行安装 MezzConfig、MezzConfigGUI 或搜索库**。

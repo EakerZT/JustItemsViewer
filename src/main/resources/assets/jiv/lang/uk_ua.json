@@ -200,8 +200,6 @@
 
   "jiv.config.client.ingredientList": "Список інгредієнтів",
   "jiv.config.client.ingredientList.description": "Налаштування, які стосуються списку інгредієнтів (список інгредієнтів у правій частині екрана).",
-  "jiv.config.client.ingredientList.maxRows": "Максимум рядків",
-  "jiv.config.client.ingredientList.maxRows.description": "Максимальна кількість показаних рядків.",
   "jiv.config.client.ingredientList.maxColumns": "Максимум стовпців",
   "jiv.config.client.ingredientList.maxColumns.description": "Максимальна кількість показаних стовпців.",
   "jiv.config.client.ingredientList.horizontalAlignment": "Горизонтальне вирівнювання",
@@ -215,8 +213,6 @@
 
   "jiv.config.client.bookmarkList": "Список закладок",
   "jiv.config.client.bookmarkList.description": "Налаштування, які стосуються списку закладок (список закладених інгредієнтів у лівій частині екрана)",
-  "jiv.config.client.bookmarkList.maxRows": "Максимум рядків",
-  "jiv.config.client.bookmarkList.maxRows.description": "Максимальна кількість показаних рядків.",
   "jiv.config.client.bookmarkList.maxColumns": "Максимум стовпців",
   "jiv.config.client.bookmarkList.maxColumns.description": "Максимальна кількість показаних стовпців.",
   "jiv.config.client.bookmarkList.horizontalAlignment": "Горизонтальне вирівнювання",

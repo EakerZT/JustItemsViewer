@@ -6,22 +6,23 @@ Integrate JIV with your NeoForge mod: recipes, ingredients, GUIs, transfer, sear
 
 为 NeoForge 模组接入 JIV：配方、原料、界面、配方转移、搜索、运行时操作与配置。
 
-**JIV 0.0.1-alpha-5 · Minecraft 26.1.2 · NeoForge 26.1.2.99 · Java 25**
+**JIV 0.0.1-alpha-7 · Minecraft 26.1.2 · NeoForge 26.1.2.99 · Java 25**
 
-## Maven Central / 获取依赖
+## Eaker Maven / 获取依赖
 
-JIV is published to [Maven Central](https://central.sonatype.com/artifact/io.github.eakerzt/jiv-26.1.2-neoforge/0.0.1-alpha-5). Add the following dependencies to your NeoForge ModDevGradle project.
+JIV is published to [Eaker Maven](https://maven.eaker.xyz/releases). Add the following dependencies to your NeoForge ModDevGradle project.
 
-在 NeoForge ModDevGradle 工程中添加以下 Maven Central 依赖即可获取：
+在 NeoForge ModDevGradle 工程中添加以下 Eaker Maven 依赖即可获取：
 
 ```kotlin
 repositories {
     mavenCentral()
+    maven { url = uri("https://maven.eaker.xyz/releases") }
 }
 
 dependencies {
-    compileOnly("io.github.eakerzt:jiv-26.1.2-neoforge:0.0.1-alpha-5")
-    runtimeOnly("io.github.eakerzt:jiv-26.1.2-neoforge:0.0.1-alpha-5")
+    compileOnly("io.github.eakerzt:jiv-26.1.2-neoforge:0.0.1-alpha-7")
+    runtimeOnly("io.github.eakerzt:jiv-26.1.2-neoforge:0.0.1-alpha-7")
 }
 ```
 

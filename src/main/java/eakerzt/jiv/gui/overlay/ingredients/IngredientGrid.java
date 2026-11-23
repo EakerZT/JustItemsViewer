@@ -56,6 +56,8 @@ public class IngredientGrid implements IIngredientGrid {
 	private ImmutablePoint2i mouseExclusionPoint;
 	private ImmutableRect2i area = ImmutableRect2i.EMPTY;
 	private int visibleSlotCount = 0;
+	private int minimumRowSlots;
+	private List<IngredientGridLayout.SlotLayout> slotLayouts = List.of();
 	private int smoothScrollRowPixelOffset = 0;
 
 	public IngredientGrid(
@@ -107,16 +109,21 @@ public class IngredientGrid implements IIngredientGrid {
 		updateSlots(0);
 	}
 
+	public void setMinimumRowSlots(int minimum) { this.minimumRowSlots = minimum; }
+
+	public List<Integer> getRowCapacities() { return IngredientGridLayout.rowCapacities(slotLayouts); }
+
 	private void updateSlots(int smoothScrollRowPixelOffset) {
 		this.smoothScrollRowPixelOffset = smoothScrollRowPixelOffset;
 		this.ingredientListRenderer.clear();
 
-		List<IngredientGridLayout.SlotLayout> slotLayouts = IngredientGridLayout.calculateSlots(
+		this.slotLayouts = IngredientGridLayout.calculateSlots(
 			this.area,
 			this.guiExclusionAreas,
 			this.mouseExclusionPoint,
-			smoothScrollRowPixelOffset
+			smoothScrollRowPixelOffset, minimumRowSlots
 		);
+		if (minimumRowSlots > 0) visibleSlotCount = (int) slotLayouts.stream().filter(slot -> !slot.blocked()).count();
 		for (IngredientGridLayout.SlotLayout slotLayout : slotLayouts) {
 			ImmutableRect2i slotArea = slotLayout.area();
 			IngredientListSlot ingredientListSlot = new IngredientListSlot(

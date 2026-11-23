@@ -200,8 +200,6 @@
 
   "jiv.config.client.ingredientList": "Listahan ng Sangkap",
   "jiv.config.client.ingredientList.description": "Mga opsyon sa konpigurasyon na may kaugnayan sa Listahan ng Sangkap (ang listahan ng mga sangkap sa kanang bahagi ng screen)",
-  "jiv.config.client.ingredientList.maxRows": "Pinakamataas na mga Hanay",
-  "jiv.config.client.ingredientList.maxRows.description": "Pinakamataas na bilang ng mga hanay na ipinapakita.",
   "jiv.config.client.ingredientList.maxColumns": "Pinakamataas na mga Kolum",
   "jiv.config.client.ingredientList.maxColumns.description": "Pinakamataas na bilang ng mga kolum na ipinapakita.",
   "jiv.config.client.ingredientList.horizontalAlignment": "Pahalang na Pagkakahanay",
@@ -215,8 +213,6 @@
 
   "jiv.config.client.bookmarkList": "Listahan ng Bookmark",
   "jiv.config.client.bookmarkList.description": "Mga opsyon sa konpigurasyon na may kaugnayan sa Listahan ng Bookmark (ang listahan ng mga naka-bookmark na sangkap sa kaliwang bahagi ng screen)",
-  "jiv.config.client.bookmarkList.maxRows": "Pinakamataas na mga Hanay",
-  "jiv.config.client.bookmarkList.maxRows.description": "Pinakamataas na bilang ng mga hanay na ipinapakita.",
   "jiv.config.client.bookmarkList.maxColumns": "Pinakamataas na mga Kolum",
   "jiv.config.client.bookmarkList.maxColumns.description": "Pinakamataas na bilang ng mga kolum na ipinapakita.",
   "jiv.config.client.bookmarkList.horizontalAlignment": "Pahalang na Pagkakahanay",

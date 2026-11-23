@@ -617,8 +617,8 @@ public class IngredientGridWithNavigationControllerTest {
 		}
 
 		@Override
-		public IConfigValue<Integer> maxRows() {
-			return value("maxRows", 16);
+		public int getRowLimit() {
+			return 16;
 		}
 
 		@Override

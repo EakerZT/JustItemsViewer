@@ -146,6 +146,7 @@ public class BookmarkOverlay implements IRecipeFocusSource, IBookmarkOverlay {
 		this.clientConfig = clientConfig;
 		this.bookmarkListConfig = bookmarkListConfig;
 		this.contents = contents;
+        this.contents.setRowLayout(bookmarkList::setLayoutRows);
 		var workspaceNavigation = new eakerzt.jiv.gui.bookmarks.BookmarkWorkspaceNavigation(bookmarkList, contents.getPageDelegate(), contents::updateLayoutToFirstPage);
 		this.contents.configureNavigation(workspaceNavigation, workspaceNavigation::label);
 		this.contents.setNavigationLeadingButton(new eakerzt.jiv.gui.elements.IconButton(new BookmarkModeButtonController(bookmarkList)));
@@ -193,7 +194,6 @@ public class BookmarkOverlay implements IRecipeFocusSource, IBookmarkOverlay {
 
 	private void addGridConfigListeners(IIngredientGridConfig gridConfig) {
 		Internal.registerRuntimeListenerRemoval(gridConfig.maxColumns().addListener(v -> markScreenPropertiesDirty()));
-		Internal.registerRuntimeListenerRemoval(gridConfig.maxRows().addListener(v -> markScreenPropertiesDirty()));
 		Internal.registerRuntimeListenerRemoval(gridConfig.drawBackground().addListener(v -> markScreenPropertiesDirty()));
 		Internal.registerRuntimeListenerRemoval(gridConfig.layoutMode().addListener(v -> markScreenPropertiesDirty()));
 		Internal.registerRuntimeListenerRemoval(gridConfig.navigationMode().addListener(v -> markScreenPropertiesDirty()));
@@ -247,7 +247,6 @@ public class BookmarkOverlay implements IRecipeFocusSource, IBookmarkOverlay {
 		}
 		IElement<?> pageAnchorElement = this.contents.getPageAnchorElement();
         this.contents.updateBounds(availableContentsArea.cropLeft(BookmarkGroupController.GUTTER), guiExclusionAreas, mouseExclusionArea);
-        this.bookmarkList.setLayoutColumns(this.contents.getIngredientGridArea().width() / IngredientGridLayout.INGREDIENT_WIDTH);
 		this.contents.updateLayoutKeepingPageAnchorVisible(pageAnchorElement);
 
 		historyArea.ifPresent(area -> {

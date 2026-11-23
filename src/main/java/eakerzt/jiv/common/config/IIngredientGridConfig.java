@@ -9,7 +9,8 @@ public interface IIngredientGridConfig {
 
 	int getMinColumns();
 
-	IConfigValue<Integer> maxRows();
+	/** Sidebars use all available rows. Bounded auxiliary grids may supply a smaller limit. */
+	default int getRowLimit() { return Integer.MAX_VALUE; }
 
 	int getMinRows();
 

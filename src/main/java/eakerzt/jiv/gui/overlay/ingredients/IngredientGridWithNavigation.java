@@ -27,6 +27,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
+import java.util.function.BiConsumer;
 import java.util.Set;
 import java.util.stream.Stream;
 
@@ -107,7 +108,6 @@ public class IngredientGridWithNavigation implements IIngredientListOverlayConte
 
 	private void addGridConfigListeners(IIngredientGridConfig gridConfig) {
 		Internal.registerRuntimeListenerRemoval(gridConfig.maxColumns().addListener(v -> markLayoutDirty()));
-		Internal.registerRuntimeListenerRemoval(gridConfig.maxRows().addListener(v -> markLayoutDirty()));
 		Internal.registerRuntimeListenerRemoval(gridConfig.drawBackground().addListener(v -> markLayoutDirty()));
 		Internal.registerRuntimeListenerRemoval(gridConfig.layoutMode().addListener(v -> markLayoutDirty()));
 		Internal.registerRuntimeListenerRemoval(gridConfig.navigationMode().addListener(v -> markLayoutDirty()));
@@ -115,6 +115,15 @@ public class IngredientGridWithNavigation implements IIngredientListOverlayConte
 		Internal.registerRuntimeListenerRemoval(gridConfig.verticalAlignment().addListener(v -> markLayoutDirty()));
 		Internal.registerRuntimeListenerRemoval(gridConfig.navigationVisibility().addListener(v -> markLayoutDirty()));
 	}
+
+    @Nullable
+    private BiConsumer<Integer, List<Integer>> rowLayoutChanged;
+
+    /** Opt in only row-padded sources; ordinary ingredient lists keep their per-slot layout. */
+    public void setRowLayout(BiConsumer<Integer, List<Integer>> listener) {
+        rowLayoutChanged = listener;
+        markLayoutDirty();
+    }
 
 	private boolean keepPositionOnRelayout;
 
@@ -223,7 +232,12 @@ public class IngredientGridWithNavigation implements IIngredientListOverlayConte
 			return;
 		}
 
+        boolean pagedRows = rowLayoutChanged != null && !gridConfig.navigationMode().get().usesScrollbar();
+        this.ingredientGrid.setMinimumRowSlots(pagedRows ? 2 : 0);
 		this.ingredientGrid.updateBounds(layout.ingredientGridArea(), guiExclusionAreas, mouseExclusionPoint);
+        if (rowLayoutChanged != null) rowLayoutChanged.accept(ingredientGrid.getColumnCount(),
+                pagedRows ? ingredientGrid.getRowCapacities() : List.of());
+        if (ingredientGrid.size() == 0) { clearLayout(); return; }
 		this.slotBackgroundArea = layout.slotBackgroundArea();
 		this.navigation.updateBounds(layout.navigationArea());
 		this.scrollbar.updateBounds(layout.scrollbarArea());
