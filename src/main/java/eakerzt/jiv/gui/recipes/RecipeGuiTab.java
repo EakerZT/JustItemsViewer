@@ -1,12 +1,10 @@
 package eakerzt.jiv.gui.recipes;
 
-import eakerzt.jiv.api.gui.drawable.IDrawable;
 import eakerzt.jiv.api.recipe.category.IRecipeCategory;
-import eakerzt.jiv.common.Internal;
 import eakerzt.jiv.common.gui.JivTooltip;
-import eakerzt.jiv.common.gui.textures.Textures;
 import eakerzt.jiv.common.input.IUserInputHandler;
 import eakerzt.jiv.common.util.ImmutableRect2i;
+import eakerzt.jiv.gui.elements.JivThemeRenderer;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 public abstract class RecipeGuiTab implements IUserInputHandler {
@@ -26,13 +24,19 @@ public abstract class RecipeGuiTab implements IUserInputHandler {
 	public abstract boolean isSelected(IRecipeCategory<?> selectedCategory);
 
 	public void draw(boolean selected, GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		Textures textures = Internal.getTextures();
-		IDrawable tab = textures.getTabUnselected();
-		if (selected) {
-			tab = textures.getTabSelected();
-		}
+		draw(selected, guiGraphics, mouseX, mouseY, ImmutableRect2i.EMPTY);
+	}
 
-		tab.draw(guiGraphics, area.x(), area.y());
+	public void draw(boolean selected, GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, ImmutableRect2i panelArea) {
+		JivThemeRenderer.drawTopTab(
+			guiGraphics,
+			selected,
+			area.x(),
+			area.y(),
+			area.width(),
+			area.height(),
+			panelArea
+		);
 	}
 
 	public abstract JivTooltip getTooltip();

@@ -3,12 +3,15 @@ package eakerzt.jiv.library.plugins.vanilla.stonecutting;
 import com.mojang.serialization.Codec;
 import eakerzt.jiv.api.constants.RecipeTypes;
 import eakerzt.jiv.api.gui.builder.IRecipeLayoutBuilder;
+import eakerzt.jiv.api.gui.builder.IRecipeUIContext;
+import eakerzt.jiv.api.gui.ingredient.IRecipeSlotDrawable;
 import eakerzt.jiv.api.gui.widgets.IRecipeExtrasBuilder;
 import eakerzt.jiv.api.helpers.ICodecHelper;
 import eakerzt.jiv.api.helpers.IGuiHelper;
 import eakerzt.jiv.api.recipe.IFocusGroup;
 import eakerzt.jiv.api.recipe.IRecipeManager;
 import eakerzt.jiv.api.recipe.category.AbstractRecipeCategory;
+import eakerzt.jiv.gui.recipes.JivRecipeUI;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -16,6 +19,12 @@ import net.minecraft.world.item.crafting.StonecutterRecipe;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.item.crafting.display.StonecutterRecipeDisplay;
 import net.minecraft.world.level.block.Blocks;
+import org.jspecify.annotations.Nullable;
+import xyz.eaker.etuilib.core.Align;
+import xyz.eaker.etuilib.core.UIElement;
+import xyz.eaker.etuilib.widget.UI;
+
+import java.util.List;
 
 public class StoneCuttingRecipeCategory extends AbstractRecipeCategory<RecipeHolder<StonecutterRecipe>> {
 	public static final int width = 82;
@@ -49,6 +58,21 @@ public class StoneCuttingRecipeCategory extends AbstractRecipeCategory<RecipeHol
 	@Override
 	public void createRecipeExtras(IRecipeExtrasBuilder builder, RecipeHolder<StonecutterRecipe> recipe, IFocusGroup focuses) {
 		builder.addRecipeArrowWidget().setPosition(26, 9);
+	}
+
+	@Override
+	public @Nullable UIElement buildRecipeUI(IRecipeUIContext ctx, RecipeHolder<StonecutterRecipe> recipe, IFocusGroup focuses) {
+		List<IRecipeSlotDrawable> allSlots = ctx.slots();
+		if (allSlots.size() < 2) {
+			return null;
+		}
+		return UI.row(r -> r.alignCross(Align.CENTER),
+			JivRecipeUI.slot(allSlots.get(0)),
+			UI.spacer(1),
+			JivRecipeUI.arrow(),
+			UI.spacer(1),
+			JivRecipeUI.outputSlot(allSlots.get(1))
+		).size(getWidth(), getHeight());
 	}
 
 	@Override

@@ -25,6 +25,10 @@ base {
 
 repositories {
     mavenCentral()
+    maven {
+        url = uri("https://maven.eaker.xyz/releases")
+        content { includeGroup("io.github.eakerzt") }
+    }
 }
 
 java {
@@ -118,6 +122,7 @@ sourceSets.main {
 
 dependencies {
     implementation("org.jetbrains:annotations:26.0.2")
+    implementation("io.github.eakerzt:etuilib-26.1.2-neoforge:0.1")
     testImplementation("org.junit.jupiter:junit-jupiter:${propertyValue("jUnitVersion")}")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
@@ -128,7 +133,12 @@ neoForge {
     validateAccessTransformers = true
     addModdingDependenciesTo(sourceSets.test.get())
     mods {
-        create(modId) { sourceSet(sourceSets.main.get()) }
+        create(modId) {
+            sourceSet(sourceSets.main.get())
+            if (providers.gradleProperty("recipeScreenshots").orNull == "true") {
+                sourceSet(sourceSets.test.get())
+            }
+        }
     }
     unitTest {
         enable()
@@ -138,6 +148,17 @@ neoForge {
         create("client") {
             client()
             gameDirectory = file("run/client")
+        }
+        if (providers.gradleProperty("recipeScreenshots").orNull == "true") {
+            create("recipeScreenshots") {
+                client()
+                sourceSet.set(sourceSets.test.get())
+                gameDirectory = file("run/recipe-screenshots")
+                systemProperty("jiv.recipeScreenshots", "true")
+                systemProperty("jiv.recipeScreenshots.output", layout.buildDirectory.dir("recipe-screenshots/baseline").get().asFile.absolutePath)
+                programArguments.addAll("--width", "1280", "--height", "720", "--quickPlaySingleplayer", "baseline")
+                disableIdeRun()
+            }
         }
         create("server") {
             server()

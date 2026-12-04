@@ -2,7 +2,7 @@ package eakerzt.jiv.config;
 
 import eakerzt.jiv.config.api.Configs;
 import eakerzt.jiv.config.gui.ConfigGui;
-import eakerzt.jiv.config.gui.MezzConfigScreenConfigs;
+import eakerzt.jiv.config.gui.EakerConfigScreenConfigs;
 import eakerzt.jiv.config.gui.config.ConfigGuiOptions;
 import eakerzt.jiv.config.gui.config.ConfigGuiOptionsPlugin;
 import eakerzt.jiv.config.gui.remote.RemoteConfigRequestChunkPayload;
@@ -43,7 +43,7 @@ class ConfigIntegrationTest {
 
         ConfigGuiOptions.register();
         var schemas = List.of(schema, ConfigGuiOptions.getSchema());
-        var screens = MezzConfigScreenConfigs.getConfigScreens(schemas);
+        var screens = EakerConfigScreenConfigs.getConfigScreens(schemas);
         assertEquals(1, screens.size());
         assertEquals("jiv", screens.getFirst().getModId());
         var categories = screens.getFirst().getSchema().getCategories().stream()

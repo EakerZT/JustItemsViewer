@@ -4,6 +4,8 @@ import eakerzt.jiv.api.constants.RecipeTypes;
 import eakerzt.jiv.api.constants.VanillaTypes;
 import eakerzt.jiv.api.gui.builder.IRecipeLayoutBuilder;
 import eakerzt.jiv.api.gui.builder.IRecipeSlotBuilder;
+import eakerzt.jiv.api.gui.builder.IRecipeUIContext;
+import eakerzt.jiv.api.gui.ingredient.IRecipeSlotDrawable;
 import eakerzt.jiv.api.gui.placement.HorizontalAlignment;
 import eakerzt.jiv.api.gui.widgets.IRecipeExtrasBuilder;
 import eakerzt.jiv.api.helpers.IGuiHelper;
@@ -13,11 +15,15 @@ import eakerzt.jiv.api.recipe.category.AbstractRecipeCategory;
 import eakerzt.jiv.api.recipe.vanilla.IJivGrindstoneRecipe;
 import eakerzt.jiv.common.gui.JivGuiColors;
 import eakerzt.jiv.common.gui.JivGuiColors.GuiColor;
+import eakerzt.jiv.gui.recipes.JivRecipeUI;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import org.jspecify.annotations.Nullable;
+import xyz.eaker.etuilib.core.Align;
+import xyz.eaker.etuilib.core.UIElement;
+import xyz.eaker.etuilib.widget.UI;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -99,6 +105,34 @@ public class GrindstoneRecipeCategory extends AbstractRecipeCategory<IJivGrindst
 				.setShadow(true)
 				.setTextAlignment(HorizontalAlignment.RIGHT);
 		}
+	}
+
+	@Override
+	public @Nullable UIElement buildRecipeUI(IRecipeUIContext ctx, IJivGrindstoneRecipe recipe, IFocusGroup focuses) {
+		List<IRecipeSlotDrawable> allSlots = ctx.slots();
+		if (allSlots.size() < 3) {
+			return null;
+		}
+		UIElement mainRow = UI.row(r -> r.alignCross(Align.CENTER),
+			UI.column(c -> c.gap(5),
+				JivRecipeUI.slot(allSlots.get(0)),
+				JivRecipeUI.slot(allSlots.get(1))),
+			UI.spacer(1),
+			JivRecipeUI.arrow(),
+			UI.spacer(1),
+			JivRecipeUI.outputSlot(allSlots.get(2))
+		).width(getWidth());
+
+		return UI.stack(s -> {
+			s.put(mainRow, Align.START, Align.START);
+			int maxXpReward = recipe.getMaxXpReward();
+			if (maxXpReward > 0) {
+				Component text = Component.translatable("gui.jiv.category.grindstone.experience", recipe.getMinXpReward(), maxXpReward);
+				s.put(UI.richLabel(text)
+					.color(() -> JivGuiColors.getColor(GuiColor.GRINDSTONE_EXPERIENCE_REWARD_TEXT))
+					.shadow(true), Align.END, Align.END);
+			}
+		}).size(getWidth(), getHeight());
 	}
 
 	@Override

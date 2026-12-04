@@ -4,6 +4,8 @@ import eakerzt.jiv.api.constants.RecipeTypes;
 import eakerzt.jiv.api.gui.builder.IIngredientAcceptor;
 import eakerzt.jiv.api.gui.builder.IRecipeLayoutBuilder;
 import eakerzt.jiv.api.gui.builder.IRecipeSlotBuilder;
+import eakerzt.jiv.api.gui.builder.IRecipeUIContext;
+import eakerzt.jiv.api.gui.ingredient.IRecipeSlotDrawable;
 import eakerzt.jiv.api.gui.widgets.IRecipeExtrasBuilder;
 import eakerzt.jiv.api.ingredients.ITypedIngredient;
 import eakerzt.jiv.api.recipe.IFocusGroup;
@@ -11,9 +13,15 @@ import eakerzt.jiv.api.recipe.RecipeIngredientRole;
 import eakerzt.jiv.api.recipe.category.AbstractRecipeCategory;
 import eakerzt.jiv.api.recipe.vanilla.IJivIngredientInfoRecipe;
 import eakerzt.jiv.common.gui.textures.Textures;
+import eakerzt.jiv.gui.recipes.JivRecipeUI;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
+import xyz.eaker.etuilib.core.Align;
+import xyz.eaker.etuilib.core.UIElement;
+import xyz.eaker.etuilib.widget.UI;
+
+import java.util.List;
 
 public class IngredientInfoRecipeCategory extends AbstractRecipeCategory<IJivIngredientInfoRecipe> {
 	private static final int recipeWidth = 170;
@@ -50,6 +58,18 @@ public class IngredientInfoRecipeCategory extends AbstractRecipeCategory<IJivIng
 		int height = recipeHeight - yPos;
 		builder.addScrollBoxWidget(recipeWidth, height, 0, yPos)
 			.setContents(recipe.getDescription());
+	}
+
+	@Override
+	public @Nullable UIElement buildRecipeUI(IRecipeUIContext ctx, IJivIngredientInfoRecipe recipe, IFocusGroup focuses) {
+		List<IRecipeSlotDrawable> allSlots = ctx.slots();
+		if (allSlots.isEmpty()) {
+			return null;
+		}
+		return UI.column(c -> c.gap(4).alignCross(Align.CENTER),
+			JivRecipeUI.slot(allSlots.getFirst()),
+			JivRecipeUI.scrollableText(recipe.getDescription(), recipeWidth, recipeHeight - 22)
+		).size(recipeWidth, recipeHeight);
 	}
 
 	@Override

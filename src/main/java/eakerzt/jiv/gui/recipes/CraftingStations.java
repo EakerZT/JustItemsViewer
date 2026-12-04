@@ -5,11 +5,9 @@ import eakerzt.jiv.api.gui.ingredient.IRecipeSlotDrawable;
 import eakerzt.jiv.api.gui.inputs.RecipeSlotUnderMouse;
 import eakerzt.jiv.api.helpers.IGuiHelper;
 import eakerzt.jiv.api.recipe.RecipeIngredientRole;
-import eakerzt.jiv.common.Internal;
-import eakerzt.jiv.common.gui.elements.ScalableDrawable;
-import eakerzt.jiv.common.gui.textures.Textures;
 import eakerzt.jiv.common.util.ImmutableRect2i;
 import eakerzt.jiv.common.util.MathUtil;
+import eakerzt.jiv.gui.elements.JivThemeRenderer;
 import eakerzt.jiv.gui.input.ClickableIngredientInternal;
 import eakerzt.jiv.gui.input.IClickableIngredientInternal;
 import eakerzt.jiv.gui.input.IDraggableIngredientInternal;
@@ -35,11 +33,9 @@ public class CraftingStations implements IRecipeFocusSource {
 	private static final int borderSize = 5;
 	private static final int overlapSize = 6;
 
-	private final ScalableDrawable backgroundTab;
-
 	private final List<IRecipeSlotDrawable> recipeSlots;
-	private final ScalableDrawable slotBackground;
 	private final IGuiHelper guiHelper;
+	private ImmutableRect2i panelArea = ImmutableRect2i.EMPTY;
 	private int left = 0;
 	private int top = 0;
 	private int width = 0;
@@ -48,9 +44,6 @@ public class CraftingStations implements IRecipeFocusSource {
 	public CraftingStations(IGuiHelper guiHelper) {
 		this.guiHelper = guiHelper;
 		recipeSlots = new ArrayList<>();
-		Textures textures = Internal.getTextures();
-		backgroundTab = textures.getCatalystTab();
-		slotBackground = textures.getRecipeCatalystSlotBackground();
 	}
 
 	public boolean isEmpty() {
@@ -67,6 +60,7 @@ public class CraftingStations implements IRecipeFocusSource {
 		ImmutableRect2i recipeArea,
 		ImmutableRect2i optionButtonsArea
 	) {
+		this.panelArea = recipeArea;
 		this.recipeSlots.clear();
 		Layout layout = calculateLayout(craftingStations.size(), recipeArea, optionButtonsArea);
 		left = layout.left();
@@ -138,8 +132,8 @@ public class CraftingStations implements IRecipeFocusSource {
 		if (ingredientCount > 0) {
 			int slotWidth = width - (2 * borderSize);
 			int slotHeight = height - (2 * borderSize);
-			backgroundTab.draw(guiGraphics, this.left, this.top, width, height);
-			slotBackground.draw(guiGraphics, this.left + borderSize, this.top + borderSize, slotWidth, slotHeight);
+			JivThemeRenderer.drawLeftEar(guiGraphics, this.left, this.top, width, height, this.panelArea);
+			JivThemeRenderer.drawSlotRecess(guiGraphics, this.left + borderSize, this.top + borderSize, slotWidth, slotHeight);
 
 			IRecipeSlotDrawable hovered = null;
 			for (IRecipeSlotDrawable recipeSlot : this.recipeSlots) {

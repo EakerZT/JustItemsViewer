@@ -98,6 +98,10 @@ public class RecipeGuiLayouts {
 		this.cachedInputHandler = null;
 	}
 
+	public List<IRecipeLayoutWithButtons<?>> getRecipeLayoutsWithButtons() {
+		return List.copyOf(this.recipeLayoutsWithButtons);
+	}
+
 	public Stream<IClickableIngredientInternal<?>> getIngredientUnderMouse(double mouseX, double mouseY) {
 		return this.recipeLayoutsWithButtons.stream()
 			.map(IRecipeLayoutWithButtons::getRecipeLayout)

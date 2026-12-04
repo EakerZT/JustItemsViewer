@@ -82,11 +82,11 @@ final class ConfigGuiPluginLoader {
 	static ConfigScreenFactoryRegistry createScreenFactoryRegistryFromInternalConfigs(
 		Collection<? extends ConfigScreenConfig> configScreens,
 		List<? extends IConfigGuiPlugin> plugins,
-		boolean includeAutomaticMezzConfigScreens
+		boolean includeAutomaticEakerConfigScreens
 	) {
 		List<ConfigScreenConfig> allConfigScreens = List.copyOf(configScreens);
-		if (includeAutomaticMezzConfigScreens) {
-			allConfigScreens = addAutomaticMezzConfigScreens(configScreens);
+		if (includeAutomaticEakerConfigScreens) {
+			allConfigScreens = addAutomaticEakerConfigScreens(configScreens);
 		}
 		Map<String, ConfigGuiRegistration> registrations = createConfigGuiRegistrations(allConfigScreens);
 		for (IConfigGuiPlugin plugin : plugins) {
@@ -101,8 +101,8 @@ final class ConfigGuiPluginLoader {
 		return new ConfigScreenFactoryRegistry(factories, entries, navigation);
 	}
 
-	private static List<ConfigScreenConfig> addAutomaticMezzConfigScreens(Collection<? extends ConfigScreenConfig> configScreens) {
-		return combineConfigScreens(configScreens, MezzConfigScreenConfigs.getActiveConfigScreens());
+	private static List<ConfigScreenConfig> addAutomaticEakerConfigScreens(Collection<? extends ConfigScreenConfig> configScreens) {
+		return combineConfigScreens(configScreens, EakerConfigScreenConfigs.getActiveConfigScreens());
 	}
 
 	static List<ConfigScreenConfig> combineConfigScreens(

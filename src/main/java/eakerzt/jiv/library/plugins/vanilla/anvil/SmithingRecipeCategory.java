@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import eakerzt.jiv.api.constants.RecipeTypes;
 import eakerzt.jiv.api.gui.builder.IRecipeLayoutBuilder;
 import eakerzt.jiv.api.gui.builder.IRecipeSlotBuilder;
+import eakerzt.jiv.api.gui.builder.IRecipeUIContext;
 import eakerzt.jiv.api.gui.ingredient.IRecipeSlotDrawable;
 import eakerzt.jiv.api.gui.widgets.IRecipeExtrasBuilder;
 import eakerzt.jiv.api.helpers.ICodecHelper;
@@ -14,10 +15,14 @@ import eakerzt.jiv.api.recipe.category.AbstractRecipeCategory;
 import eakerzt.jiv.api.recipe.category.extensions.vanilla.smithing.IExtendableSmithingRecipeCategory;
 import eakerzt.jiv.api.recipe.category.extensions.vanilla.smithing.ISmithingCategoryExtension;
 import eakerzt.jiv.common.util.ErrorUtil;
+import eakerzt.jiv.gui.recipes.JivRecipeUI;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.SmithingRecipe;
 import net.minecraft.world.level.block.Blocks;
 import org.jspecify.annotations.Nullable;
+import xyz.eaker.etuilib.core.Align;
+import xyz.eaker.etuilib.core.UIElement;
+import xyz.eaker.etuilib.widget.UI;
 
 import java.util.HashMap;
 import java.util.List;
@@ -88,6 +93,23 @@ public class SmithingRecipeCategory extends AbstractRecipeCategory<RecipeHolder<
 	@Override
 	public void createRecipeExtras(IRecipeExtrasBuilder builder, RecipeHolder<SmithingRecipe> recipe, IFocusGroup focuses) {
 		builder.addRecipeArrowWidget().setPosition(61, 6);
+	}
+
+	@Override
+	public @Nullable UIElement buildRecipeUI(IRecipeUIContext ctx, RecipeHolder<SmithingRecipe> recipe, IFocusGroup focuses) {
+		List<IRecipeSlotDrawable> allSlots = ctx.slots();
+		if (allSlots.size() < 4) {
+			return null;
+		}
+		return UI.row(r -> r.alignCross(Align.CENTER),
+			JivRecipeUI.slot(allSlots.get(0)),
+			JivRecipeUI.slot(allSlots.get(1)),
+			JivRecipeUI.slot(allSlots.get(2)),
+			UI.spacer(1),
+			JivRecipeUI.arrow(),
+			UI.spacer(1),
+			JivRecipeUI.slot(allSlots.get(3))
+		).size(getWidth(), getHeight());
 	}
 
 	@Override

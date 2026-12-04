@@ -1,6 +1,7 @@
 package eakerzt.jiv.library.plugins.jiv.tags;
 
 import eakerzt.jiv.api.gui.builder.IRecipeLayoutBuilder;
+import eakerzt.jiv.api.gui.builder.IRecipeUIContext;
 import eakerzt.jiv.api.gui.ingredient.IRecipeSlotDrawable;
 import eakerzt.jiv.api.gui.ingredient.IRecipeSlotDrawablesView;
 import eakerzt.jiv.api.gui.placement.HorizontalAlignment;
@@ -17,6 +18,7 @@ import eakerzt.jiv.common.gui.JivGuiColors;
 import eakerzt.jiv.common.gui.JivGuiColors.GuiColor;
 import eakerzt.jiv.common.platform.IPlatformRenderHelper;
 import eakerzt.jiv.common.platform.Services;
+import eakerzt.jiv.gui.recipes.JivRecipeUI;
 import eakerzt.jiv.library.util.ResourceLocationUtil;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
@@ -26,6 +28,10 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Items;
 import org.apache.commons.lang3.StringUtils;
+import org.jspecify.annotations.Nullable;
+import xyz.eaker.etuilib.core.Align;
+import xyz.eaker.etuilib.core.UIElement;
+import xyz.eaker.etuilib.widget.UI;
 
 import java.util.List;
 
@@ -89,6 +95,27 @@ public class TagInfoRecipeCategory<R extends ITagInfoRecipe, T extends IRecipeTy
 
 		IScrollGridWidget scrollGridWidget = builder.addScrollGridWidget(ingredientSlots, 7, 5);
 		scrollGridWidget.setPosition(0, 0, getWidth(), getHeight(), HorizontalAlignment.CENTER, VerticalAlignment.BOTTOM);
+	}
+
+	@Override
+	public @Nullable UIElement buildRecipeUI(IRecipeUIContext ctx, R recipe, IFocusGroup focuses) {
+		TagKey<?> tag = recipe.getTag();
+		IPlatformRenderHelper renderHelper = Services.PLATFORM.getRenderHelper();
+		Component tagName = renderHelper.getName(tag);
+		Component tagId = Component.literal(tag.location().toString())
+			.withStyle(style -> style.withColor(TextColor.fromRgb(JivGuiColors.getColor(GuiColor.TAG_INFORMATION_IDENTIFIER_TEXT) & 0xFFFFFF)));
+		List<IRecipeSlotDrawable> ingredientSlots = ctx.slots(RecipeIngredientRole.RENDER_ONLY);
+
+		return UI.column(c -> c.gap(2).alignCross(Align.CENTER),
+			UI.richLabel(tagName)
+				.color(() -> JivGuiColors.getColor(GuiColor.TAG_INFORMATION_TEXT))
+				.textAlign(Align.CENTER)
+				.width(WIDTH),
+			UI.richLabel(tagId)
+				.textAlign(Align.CENTER)
+				.width(WIDTH),
+			JivRecipeUI.scrollableSlotGrid(ingredientSlots, 7, 5)
+		).size(WIDTH, HEIGHT);
 	}
 
 	@Override

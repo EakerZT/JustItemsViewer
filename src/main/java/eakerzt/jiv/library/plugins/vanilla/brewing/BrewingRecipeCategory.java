@@ -3,9 +3,11 @@ package eakerzt.jiv.library.plugins.vanilla.brewing;
 import eakerzt.jiv.api.constants.RecipeTypes;
 import eakerzt.jiv.api.gui.ITickTimer;
 import eakerzt.jiv.api.gui.builder.IRecipeLayoutBuilder;
+import eakerzt.jiv.api.gui.builder.IRecipeUIContext;
 import eakerzt.jiv.api.gui.drawable.IDrawable;
 import eakerzt.jiv.api.gui.drawable.IDrawableAnimated;
 import eakerzt.jiv.api.gui.drawable.IDrawableStatic;
+import eakerzt.jiv.api.gui.ingredient.IRecipeSlotDrawable;
 import eakerzt.jiv.api.gui.ingredient.IRecipeSlotsView;
 import eakerzt.jiv.api.gui.widgets.IRecipeExtrasBuilder;
 import eakerzt.jiv.api.helpers.IGuiHelper;
@@ -16,12 +18,17 @@ import eakerzt.jiv.common.Internal;
 import eakerzt.jiv.common.gui.JivGuiColors;
 import eakerzt.jiv.common.gui.JivGuiColors.GuiColor;
 import eakerzt.jiv.common.gui.textures.Textures;
+import eakerzt.jiv.gui.recipes.JivRecipeUI;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.BrewingStandScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
+import org.jspecify.annotations.Nullable;
+import xyz.eaker.etuilib.core.UIElement;
+import xyz.eaker.etuilib.neoforge.GuiGraphicsCanvas;
+import xyz.eaker.etuilib.widget.UI;
 
 import java.util.List;
 
@@ -70,6 +77,37 @@ public class BrewingRecipeCategory extends AbstractRecipeCategory<IJivBrewingRec
 		builder.addText(steps, 42, 12)
 			.setPosition(70, 28)
 			.setColor(JivGuiColors.getColor(GuiColor.RECIPE_BREWING_STEPS_TEXT));
+	}
+
+	@Override
+	public @Nullable UIElement buildRecipeUI(IRecipeUIContext ctx, IJivBrewingRecipe recipe, IFocusGroup focuses) {
+		List<IRecipeSlotDrawable> allSlots = ctx.slots();
+		if (allSlots.size() < 5) {
+			return null;
+		}
+		int brewingSteps = recipe.getBrewingSteps();
+		String stepsStr = brewingSteps < Integer.MAX_VALUE ? Integer.toString(brewingSteps) : "?";
+		Component steps = Component.translatable("gui.jiv.category.brewing.steps", stepsStr);
+
+		UIElement bgCanvas = UI.canvas(getWidth(), getHeight(), (canvas, rect) -> {
+			if (canvas instanceof GuiGraphicsCanvas gg) {
+				background.draw(gg.raw(), rect.x(), rect.y() + 1);
+				blazeHeat.draw(gg.raw(), rect.x() + 5, rect.y() + 30);
+				bubbles.draw(gg.raw(), rect.x() + 9, rect.y() + 1);
+				arrow.draw(gg.raw(), rect.x() + 43, rect.y() + 3);
+			}
+		}).hitTestable(false);
+
+		return UI.absolute(abs -> {
+			abs.put(bgCanvas, 0, 0);
+			abs.put(JivRecipeUI.slot(allSlots.get(0)).showBackground(false), 0, 36);
+			abs.put(JivRecipeUI.slot(allSlots.get(1)).showBackground(false), 23, 43);
+			abs.put(JivRecipeUI.slot(allSlots.get(2)).showBackground(false), 46, 36);
+			abs.put(JivRecipeUI.slot(allSlots.get(3)).showBackground(false), 23, 2);
+			abs.put(JivRecipeUI.slot(allSlots.get(4)), 80, 2);
+			abs.put(UI.richLabel(steps)
+				.color(() -> JivGuiColors.getColor(GuiColor.RECIPE_BREWING_STEPS_TEXT)), 70, 28);
+		}).size(getWidth(), getHeight());
 	}
 
 	@Override

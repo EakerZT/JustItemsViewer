@@ -1,6 +1,7 @@
 package eakerzt.jiv.library.gui.recipes;
 
 import eakerzt.jiv.api.gui.IRecipeLayoutDrawable;
+import eakerzt.jiv.api.gui.builder.IRecipeUIContext;
 import eakerzt.jiv.api.gui.buttons.RecipeButtonDirection;
 import eakerzt.jiv.api.gui.drawable.IDrawable;
 import eakerzt.jiv.api.gui.drawable.IDrawableAnimated;
@@ -22,6 +23,7 @@ import eakerzt.jiv.api.gui.widgets.ISlottedRecipeWidget;
 import eakerzt.jiv.api.gui.widgets.ITextWidget;
 import eakerzt.jiv.api.ingredients.IIngredientType;
 import eakerzt.jiv.api.recipe.IFocusGroup;
+import eakerzt.jiv.api.recipe.RecipeIngredientRole;
 import eakerzt.jiv.api.recipe.category.IRecipeCategory;
 import eakerzt.jiv.api.recipe.category.extensions.IRecipeCategoryDecorator;
 import eakerzt.jiv.common.Internal;
@@ -53,6 +55,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jspecify.annotations.Nullable;
 import org.jetbrains.annotations.Unmodifiable;
+import xyz.eaker.etuilib.core.UIElement;
 
 import java.time.Duration;
 import java.util.ArrayList;
@@ -92,6 +95,8 @@ public class RecipeLayout<R> implements IRecipeLayoutDrawable<R>, IRecipeExtrasB
 	private final RecipeLayoutInputHandler<R> inputHandler;
 	private boolean extrasCreated = false;
 	private boolean displayedIngredientsUpdatePending;
+	private boolean declarativeUiResolved = false;
+	private @Nullable UIElement declarativeUi;
 
 	private ImmutableRect2i area;
 
@@ -190,6 +195,39 @@ public class RecipeLayout<R> implements IRecipeLayoutDrawable<R>, IRecipeExtrasB
 		}
 	}
 
+	public @Nullable UIElement getDeclarativeUI() {
+		if (!declarativeUiResolved) {
+			declarativeUiResolved = true;
+			IRecipeUIContext ctx = new IRecipeUIContext() {
+				@Override
+				public List<IRecipeSlotDrawable> slots() {
+					return Collections.unmodifiableList(slots);
+				}
+
+				@Override
+				public List<IRecipeSlotDrawable> slots(RecipeIngredientRole role) {
+					return slots.stream().filter(s -> s.getRole() == role).toList();
+				}
+
+				@Override
+				public Optional<IRecipeSlotDrawable> slotByName(String slotName) {
+					return slots.stream().filter(s -> s.getSlotName().map(slotName::equals).orElse(false)).findFirst();
+				}
+
+				@Override
+				public boolean isShapeless() {
+					return shapelessIcon != null;
+				}
+			};
+			declarativeUi = recipeCategory.buildRecipeUI(ctx, recipe, focuses);
+		}
+		return declarativeUi;
+	}
+
+	public int getBorderPadding() {
+		return recipeBorderPadding;
+	}
+
 	@Override
 	public void addScreenExtension(eakerzt.jiv.api.gui.widgets.IRecipeScreenExtension extension) {
 		this.screenExtensions.add(java.util.Objects.requireNonNull(extension));
@@ -208,6 +246,9 @@ public class RecipeLayout<R> implements IRecipeLayoutDrawable<R>, IRecipeExtrasB
 
 	@Override
 	public void drawRecipe(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+		if (getDeclarativeUI() != null) {
+			return;
+		}
 		ensureRecipeExtrasAreCreated();
 
 		recipeBackground.draw(guiGraphics, getRectWithBorder());
@@ -303,7 +344,7 @@ public class RecipeLayout<R> implements IRecipeLayoutDrawable<R>, IRecipeExtrasB
 				area.height()
 			);
 
-			if (tooltip.isEmpty() && shapelessIcon != null) {
+			if (tooltip.isEmpty() && shapelessIcon != null && getDeclarativeUI() == null) {
 				if (shapelessIcon.isMouseOver(recipeMouseX, recipeMouseY)) {
 					shapelessIcon.addTooltip(tooltip);
 				}

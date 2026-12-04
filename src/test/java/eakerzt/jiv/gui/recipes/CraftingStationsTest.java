@@ -1,6 +1,19 @@
 package eakerzt.jiv.gui.recipes;
 
 import eakerzt.jiv.common.util.ImmutableRect2i;
+import eakerzt.jiv.api.gui.builder.IIngredientAcceptor;
+import eakerzt.jiv.api.gui.ingredient.IRecipeSlotDrawable;
+import eakerzt.jiv.api.helpers.IGuiHelper;
+import xyz.eaker.etuilib.core.Rect;
+import xyz.eaker.etuilib.core.UIElement;
+import xyz.eaker.etuilib.core.UIRoot;
+import xyz.eaker.etuilib.widget.UI;
+
+import java.lang.reflect.Proxy;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+import java.util.stream.IntStream;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -110,6 +123,54 @@ public class CraftingStationsTest {
 		// Assertions: the layout remains valid and uses one catalyst per column.
 		assertEquals(1, layout.maxIngredientsPerColumn());
 		assertPositiveLayout(layout);
+	}
+
+	@Test
+	public void dslEarPlacesMultipleColumnsAndReleasesItsAreaWhenEmpty() {
+		List<Rect> positions = new ArrayList<>();
+		IGuiHelper helper = (IGuiHelper) Proxy.newProxyInstance(IGuiHelper.class.getClassLoader(),
+			new Class<?>[]{IGuiHelper.class}, (proxy, method, args) -> {
+				if (!method.getName().equals("createRecipeSlotDrawable")) {
+					throw new UnsupportedOperationException(method.getName());
+				}
+				int index = positions.size();
+				positions.add(Rect.ZERO);
+				return Proxy.newProxyInstance(IRecipeSlotDrawable.class.getClassLoader(),
+					new Class<?>[]{IRecipeSlotDrawable.class}, (slot, slotMethod, slotArgs) -> switch (slotMethod.getName()) {
+						case "setPosition" -> {
+							positions.set(index, new Rect((int) slotArgs[0], (int) slotArgs[1], 16, 16));
+							yield null;
+						}
+						case "isMouseOver" -> positions.get(index).contains((double) slotArgs[0], (double) slotArgs[1]);
+						default -> throw new UnsupportedOperationException(slotMethod.getName());
+					});
+			});
+		CraftingStationsEar ear = new CraftingStationsEar(helper);
+		List<Consumer<IIngredientAcceptor<?>>> stations = IntStream.range(0, 11)
+			.<Consumer<IIngredientAcceptor<?>>>mapToObj(index -> acceptor -> {}).toList();
+		ear.updateStations(stations, 100);
+		var window = UI.window(frame -> frame.body(new UIElement().size(198, 200)).addLeftEar(ear, 0));
+		UIRoot root = new UIRoot(window);
+		try {
+			root.resize(640, 480);
+			root.layoutIfNeeded();
+			Rect bounds = ear.globalRect();
+			assertEquals(59, bounds.width());
+			assertEquals(76, bounds.height());
+			assertEquals(window.mainPanelRect().y(), bounds.y());
+			for (int i = 0; i < stations.size(); i++) {
+				assertEquals(new Rect(bounds.x() + 6 + i / 4 * 16, bounds.y() + 6 + i % 4 * 16, 16, 16), positions.get(i));
+			}
+			Rect firstSlot = positions.getFirst();
+			assertTrue(ear.getSlotUnderMouse(firstSlot.x() + 1, firstSlot.y() + 1).isPresent());
+
+			ear.updateStations(List.of(), 100);
+			root.layoutIfNeeded();
+			assertEquals(0, window.leftEarsMaxWidth());
+			assertTrue(ear.getSlotUnderMouse(firstSlot.x() + 1, firstSlot.y() + 1).isEmpty());
+		} finally {
+			root.dispose();
+		}
 	}
 
 	private static ImmutableRect2i recipeArea(int height) {

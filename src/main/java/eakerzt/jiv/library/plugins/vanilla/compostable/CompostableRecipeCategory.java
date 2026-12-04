@@ -2,6 +2,8 @@ package eakerzt.jiv.library.plugins.vanilla.compostable;
 
 import eakerzt.jiv.api.constants.RecipeTypes;
 import eakerzt.jiv.api.gui.builder.IRecipeLayoutBuilder;
+import eakerzt.jiv.api.gui.builder.IRecipeUIContext;
+import eakerzt.jiv.api.gui.ingredient.IRecipeSlotDrawable;
 import eakerzt.jiv.api.gui.placement.HorizontalAlignment;
 import eakerzt.jiv.api.gui.placement.VerticalAlignment;
 import eakerzt.jiv.api.gui.widgets.IRecipeExtrasBuilder;
@@ -11,9 +13,16 @@ import eakerzt.jiv.api.recipe.category.AbstractRecipeCategory;
 import eakerzt.jiv.api.recipe.vanilla.IJivCompostingRecipe;
 import eakerzt.jiv.common.gui.JivGuiColors;
 import eakerzt.jiv.common.gui.JivGuiColors.GuiColor;
+import eakerzt.jiv.gui.recipes.JivRecipeUI;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Blocks;
+import org.jspecify.annotations.Nullable;
+import xyz.eaker.etuilib.core.Align;
+import xyz.eaker.etuilib.core.UIElement;
+import xyz.eaker.etuilib.widget.UI;
+
+import java.util.List;
 
 public class CompostableRecipeCategory extends AbstractRecipeCategory<IJivCompostingRecipe> {
 	public CompostableRecipeCategory(IGuiHelper guiHelper) {
@@ -43,6 +52,23 @@ public class CompostableRecipeCategory extends AbstractRecipeCategory<IJivCompos
 			.setTextAlignment(HorizontalAlignment.CENTER)
 			.setTextAlignment(VerticalAlignment.CENTER)
 			.setColor(JivGuiColors.getColor(GuiColor.RECIPE_COMPOSTING_CHANCE_TEXT));
+	}
+
+	@Override
+	public @Nullable UIElement buildRecipeUI(IRecipeUIContext ctx, IJivCompostingRecipe recipe, IFocusGroup focuses) {
+		List<IRecipeSlotDrawable> allSlots = ctx.slots();
+		if (allSlots.isEmpty()) {
+			return null;
+		}
+		int chancePercent = (int) Math.floor(recipe.getChance() * 100);
+		Component text = Component.translatable("gui.jiv.category.compostable.chance", chancePercent);
+		return UI.row(r -> r.gap(6).alignCross(Align.CENTER),
+			JivRecipeUI.slot(allSlots.getFirst()),
+			UI.richLabel(text)
+				.color(() -> JivGuiColors.getColor(GuiColor.RECIPE_COMPOSTING_CHANCE_TEXT))
+				.textAlign(Align.CENTER)
+				.weight(1)
+		).size(getWidth(), getHeight());
 	}
 
 	@Override

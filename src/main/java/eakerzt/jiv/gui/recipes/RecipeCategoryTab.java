@@ -11,6 +11,7 @@ import eakerzt.jiv.common.gui.JivTooltip;
 import eakerzt.jiv.common.input.IInternalKeyMappings;
 import eakerzt.jiv.common.input.IUserInputHandler;
 import eakerzt.jiv.common.input.UserInput;
+import eakerzt.jiv.common.util.ImmutableRect2i;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -60,8 +61,8 @@ public class RecipeCategoryTab extends RecipeGuiTab {
 	}
 
 	@Override
-	public void draw(boolean selected, GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		super.draw(selected, guiGraphics, mouseX, mouseY);
+	public void draw(boolean selected, GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, ImmutableRect2i panelArea) {
+		super.draw(selected, guiGraphics, mouseX, mouseY, panelArea);
 
 		IDrawable icon = RecipeCategoryIconUtil.create(category, recipeManager, guiHelper);
 		int iconX = area.x() + (TAB_WIDTH - icon.getWidth()) / 2;

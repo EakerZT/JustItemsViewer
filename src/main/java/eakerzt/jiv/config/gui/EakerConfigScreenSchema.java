@@ -23,11 +23,11 @@ import java.util.Set;
 /**
  * Internal screen schema adapter for MezzConfig schemas.
  */
-final class MezzConfigScreenSchema implements ConfigScreenSchema {
+final class EakerConfigScreenSchema implements ConfigScreenSchema {
 	private final IConfigSchema schema;
 	private final Set<Object> configValueKeys;
 
-	public MezzConfigScreenSchema(IConfigSchema schema) {
+	public EakerConfigScreenSchema(IConfigSchema schema) {
 		this.schema = Objects.requireNonNull(schema, "schema");
 		Set<Object> configValueKeys = Collections.newSetFromMap(new IdentityHashMap<>());
 		for (IConfigCategory category : schema.getCategories()) {
@@ -124,18 +124,18 @@ final class MezzConfigScreenSchema implements ConfigScreenSchema {
 		}
 
 		public ConfigScreenCategory toConfigScreenCategory() {
-			return new MezzConfigScreenCategory(name, localizationKey, title, description, values);
+			return new EakerConfigScreenCategory(name, localizationKey, title, description, values);
 		}
 	}
 
-	private record MezzConfigScreenCategory(
+	private record EakerConfigScreenCategory(
 		String name,
 		String localizationKey,
 		Component title,
 		Component description,
 		List<IConfigScreenValue<?>> values
 	) implements ConfigScreenCategory {
-		private MezzConfigScreenCategory {
+		private EakerConfigScreenCategory {
 			values = List.copyOf(values);
 		}
 

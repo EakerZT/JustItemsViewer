@@ -3,6 +3,7 @@ package eakerzt.jiv.api.recipe.category;
 import com.mojang.serialization.Codec;
 import eakerzt.jiv.api.gui.builder.IRecipeLayoutBuilder;
 import eakerzt.jiv.api.gui.builder.IRecipeSlotBuilder;
+import eakerzt.jiv.api.gui.builder.IRecipeUIContext;
 import eakerzt.jiv.api.gui.builder.ITooltipBuilder;
 import eakerzt.jiv.api.gui.drawable.IDrawable;
 import eakerzt.jiv.api.gui.ingredient.IRecipeSlotDrawable;
@@ -23,6 +24,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import org.jspecify.annotations.Nullable;
+import xyz.eaker.etuilib.core.UIElement;
 
 import java.util.List;
 
@@ -99,6 +101,15 @@ public interface IRecipeCategory<T> {
 	 */
 	default void createRecipeExtras(IRecipeExtrasBuilder builder, T recipe, IFocusGroup focuses) {
 
+	}
+
+	/**
+	 * Optional declarative {@code et-uilib} render tree for this recipe.
+	 * When non-null, JIV mounts the returned {@link UIElement} inside the unified recipe card
+	 * frame instead of running legacy manual {@code draw(...)} / {@code createRecipeExtras(...)}.
+	 */
+	default @Nullable UIElement buildRecipeUI(IRecipeUIContext ctx, T recipe, IFocusGroup focuses) {
+		return null;
 	}
 
 	/**

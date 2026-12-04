@@ -53,7 +53,7 @@ public final class ConfigGui {
 		List<? extends IConfigGuiPlugin> plugins
 	) {
 		return ConfigGuiPluginLoader.createScreenFactoryRegistryFromInternalConfigs(
-			MezzConfigScreenConfigs.getConfigScreens(schemas),
+			EakerConfigScreenConfigs.getConfigScreens(schemas),
 			plugins,
 			false
 		);

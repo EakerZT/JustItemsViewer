@@ -2,12 +2,12 @@ package eakerzt.jiv.gui.recipes;
 
 import eakerzt.jiv.common.Internal;
 import eakerzt.jiv.common.config.RecipeSorterStage;
-import eakerzt.jiv.common.gui.elements.ScalableDrawable;
 import eakerzt.jiv.common.gui.textures.Textures;
 import eakerzt.jiv.common.input.IUserInputHandler;
 import eakerzt.jiv.common.input.handlers.CombinedInputHandler;
 import eakerzt.jiv.common.util.ImmutableRect2i;
 import eakerzt.jiv.gui.elements.IconButton;
+import eakerzt.jiv.gui.elements.JivThemeRenderer;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 
@@ -22,8 +22,8 @@ public class RecipeOptionButtons {
 
 	private final List<IconButton> buttons;
 
-	private final ScalableDrawable backgroundTab;
 	private ImmutableRect2i area = ImmutableRect2i.EMPTY;
+	private ImmutableRect2i panelArea = ImmutableRect2i.EMPTY;
 
 	public RecipeOptionButtons(Runnable onValueChanged) {
 		Textures textures = Internal.getTextures();
@@ -45,7 +45,6 @@ public class RecipeOptionButtons {
 		));
 
 		buttons = List.of(bookmarksFirstButton, craftableFirstButton);
-		backgroundTab = textures.getRecipeOptionsTab();
 	}
 
 	public void tick() {
@@ -55,6 +54,7 @@ public class RecipeOptionButtons {
 	}
 
 	public void updateLayout(ImmutableRect2i recipeArea) {
+		this.panelArea = recipeArea;
 		int width = (2 * buttonBorderSize) + (borderSize * 2) + buttonSize;
 		int height = (2 * buttonBorderSize) + (borderSize * 2) + (buttons.size() * buttonSize);
 		int y = recipeArea.getY() + recipeArea.getHeight() - height;
@@ -80,7 +80,14 @@ public class RecipeOptionButtons {
 	}
 
 	public void draw(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-		backgroundTab.draw(guiGraphics, this.area);
+		JivThemeRenderer.drawLeftEar(
+			guiGraphics,
+			this.area.getX(),
+			this.area.getY(),
+			this.area.getWidth(),
+			this.area.getHeight(),
+			this.panelArea
+		);
 
 		for (IconButton button : buttons) {
 			button.draw(guiGraphics, mouseX, mouseY, partialTicks);

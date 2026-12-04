@@ -410,6 +410,20 @@ public class RecipeSlot implements IRecipeSlotView, IRecipeSlotDrawable {
 			drawHighlight(guiGraphics, screenHelper.getSlotHighlightBackSprite());
 		}
 
+		drawContents(guiGraphics, x, y);
+
+		if (hovered) {
+			IPlatformScreenHelper screenHelper = Services.PLATFORM.getScreenHelper();
+			drawHighlight(guiGraphics, screenHelper.getSlotHighlightFrontSprite());
+		}
+	}
+
+	/**
+	 * Draws only the slot contents (ingredient, custom overlay, fluid amount, metadata badges, and
+	 * candidate badge) at the given screen coordinates, without background or hover highlight.
+	 * Used by {@code et-uilib} slot widgets where {@code AbstractSlotWidget} owns background &amp; highlight.
+	 */
+	public void drawContents(GuiGraphicsExtractor guiGraphics, int x, int y) {
 		Optional<SlotIngredient<?>> displayedIngredient = getDisplayedSlotIngredient();
 		displayedIngredient
 			.map(SlotIngredient::typedIngredient)
@@ -421,17 +435,12 @@ public class RecipeSlot implements IRecipeSlotView, IRecipeSlotDrawable {
 
 		getDisplayedFluidAmount().ifPresent(amount -> eakerzt.jiv.library.render.FluidAmountRenderer.draw(
 			guiGraphics, amount, x, y, rect.getWidth(), rect.getHeight()));
-		displayedIngredient.ifPresent(ignored -> recipeDecorations.draw(guiGraphics,x,y,rect.getWidth(),rect.getHeight()));
+		displayedIngredient.ifPresent(ignored -> recipeDecorations.draw(guiGraphics, x, y, rect.getWidth(), rect.getHeight()));
 
-		displayedIngredient.ifPresent(ignored -> drawCandidatesBadge(guiGraphics));
-
-		if (hovered) {
-			IPlatformScreenHelper screenHelper = Services.PLATFORM.getScreenHelper();
-			drawHighlight(guiGraphics, screenHelper.getSlotHighlightFrontSprite());
-		}
+		displayedIngredient.ifPresent(ignored -> drawCandidatesBadge(guiGraphics, x, y));
 	}
 
-	private void drawCandidatesBadge(GuiGraphicsExtractor guiGraphics) {
+	private void drawCandidatesBadge(GuiGraphicsExtractor guiGraphics, int x, int y) {
 		if (!hasCandidates()) {
 			return;
 		}
@@ -439,8 +448,8 @@ public class RecipeSlot implements IRecipeSlotView, IRecipeSlotDrawable {
 		IDrawable badgeIcon = getTagKey()
 			.map(tagKey -> textures.getTagBadgeIcon())
 			.orElseGet(textures::getListBadgeIcon);
-		int badgeX = this.rect.getX() + this.rect.getWidth() - badgeIcon.getWidth() + 1;
-		int badgeY = this.rect.getY() - 1;
+		int badgeX = x + this.rect.getWidth() - badgeIcon.getWidth() + 1;
+		int badgeY = y - 1;
 		badgeIcon.draw(guiGraphics, badgeX, badgeY);
 	}
 

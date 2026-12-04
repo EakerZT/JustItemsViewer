@@ -5,7 +5,7 @@ import eakerzt.jiv.api.JivPlugin;
 import eakerzt.jiv.api.gui.handlers.IGuiProperties;
 import eakerzt.jiv.api.registration.IGuiHandlerRegistration;
 import eakerzt.jiv.config.gui.ConfigScreen;
-import eakerzt.jiv.config.gui.MezzConfigScreen;
+import eakerzt.jiv.config.gui.EakerConfigScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.resources.Identifier;
@@ -25,12 +25,12 @@ public class ConfigGuiPlugin implements IModPlugin {
 
 	@Override
 	public void registerGuiHandlers(IGuiHandlerRegistration registration) {
-		registration.addGuiScreenHandler(MezzConfigScreen.class, ConfigGuiPlugin::getProperties);
+		registration.addGuiScreenHandler(EakerConfigScreen.class, ConfigGuiPlugin::getProperties);
 		registration.addGlobalGuiHandler(new ConfigScreenGuiHandler());
 	}
 
 	@Nullable
-	private static IGuiProperties getProperties(MezzConfigScreen screen) {
+	private static IGuiProperties getProperties(EakerConfigScreen screen) {
 		if (ConfigScreen.isCapturingKeyBinding(screen)) {
 			return null;
 		}

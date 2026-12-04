@@ -3,16 +3,26 @@ package eakerzt.jiv.gui.recipes;
 import eakerzt.jiv.api.helpers.IGuiHelper;
 import eakerzt.jiv.api.recipe.IRecipeManager;
 import eakerzt.jiv.api.recipe.category.IRecipeCategory;
+import eakerzt.jiv.common.Internal;
+import eakerzt.jiv.common.gui.JivGuiColors;
 import eakerzt.jiv.common.gui.JivTooltip;
+import eakerzt.jiv.common.input.IUserInputHandler;
+import eakerzt.jiv.common.input.handlers.CombinedInputHandler;
 import eakerzt.jiv.common.util.ImmutableRect2i;
 import eakerzt.jiv.common.util.MathUtil;
 import eakerzt.jiv.gui.PageNavigation;
+import eakerzt.jiv.gui.elements.JivThemeRenderer;
 import eakerzt.jiv.gui.input.IPaged;
-import eakerzt.jiv.common.input.IUserInputHandler;
-import eakerzt.jiv.common.input.handlers.CombinedInputHandler;
 import eakerzt.jiv.gui.input.handlers.ProxyInputHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import xyz.eaker.etuilib.core.Align;
+import xyz.eaker.etuilib.core.UIElement;
+import xyz.eaker.etuilib.widget.Button;
+import xyz.eaker.etuilib.widget.DynamicTabController;
+import xyz.eaker.etuilib.widget.Label;
+import xyz.eaker.etuilib.widget.TabEntry;
+import xyz.eaker.etuilib.widget.UI;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,6 +46,12 @@ public class RecipeGuiTabs implements IPaged {
 	private int pageCount = 1;
 	private int pageNumber = 0;
 	private int categoriesPerPage = 1;
+	private final DynamicTabController tabController = new DynamicTabController();
+	private final Label pageLabel = UI.label("1/1")
+		.color(() -> JivGuiColors.getColor(JivGuiColors.GuiColor.PAGE_NAVIGATION_TEXT))
+		.shadow(true);
+	private final UIElement navigation;
+	private boolean dslLayout;
 
 	public RecipeGuiTabs(IRecipeGuiLogic recipeGuiLogic, IRecipeManager recipeManager, IGuiHelper guiHelper) {
 		this.recipeGuiLogic = recipeGuiLogic;
@@ -43,6 +59,82 @@ public class RecipeGuiTabs implements IPaged {
 		this.recipeManager = recipeManager;
 		this.guiHelper = guiHelper;
 		this.inputHandler = this.pageNavigation.createInputHandler();
+		Button previous = UI.iconButton(JivThemeRenderer.asDrawable(Internal.getTextures().getArrowPrevious()));
+		previous.size(NAVIGATION_HEIGHT, NAVIGATION_HEIGHT)
+			.enabledWhen(this::hasPrevious)
+			.onClick(e -> previousPage());
+		Button next = UI.iconButton(JivThemeRenderer.asDrawable(Internal.getTextures().getArrowNext()));
+		next.size(NAVIGATION_HEIGHT, NAVIGATION_HEIGHT)
+			.enabledWhen(this::hasNext)
+			.onClick(e -> nextPage());
+		pageLabel.textAlign(Align.CENTER).weight(1);
+		this.navigation = UI.row(r -> r.alignCross(Align.CENTER),
+			previous, pageLabel, next)
+			.height(NAVIGATION_HEIGHT)
+			.visible(false)
+			.occupiesScreenSpace(true)
+			.background((canvas, rect) -> canvas.fillRect(rect.x(), rect.y(), rect.width(), rect.height(),
+				JivGuiColors.getColor(JivGuiColors.GuiColor.PAGE_NAVIGATION_BACKGROUND)))
+			.onScroll(e -> {
+				if (e.deltaY() != 0) {
+					if (e.deltaY() < 0) nextPage();
+					else previousPage();
+					e.consume();
+				}
+			});
+		this.navigation.bindEffect(() -> {
+			String activeId = tabController.activeTabId().get();
+			if (activeId == null || activeId.equals(categoryId(recipeGuiLogic.getSelectedRecipeCategory()))) {
+				return;
+			}
+			recipeGuiLogic.getRecipeCategories().stream()
+				.filter(category -> categoryId(category).equals(activeId))
+				.findFirst()
+				.ifPresent(recipeGuiLogic::setRecipeCategory);
+		});
+	}
+
+	public DynamicTabController tabController() {
+		return tabController;
+	}
+
+	public UIElement navigation() {
+		return navigation;
+	}
+
+	public void initDslLayout(int availableWidth) {
+		dslLayout = true;
+		List<IRecipeCategory<?>> categories = recipeGuiLogic.getRecipeCategories();
+		categoriesPerPage = Math.max(1, availableWidth / RecipeGuiTab.TAB_WIDTH);
+		pageCount = Math.max(1, MathUtil.divideCeil(categories.size(), categoriesPerPage));
+		int selectedIndex = categories.indexOf(recipeGuiLogic.getSelectedRecipeCategory());
+		pageNumber = Math.max(0, selectedIndex) / categoriesPerPage;
+		navigation.width(availableWidth);
+		updateDslLayout();
+	}
+
+	private void updateDslLayout() {
+		List<IRecipeCategory<?>> categories = recipeGuiLogic.getRecipeCategories();
+		int startIndex = pageNumber * categoriesPerPage;
+		int endIndex = Math.min(categories.size(), startIndex + categoriesPerPage);
+		List<TabEntry> entries = new ArrayList<>();
+		for (int index = startIndex; index < endIndex; index++) {
+			IRecipeCategory<?> category = categories.get(index);
+			RecipeCategoryTab tab = new RecipeCategoryTab(recipeGuiLogic, category, 0, 0, recipeManager, guiHelper);
+			var tooltipLines = tab.getTooltip().getLines().stream()
+				.flatMap(line -> line.left().stream())
+				.toList();
+			entries.add(TabEntry.ofRichLines(categoryId(category), tooltipLines,
+				JivThemeRenderer.asDrawable(RecipeCategoryIconUtil.create(category, recipeManager, guiHelper)), UIElement::new));
+		}
+		// The selected category may belong to a different page of the tab strip.
+		tabController.setTabsWithActive(entries, categoryId(recipeGuiLogic.getSelectedRecipeCategory()));
+		pageLabel.text((pageNumber + 1) + "/" + pageCount);
+		navigation.visible(pageCount > 1);
+	}
+
+	private static String categoryId(IRecipeCategory<?> category) {
+		return category.getRecipeType().getUid().toString();
 	}
 
 	public void initLayout(ImmutableRect2i recipeGuiArea) {
@@ -113,13 +205,30 @@ public class RecipeGuiTabs implements IPaged {
 		pageNavigation.updatePageNumber();
 	}
 
-	public void draw(Minecraft minecraft, GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+	public void drawInactiveTabs(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, ImmutableRect2i panelArea) {
+		IRecipeCategory<?> selectedCategory = recipeGuiLogic.getSelectedRecipeCategory();
+		for (RecipeGuiTab tab : tabs) {
+			if (!tab.isSelected(selectedCategory)) {
+				tab.draw(false, guiGraphics, mouseX, mouseY, panelArea);
+			}
+		}
+	}
+
+	public void drawActiveTabAndOverlays(
+		Minecraft minecraft,
+		GuiGraphicsExtractor guiGraphics,
+		int mouseX,
+		int mouseY,
+		float partialTicks,
+		ImmutableRect2i panelArea
+	) {
 		IRecipeCategory<?> selectedCategory = recipeGuiLogic.getSelectedRecipeCategory();
 
 		RecipeGuiTab hovered = null;
 		for (RecipeGuiTab tab : tabs) {
-			boolean selected = tab.isSelected(selectedCategory);
-			tab.draw(selected, guiGraphics, mouseX, mouseY);
+			if (tab.isSelected(selectedCategory)) {
+				tab.draw(true, guiGraphics, mouseX, mouseY, panelArea);
+			}
 			if (tab.isMouseOver(mouseX, mouseY)) {
 				hovered = tab;
 			}
@@ -133,6 +242,11 @@ public class RecipeGuiTabs implements IPaged {
 		}
 	}
 
+	public void draw(Minecraft minecraft, GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		drawInactiveTabs(guiGraphics, mouseX, mouseY, ImmutableRect2i.EMPTY);
+		drawActiveTabAndOverlays(minecraft, guiGraphics, mouseX, mouseY, partialTicks, ImmutableRect2i.EMPTY);
+	}
+
 	public IUserInputHandler createInputHandler() {
 		return new ProxyInputHandler(() -> inputHandler);
 	}
@@ -144,7 +258,8 @@ public class RecipeGuiTabs implements IPaged {
 		} else {
 			pageNumber = 0;
 		}
-		updateLayout();
+		if (dslLayout) updateDslLayout();
+		else updateLayout();
 		return true;
 	}
 
@@ -160,7 +275,8 @@ public class RecipeGuiTabs implements IPaged {
 		} else {
 			pageNumber = pageCount - 1;
 		}
-		updateLayout();
+		if (dslLayout) updateDslLayout();
+		else updateLayout();
 		return true;
 	}
 

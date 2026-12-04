@@ -5,7 +5,7 @@ import eakerzt.jiv.config.gui.api.IConfigScreenFactory;
 import eakerzt.jiv.config.gui.ConfigGui;
 import eakerzt.jiv.config.gui.ConfigGuiColors;
 import eakerzt.jiv.config.gui.ConfigScreenConfig;
-import eakerzt.jiv.config.gui.MezzConfigScreen;
+import eakerzt.jiv.config.gui.EakerConfigScreen;
 import eakerzt.jiv.config.gui.config.ConfigGuiOptions;
 import eakerzt.jiv.config.gui.neoforge.config.NeoForgeConfigScreenConfigs;
 import eakerzt.jiv.config.gui.remote.RemoteConfigEditor;
@@ -41,13 +41,13 @@ public final class ConfigGuiNeoForgeClient {
 	public static void register(IEventBus modEventBus) {
 		ConfigGuiOptions.register();
 		NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, (ScreenEvent.Render.Pre event) -> {
-			if (event.getScreen() instanceof MezzConfigScreen screen) {
+			if (event.getScreen() instanceof EakerConfigScreen screen) {
 				screen.clearTooltipForNextRenderPass();
 			}
 		});
 		// JIV renders its overlay in Render.Post, before this final tooltip pass.
 		NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, (ScreenEvent.Render.Post event) -> {
-			if (event.getScreen() instanceof MezzConfigScreen screen) {
+			if (event.getScreen() instanceof EakerConfigScreen screen) {
 				screen.renderDeferredTooltip(event.getGuiGraphics(), event.getMouseX(), event.getMouseY());
 			}
 		});

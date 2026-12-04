@@ -1,7 +1,9 @@
 package eakerzt.jiv.library.plugins.vanilla.cooking.fuel;
 
 import eakerzt.jiv.api.gui.builder.IRecipeLayoutBuilder;
+import eakerzt.jiv.api.gui.builder.IRecipeUIContext;
 import eakerzt.jiv.api.gui.drawable.IDrawable;
+import eakerzt.jiv.api.gui.ingredient.IRecipeSlotDrawable;
 import eakerzt.jiv.api.gui.placement.HorizontalAlignment;
 import eakerzt.jiv.api.gui.placement.VerticalAlignment;
 import eakerzt.jiv.api.gui.widgets.IRecipeExtrasBuilder;
@@ -12,14 +14,19 @@ import eakerzt.jiv.api.recipe.vanilla.IJivFuelingRecipe;
 import eakerzt.jiv.common.gui.JivGuiColors;
 import eakerzt.jiv.common.gui.JivGuiColors.GuiColor;
 import eakerzt.jiv.common.gui.textures.Textures;
+import eakerzt.jiv.gui.recipes.JivRecipeUI;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
+import xyz.eaker.etuilib.core.Align;
+import xyz.eaker.etuilib.core.UIElement;
+import xyz.eaker.etuilib.widget.UI;
 
 import java.text.NumberFormat;
+import java.util.List;
 
 public abstract class AbstractFuelCategory extends AbstractRecipeCategory<IJivFuelingRecipe> {
 	private final int burnDivisor;
@@ -73,6 +80,25 @@ public abstract class AbstractFuelCategory extends AbstractRecipeCategory<IJivFu
 			.setTextAlignment(HorizontalAlignment.CENTER)
 			.setTextAlignment(VerticalAlignment.CENTER)
 			.setColor(JivGuiColors.getColor(GuiColor.RECIPE_FUEL_SMELT_COUNT_TEXT));
+	}
+
+	@Override
+	public @Nullable UIElement buildRecipeUI(IRecipeUIContext ctx, IJivFuelingRecipe recipe, IFocusGroup focuses) {
+		List<IRecipeSlotDrawable> allSlots = ctx.slots();
+		if (allSlots.isEmpty()) {
+			return null;
+		}
+		int burnTime = recipe.getBurnTime() / burnDivisor;
+		Component smeltCountText = createSmeltCountText(recipe.getBurnTime());
+		return UI.row(r -> r.gap(4).alignCross(Align.CENTER),
+			UI.column(c -> c.gap(2).alignCross(Align.CENTER),
+				JivRecipeUI.animatedFlame(burnTime),
+				JivRecipeUI.slot(allSlots.getFirst())),
+			UI.richLabel(smeltCountText)
+				.color(() -> JivGuiColors.getColor(GuiColor.RECIPE_FUEL_SMELT_COUNT_TEXT))
+				.textAlign(Align.CENTER)
+				.weight(1)
+		).size(getWidth(), getHeight());
 	}
 
 	public static Component createSmeltCountText(int burnTime) {

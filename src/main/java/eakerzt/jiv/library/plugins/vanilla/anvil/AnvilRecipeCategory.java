@@ -3,6 +3,8 @@ package eakerzt.jiv.library.plugins.vanilla.anvil;
 import eakerzt.jiv.api.constants.RecipeTypes;
 import eakerzt.jiv.api.gui.builder.IRecipeLayoutBuilder;
 import eakerzt.jiv.api.gui.builder.IRecipeSlotBuilder;
+import eakerzt.jiv.api.gui.builder.IRecipeUIContext;
+import eakerzt.jiv.api.gui.ingredient.IRecipeSlotDrawable;
 import eakerzt.jiv.api.gui.ingredient.IRecipeSlotDrawablesView;
 import eakerzt.jiv.api.gui.ingredient.IRecipeSlotView;
 import eakerzt.jiv.api.gui.placement.HorizontalAlignment;
@@ -13,6 +15,7 @@ import eakerzt.jiv.api.recipe.category.AbstractRecipeCategory;
 import eakerzt.jiv.api.recipe.vanilla.IJivAnvilRecipe;
 import eakerzt.jiv.common.gui.JivGuiColors;
 import eakerzt.jiv.common.gui.JivGuiColors.GuiColor;
+import eakerzt.jiv.gui.recipes.JivRecipeUI;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
@@ -20,6 +23,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import org.jspecify.annotations.Nullable;
+import xyz.eaker.etuilib.core.Align;
+import xyz.eaker.etuilib.core.UIElement;
+import xyz.eaker.etuilib.widget.UI;
 
 import java.util.List;
 import java.util.Optional;
@@ -96,6 +102,43 @@ public class AnvilRecipeCategory extends AbstractRecipeCategory<IJivAnvilRecipe>
 				.setShadow(true)
 				.setTextAlignment(HorizontalAlignment.RIGHT);
 		}
+	}
+
+	@Override
+	public @Nullable UIElement buildRecipeUI(IRecipeUIContext ctx, IJivAnvilRecipe recipe, IFocusGroup focuses) {
+		List<IRecipeSlotDrawable> allSlots = ctx.slots();
+		if (allSlots.size() < 3) {
+			return null;
+		}
+		UIElement slotsRow = UI.row(r -> r.alignCross(Align.CENTER),
+			JivRecipeUI.slot(allSlots.get(0)),
+			UI.spacer(1),
+			JivRecipeUI.plusIcon(),
+			UI.spacer(1),
+			JivRecipeUI.slot(allSlots.get(1)),
+			UI.spacer(1),
+			JivRecipeUI.arrow(),
+			UI.spacer(1),
+			JivRecipeUI.slot(allSlots.get(2))
+		).width(getWidth());
+
+		Optional<ItemStack> leftStack = ctx.slotByName(leftSlotName).flatMap(IRecipeSlotView::getDisplayedItemStack);
+		Optional<ItemStack> rightStack = ctx.slotByName(rightSlotName).flatMap(IRecipeSlotView::getDisplayedItemStack);
+		Integer cost = (leftStack.isPresent() && rightStack.isPresent())
+			? AnvilHelper.findLevelsCost(leftStack.get(), rightStack.get())
+			: null;
+
+		return UI.stack(s -> {
+			s.put(slotsRow, Align.START, Align.START);
+			if (cost != null) {
+				String costText = cost >= 0 ? Integer.toString(cost) : "err";
+				Component text = Component.translatable("container.repair.cost", costText);
+				int textColor = playerHasEnoughLevels(Minecraft.getInstance().player, cost)
+					? JivGuiColors.getColor(GuiColor.ANVIL_EXPERIENCE_COST_TEXT)
+					: JivGuiColors.getColor(GuiColor.ANVIL_EXPERIENCE_COST_ERROR_TEXT);
+				s.put(UI.richLabel(text).color(textColor).shadow(true), Align.END, Align.END);
+			}
+		}).size(getWidth(), getHeight());
 	}
 
 	private @Nullable Integer getCost(IRecipeSlotDrawablesView recipeSlotsView) {

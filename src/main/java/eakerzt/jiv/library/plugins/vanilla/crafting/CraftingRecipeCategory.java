@@ -3,6 +3,7 @@ package eakerzt.jiv.library.plugins.vanilla.crafting;
 import com.mojang.serialization.Codec;
 import eakerzt.jiv.api.constants.RecipeTypes;
 import eakerzt.jiv.api.gui.builder.IRecipeLayoutBuilder;
+import eakerzt.jiv.api.gui.builder.IRecipeUIContext;
 import eakerzt.jiv.api.gui.builder.ITooltipBuilder;
 import eakerzt.jiv.api.gui.ingredient.ICraftingGridHelper;
 import eakerzt.jiv.api.gui.ingredient.IRecipeSlotDrawable;
@@ -15,11 +16,13 @@ import eakerzt.jiv.api.helpers.ICodecHelper;
 import eakerzt.jiv.api.helpers.IGuiHelper;
 import eakerzt.jiv.api.recipe.IFocusGroup;
 import eakerzt.jiv.api.recipe.IRecipeManager;
+import eakerzt.jiv.api.recipe.RecipeIngredientRole;
 import eakerzt.jiv.api.recipe.category.AbstractRecipeCategory;
 import eakerzt.jiv.api.recipe.category.extensions.vanilla.crafting.ICraftingCategoryExtension;
 import eakerzt.jiv.api.recipe.category.extensions.vanilla.crafting.IExtendableCraftingRecipeCategory;
 import eakerzt.jiv.common.util.ErrorUtil;
 import eakerzt.jiv.common.util.ImmutableSize2i;
+import eakerzt.jiv.gui.recipes.JivRecipeUI;
 import eakerzt.jiv.library.recipes.CraftingExtensionHelper;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.ScreenPosition;
@@ -30,6 +33,10 @@ import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.level.block.Blocks;
+import org.jspecify.annotations.Nullable;
+import xyz.eaker.etuilib.core.Align;
+import xyz.eaker.etuilib.core.UIElement;
+import xyz.eaker.etuilib.widget.UI;
 
 import java.util.List;
 
@@ -74,6 +81,26 @@ public class CraftingRecipeCategory extends AbstractRecipeCategory<RecipeHolder<
 			.setPosition(61, 0, width - 61, height, HorizontalAlignment.LEFT, VerticalAlignment.CENTER);
 
 		recipeExtension.createRecipeExtras(recipeHolder, builder, craftingGridHelper, focuses);
+	}
+
+	@Override
+	public @Nullable UIElement buildRecipeUI(IRecipeUIContext ctx, RecipeHolder<CraftingRecipe> recipeHolder, IFocusGroup focuses) {
+		List<IRecipeSlotDrawable> inputs = ctx.slots(RecipeIngredientRole.INPUT);
+		List<IRecipeSlotDrawable> outputs = ctx.slots(RecipeIngredientRole.OUTPUT);
+		if (inputs.size() != 9 || outputs.isEmpty()) {
+			return null;
+		}
+		UIElement[] inputWidgets = inputs.stream().map(JivRecipeUI::slot).toArray(UIElement[]::new);
+		return UI.stack(s -> {
+			s.put(UI.row(r -> r.gap(7).alignCross(Align.CENTER),
+				UI.grid(g -> g.columns(3).cellSize(18, 18), inputWidgets),
+				JivRecipeUI.arrow(),
+				JivRecipeUI.outputSlot(outputs.getFirst())
+			));
+			if (ctx.isShapeless()) {
+				s.put(JivRecipeUI.shapelessIcon(), Align.END, Align.START);
+			}
+		});
 	}
 
 	@Override

@@ -32,6 +32,6 @@ public interface ConfigScreenSchema {
 	 */
 	static ConfigScreenSchema from(IConfigSchema schema) {
 		Objects.requireNonNull(schema, "schema");
-		return new MezzConfigScreenSchema(schema);
+		return new EakerConfigScreenSchema(schema);
 	}
 }

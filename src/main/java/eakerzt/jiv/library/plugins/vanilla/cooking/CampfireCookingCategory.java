@@ -2,14 +2,26 @@ package eakerzt.jiv.library.plugins.vanilla.cooking;
 
 import eakerzt.jiv.api.constants.RecipeTypes;
 import eakerzt.jiv.api.gui.builder.IRecipeLayoutBuilder;
+import eakerzt.jiv.api.gui.builder.IRecipeUIContext;
+import eakerzt.jiv.api.gui.ingredient.IRecipeSlotDrawable;
 import eakerzt.jiv.api.gui.widgets.IRecipeExtrasBuilder;
 import eakerzt.jiv.api.helpers.IGuiHelper;
 import eakerzt.jiv.api.recipe.IFocusGroup;
+import eakerzt.jiv.common.gui.JivGuiColors;
+import eakerzt.jiv.common.gui.JivGuiColors.GuiColor;
+import eakerzt.jiv.gui.recipes.JivRecipeUI;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.crafting.CampfireCookingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.display.FurnaceRecipeDisplay;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.level.block.Blocks;
+import org.jspecify.annotations.Nullable;
+import xyz.eaker.etuilib.core.Align;
+import xyz.eaker.etuilib.core.UIElement;
+import xyz.eaker.etuilib.widget.UI;
+
+import java.util.List;
 
 public class CampfireCookingCategory extends AbstractCookingCategory<CampfireCookingRecipe> {
 	public CampfireCookingCategory(IGuiHelper guiHelper) {
@@ -47,5 +59,39 @@ public class CampfireCookingCategory extends AbstractCookingCategory<CampfireCoo
 
 			addCookTime(builder, furnaceRecipeDisplay);
 		}
+	}
+
+	@Override
+	public @Nullable UIElement buildRecipeUI(IRecipeUIContext ctx, RecipeHolder<CampfireCookingRecipe> recipeHolder, IFocusGroup focuses) {
+		CampfireCookingRecipe recipe = recipeHolder.value();
+		RecipeDisplay display = recipe.display().getFirst();
+		if (!(display instanceof FurnaceRecipeDisplay furnaceRecipeDisplay)) {
+			return null;
+		}
+		List<IRecipeSlotDrawable> allSlots = ctx.slots();
+		if (allSlots.size() < 2) {
+			return null;
+		}
+		int cookTime = furnaceRecipeDisplay.duration() > 0 ? furnaceRecipeDisplay.duration() : regularCookTime;
+
+		UIElement mainRow = UI.row(r -> r.alignCross(Align.CENTER),
+			UI.column(c -> c.gap(2).alignCross(Align.CENTER),
+				JivRecipeUI.slot(allSlots.get(0)),
+				JivRecipeUI.animatedFlame(300)),
+			UI.spacer(1),
+			JivRecipeUI.animatedArrow(cookTime),
+			UI.spacer(1),
+			JivRecipeUI.outputSlot(allSlots.get(1))
+		).size(getWidth(), getHeight());
+
+		return UI.stack(s -> {
+			s.put(mainRow, Align.START, Align.START);
+			if (cookTime > 0) {
+				Component timeText = Component.translatable("gui.jiv.category.smelting.time.seconds", cookTime / 20);
+				UIElement timeLabel = UI.richLabel(timeText)
+					.color(() -> JivGuiColors.getColor(GuiColor.RECIPE_COOKING_TIME_TEXT));
+				s.put(timeLabel, Align.CENTER, Align.END);
+			}
+		}).size(getWidth(), getHeight());
 	}
 }

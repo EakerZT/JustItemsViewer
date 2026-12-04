@@ -20,8 +20,8 @@ import java.util.Optional;
 /**
  * Creates generated config GUI screens from schemas registered with MezzConfig.
  */
-public final class MezzConfigScreenConfigs {
-	private MezzConfigScreenConfigs() {
+public final class EakerConfigScreenConfigs {
+	private EakerConfigScreenConfigs() {
 
 	}
 
@@ -36,7 +36,7 @@ public final class MezzConfigScreenConfigs {
 			.stream()
 			.sorted(Comparator
 				.comparing(IConfigSchema::getModId)
-				.thenComparing(MezzConfigScreenConfigs::getSortablePath)
+				.thenComparing(EakerConfigScreenConfigs::getSortablePath)
 			)
 			.forEach(schema -> schemasByModId.computeIfAbsent(schema.getModId(), ignored -> new ArrayList<>())
 				.add(schema));
@@ -77,15 +77,15 @@ public final class MezzConfigScreenConfigs {
 
 		@Override
 		public ConfigScreenSchema getSchema() {
-			return new MergedMezzConfigScreenSchema(schemas);
+			return new MergedEakerConfigScreenSchema(schemas);
 		}
 	}
 
-	private static final class MergedMezzConfigScreenSchema implements ConfigScreenSchema {
+	private static final class MergedEakerConfigScreenSchema implements ConfigScreenSchema {
 		private final List<IConfigSchema> schemas;
 		private final Map<IConfigSchema, ConfigScreenSchema> screenSchemas = new IdentityHashMap<>();
 
-		private MergedMezzConfigScreenSchema(List<IConfigSchema> schemas) {
+		private MergedEakerConfigScreenSchema(List<IConfigSchema> schemas) {
 			this.schemas = List.copyOf(schemas);
 		}
 
