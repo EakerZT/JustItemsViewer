@@ -207,6 +207,8 @@
   "jiv.config.client.ingredientList": "原料列表",
   "jiv.config.client.ingredientList.description": "与原料列表（屏幕右侧的原料列表）相关的配置选项",
 
+  "jiv.config.client.ingredientList.minColumns": "最小列数",
+  "jiv.config.client.ingredientList.minColumns.description": "显示列表所需的最小列数。可用列数不足时隐藏列表；若大于最大列数，列表将始终隐藏。",
   "jiv.config.client.ingredientList.maxColumns": "最大列数",
   "jiv.config.client.ingredientList.maxColumns.description": "显示的最大列数。",
   "jiv.config.client.ingredientList.horizontalAlignment": "水平对齐",
@@ -220,6 +222,8 @@
   "jiv.config.client.bookmarkList": "书签列表",
   "jiv.config.client.bookmarkList.description": "与书签列表（屏幕左侧的所收藏原料列表）相关的配置选项",
 
+  "jiv.config.client.bookmarkList.minColumns": "最小列数",
+  "jiv.config.client.bookmarkList.minColumns.description": "显示列表所需的最小列数。可用列数不足时隐藏列表；若大于最大列数，列表将始终隐藏。",
   "jiv.config.client.bookmarkList.maxColumns": "最大列数",
   "jiv.config.client.bookmarkList.maxColumns.description": "显示的最大列数。",
   "jiv.config.client.bookmarkList.horizontalAlignment": "水平对齐",

@@ -18,8 +18,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import xyz.eaker.etuilib.core.Align;
 import xyz.eaker.etuilib.core.UIElement;
-import xyz.eaker.etuilib.widget.Button;
 import xyz.eaker.etuilib.widget.DynamicTabController;
+import xyz.eaker.etuilib.widget.IconButton;
 import xyz.eaker.etuilib.widget.Label;
 import xyz.eaker.etuilib.widget.TabEntry;
 import xyz.eaker.etuilib.widget.UI;
@@ -59,11 +59,11 @@ public class RecipeGuiTabs implements IPaged {
 		this.recipeManager = recipeManager;
 		this.guiHelper = guiHelper;
 		this.inputHandler = this.pageNavigation.createInputHandler();
-		Button previous = UI.iconButton(JivThemeRenderer.asDrawable(Internal.getTextures().getArrowPrevious()));
+		IconButton previous = UI.iconButton(JivThemeRenderer.asDrawable(Internal.getTextures().getArrowPrevious()));
 		previous.size(NAVIGATION_HEIGHT, NAVIGATION_HEIGHT)
 			.enabledWhen(this::hasPrevious)
 			.onClick(e -> previousPage());
-		Button next = UI.iconButton(JivThemeRenderer.asDrawable(Internal.getTextures().getArrowNext()));
+		IconButton next = UI.iconButton(JivThemeRenderer.asDrawable(Internal.getTextures().getArrowNext()));
 		next.size(NAVIGATION_HEIGHT, NAVIGATION_HEIGHT)
 			.enabledWhen(this::hasNext)
 			.onClick(e -> nextPage());

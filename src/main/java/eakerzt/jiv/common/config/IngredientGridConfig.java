@@ -10,12 +10,14 @@ public class IngredientGridConfig implements IIngredientGridConfig {
 	private static final int minNumRows = 1;
 
 	private static final int minNumColumns = 2;
+	private static final int defaultMinColumns = 4;
 	private static final int defaultNumColumns = 9;
 	private static final int largestNumColumns = 100;
 
 	private static final VerticalAlignment defaultVerticalAlignment = VerticalAlignment.TOP;
 	private static final IngredientGridLayoutMode defaultLayoutMode = IngredientGridLayoutMode.RECTANGULAR;
 
+	private final IConfigValue<Integer> minColumns;
 	private final IConfigValue<Integer> maxColumns;
 	private final IConfigValue<HorizontalAlignment> horizontalAlignment;
 	private final IConfigValue<VerticalAlignment> verticalAlignment;
@@ -27,6 +29,9 @@ public class IngredientGridConfig implements IIngredientGridConfig {
 		HorizontalAlignment defaultHorizontalAlignment,
 		IngredientGridSharedConfig sharedConfig
 	) {
+		minColumns = category.addInteger("minColumns", defaultMinColumns, 1, largestNumColumns)
+			.setEditMode(ConfigValueEditMode.IMMEDIATE)
+			.build();
 		maxColumns = category.addInteger("maxColumns", defaultNumColumns, minNumColumns, largestNumColumns)
 			.setEditMode(ConfigValueEditMode.IMMEDIATE)
 			.build();
@@ -43,8 +48,13 @@ public class IngredientGridConfig implements IIngredientGridConfig {
 	}
 
 	@Override
+	public IConfigValue<Integer> minColumns() {
+		return minColumns;
+	}
+
+	@Override
 	public int getMinColumns() {
-		return minNumColumns;
+		return minColumns.get();
 	}
 
 	@Override

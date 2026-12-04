@@ -60,8 +60,9 @@ import xyz.eaker.etuilib.core.Rect;
 import xyz.eaker.etuilib.core.UIElement;
 import xyz.eaker.etuilib.core.UIRoot;
 import xyz.eaker.etuilib.neoforge.GuiGraphicsCanvas;
+import xyz.eaker.etuilib.neoforge.IETUIScreen;
 import xyz.eaker.etuilib.render.IUICanvas;
-import xyz.eaker.etuilib.widget.Button;
+import xyz.eaker.etuilib.widget.IconButton;
 import xyz.eaker.etuilib.widget.UI;
 import xyz.eaker.etuilib.widget.WindowFrame;
 
@@ -70,7 +71,7 @@ import java.util.Optional;
 import java.util.function.BooleanSupplier;
 import java.util.stream.Stream;
 
-public class RecipesGui extends Screen implements IRecipesGui, IRecipeFocusSource {
+public class RecipesGui extends Screen implements IRecipesGui, IRecipeFocusSource, IETUIScreen {
 	private static final int borderPadding = 6;
 	private static final int minRecipePadding = 4;
 	private static final int navBarPadding = 2;
@@ -99,6 +100,11 @@ public class RecipesGui extends Screen implements IRecipesGui, IRecipeFocusSourc
 
 	@Nullable
 	private UIRoot uiRoot;
+
+	@Override
+	public @Nullable UIRoot uiRoot() {
+		return this.uiRoot;
+	}
 	@Nullable
 	private WindowFrame window;
 	@Nullable
@@ -288,7 +294,7 @@ public class RecipesGui extends Screen implements IRecipesGui, IRecipeFocusSourc
 
 	private UIElement navigationButton(boolean next, BooleanSupplier enabled, Runnable action) {
 		Textures textures = Internal.getTextures();
-		Button button = UI.iconButton(JivThemeRenderer.asDrawable(next ? textures.getArrowNext() : textures.getArrowPrevious()));
+		IconButton button = UI.iconButton(JivThemeRenderer.asDrawable(next ? textures.getArrowNext() : textures.getArrowPrevious()));
 		return button.size(smallButtonWidth, smallButtonHeight)
 			.enabledWhen(enabled)
 			.onClick(e -> action.run());

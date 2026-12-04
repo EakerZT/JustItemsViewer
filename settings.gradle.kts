@@ -7,7 +7,7 @@ pluginManagement {
 
 rootProject.name = "JustItemsViewer"
 
-val localEtUiLib = file("/Users/eaker/Desktop/test/et-uilib")
+val localEtUiLib = file("C:\\Users\\home\\Desktop\\eaker\\ET-UI-Lib")
 if (localEtUiLib.exists() && providers.gradleProperty("useRemoteEtUiLib").orElse("false").get() != "true") {
     includeBuild(localEtUiLib) {
         dependencySubstitution {

@@ -292,6 +292,11 @@ public class LookupHistoryOverlayLayoutTest {
 		}
 
 		@Override
+		public IConfigValue<Integer> minColumns() {
+			return value("minColumns", getMinColumns());
+		}
+
+		@Override
 		public int getMinColumns() {
 			return minColumns;
 		}

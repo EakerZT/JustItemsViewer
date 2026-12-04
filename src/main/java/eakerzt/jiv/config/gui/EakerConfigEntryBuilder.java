@@ -68,7 +68,7 @@ final class EakerConfigEntryBuilder {
 
 		UIElement control = createControl(configValue, editableSupplier, sink);
 
-		Button resetBtn = UI.button("↺").style(Button.Style.ICON);
+		Button resetBtn = UI.button("↺");
 		resetBtn.size(RESET_SIZE, RESET_SIZE)
 			.enabledWhen(() -> editableSupplier.getAsBoolean()
 				&& !Objects.equals(sink.currentValue(configValue), configValue.getDefaultValue()))

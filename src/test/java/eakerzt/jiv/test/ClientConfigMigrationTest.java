@@ -51,6 +51,11 @@ public class ClientConfigMigrationTest {
             var size = eakerzt.jiv.gui.overlay.ingredients.IngredientGridLayout.calculateSize(grid, available);
             assertEquals(40 * 18, size.height());
             assertEquals(Integer.MAX_VALUE, grid.getRowLimit());
+            assertEquals(4, grid.getMinColumns());
+            var narrow = new eakerzt.jiv.common.util.ImmutableRect2i(0, 0, 3 * 18, 180);
+            assertEquals(0, eakerzt.jiv.gui.overlay.ingredients.IngredientGridLayout.calculateSize(grid, narrow).width());
+            grid.minColumns().set(3);
+            assertEquals(3 * 18, eakerzt.jiv.gui.overlay.ingredients.IngredientGridLayout.calculateSize(grid, narrow).width());
         }
         String saved = Files.readString(file);
         assertFalse(saved.contains("jiv.config.client.ingredientList.maxRows"));

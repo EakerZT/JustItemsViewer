@@ -8,7 +8,7 @@ import eakerzt.jiv.gui.elements.JivThemeRenderer;
 import net.minecraft.network.chat.Component;
 import xyz.eaker.etuilib.core.Insets;
 import xyz.eaker.etuilib.core.UIElement;
-import xyz.eaker.etuilib.widget.Button;
+import xyz.eaker.etuilib.widget.IconButton;
 import xyz.eaker.etuilib.widget.UI;
 
 import java.util.List;
@@ -36,15 +36,13 @@ public final class RecipeOptionButtonsEar {
 
 		syncState(false);
 
-		Button bookmarksBtn = UI.iconButton(JivThemeRenderer.asDrawable(textures.getBookmarksFirst()))
-			.style(Button.Style.ICON)
+		IconButton bookmarksBtn = UI.iconButton(JivThemeRenderer.asDrawable(textures.getBookmarksFirst()))
 			.selectedWhen(() -> bookmarksFirst);
 		bookmarksBtn.size(BUTTON_SIZE, BUTTON_SIZE)
 			.richTooltip(() -> List.of(bookmarksFirst ? bookmarksEnabled : bookmarksDisabled))
 			.onClick(e -> toggleStage(RecipeSorterStage.BOOKMARKED));
 
-		Button craftableBtn = UI.iconButton(JivThemeRenderer.asDrawable(textures.getCraftableFirst()))
-			.style(Button.Style.ICON)
+		IconButton craftableBtn = UI.iconButton(JivThemeRenderer.asDrawable(textures.getCraftableFirst()))
 			.selectedWhen(() -> craftableFirst);
 		craftableBtn.size(BUTTON_SIZE, BUTTON_SIZE)
 			.richTooltip(() -> List.of(craftableFirst ? craftableEnabled : craftableDisabled))

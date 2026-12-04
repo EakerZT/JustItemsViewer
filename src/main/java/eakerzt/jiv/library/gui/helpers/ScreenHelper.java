@@ -19,6 +19,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import xyz.eaker.etuilib.neoforge.IETUIScreen;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -66,11 +67,18 @@ public class ScreenHelper implements IScreenHelper {
 			.map(IGlobalGuiHandler::getGuiExtraAreas)
 			.flatMap(Collection::stream);
 
+		Stream<Rect2i> etUiExclusionAreas = (screen instanceof IETUIScreen etScreen && etScreen.uiRoot() != null)
+			? etScreen.uiRoot().occupiedRects().stream()
+				.map(r -> new Rect2i(r.x(), r.y(), r.width(), r.height()))
+			: Stream.empty();
+
+		Stream<Rect2i> combined = Stream.concat(globalGuiHandlerExclusionAreas, etUiExclusionAreas);
+
 		if (screen instanceof AbstractContainerScreen<?> guiContainer) {
 			Stream<Rect2i> guiExtraAreas = this.guiContainerHandlers.getGuiExtraAreas(guiContainer);
-			return Stream.concat(globalGuiHandlerExclusionAreas, guiExtraAreas);
+			return Stream.concat(combined, guiExtraAreas);
 		} else {
-			return globalGuiHandlerExclusionAreas;
+			return combined;
 		}
 	}
 

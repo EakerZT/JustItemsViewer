@@ -45,6 +45,8 @@ import eakerzt.jiv.library.gui.recipes.layout.builder.RecipeLayoutBuilder;
 import eakerzt.jiv.library.ingredients.IIngredientManagerInternal;
 import eakerzt.jiv.library.gui.widgets.ScrollBoxRecipeWidget;
 import eakerzt.jiv.library.gui.widgets.ScrollGridRecipeWidget;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.ScreenPosition;
 import net.minecraft.client.renderer.Rect2i;
@@ -56,6 +58,8 @@ import org.apache.logging.log4j.Logger;
 import org.jspecify.annotations.Nullable;
 import org.jetbrains.annotations.Unmodifiable;
 import xyz.eaker.etuilib.core.UIElement;
+import xyz.eaker.etuilib.core.UIRoot;
+import xyz.eaker.etuilib.neoforge.GuiGraphicsCanvas;
 
 import java.time.Duration;
 import java.util.ArrayList;
@@ -97,6 +101,7 @@ public class RecipeLayout<R> implements IRecipeLayoutDrawable<R>, IRecipeExtrasB
 	private boolean displayedIngredientsUpdatePending;
 	private boolean declarativeUiResolved = false;
 	private @Nullable UIElement declarativeUi;
+	private @Nullable UIRoot standaloneUiRoot;
 
 	private ImmutableRect2i area;
 
@@ -246,7 +251,13 @@ public class RecipeLayout<R> implements IRecipeLayoutDrawable<R>, IRecipeExtrasB
 
 	@Override
 	public void drawRecipe(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		if (getDeclarativeUI() != null) {
+		UIElement ui = getDeclarativeUI();
+		if (ui != null) {
+			// Skip when already mounted in an external UIRoot (e.g. RecipesGui's RecipeCardElement).
+			if (ui.root() != null && ui.root() != standaloneUiRoot) {
+				return;
+			}
+			drawDeclarativeStandalone(guiGraphics, ui, mouseX, mouseY);
 			return;
 		}
 		ensureRecipeExtrasAreCreated();
@@ -298,6 +309,47 @@ public class RecipeLayout<R> implements IRecipeLayoutDrawable<R>, IRecipeExtrasB
 			}
 		}
 		poseStack.popMatrix();
+	}
+
+	private void drawDeclarativeStandalone(GuiGraphicsExtractor guiGraphics, UIElement ui, int mouseX, int mouseY) {
+		Font font = Minecraft.getInstance().font;
+		if (standaloneUiRoot == null || ui.root() != standaloneUiRoot) {
+			standaloneUiRoot = new UIRoot(ui);
+			standaloneUiRoot.setTextMeasurer(font::width, font.lineHeight);
+			standaloneUiRoot.setRichTextSupport(
+				text -> GuiGraphicsCanvas.measureWidth(font, text),
+				(text, maxWidth) -> GuiGraphicsCanvas.splitText(font, text, maxWidth)
+			);
+		}
+		int w = Math.max(1, area.getWidth());
+		int h = Math.max(1, area.getHeight());
+		standaloneUiRoot.resize(w, h);
+		standaloneUiRoot.layoutIfNeeded();
+
+		recipeBackground.draw(guiGraphics, getRectWithBorder());
+
+		final double recipeMouseX = mouseX - area.getX();
+		final double recipeMouseY = mouseY - area.getY();
+		standaloneUiRoot.onMouseMove(recipeMouseX, recipeMouseY);
+
+		IRecipeSlotsView recipeCategorySlotsView = () -> Collections.unmodifiableList(slots);
+		var poseStack = guiGraphics.pose();
+		poseStack.pushMatrix();
+		try {
+			poseStack.translate(area.getX(), area.getY());
+			standaloneUiRoot.render(new GuiGraphicsCanvas(guiGraphics, font, standaloneUiRoot.theme()));
+
+			for (IRecipeCategoryDecorator<R> decorator : recipeCategoryDecorators) {
+				poseStack.pushMatrix();
+				try {
+					decorator.draw(recipe, recipeCategory, recipeCategorySlotsView, guiGraphics, recipeMouseX, recipeMouseY);
+				} finally {
+					poseStack.popMatrix();
+				}
+			}
+		} finally {
+			poseStack.popMatrix();
+		}
 	}
 
 	@Override
@@ -440,6 +492,9 @@ public class RecipeLayout<R> implements IRecipeLayoutDrawable<R>, IRecipeExtrasB
 		ensureRecipeExtrasAreCreated();
 		for (IRecipeWidget widget : allWidgets) {
 			widget.tick();
+		}
+		if (standaloneUiRoot != null && declarativeUi != null && declarativeUi.root() == standaloneUiRoot) {
+			standaloneUiRoot.tick();
 		}
 		boolean ingredientsCycled = cycleTicker.tick();
 		if (ingredientsCycled || displayedIngredientsUpdatePending) {

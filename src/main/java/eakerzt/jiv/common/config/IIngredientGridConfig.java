@@ -7,6 +7,8 @@ import eakerzt.jiv.config.api.value.IConfigValue;
 public interface IIngredientGridConfig {
 	IConfigValue<Integer> maxColumns();
 
+	IConfigValue<Integer> minColumns();
+
 	int getMinColumns();
 
 	/** Sidebars use all available rows. Bounded auxiliary grids may supply a smaller limit. */

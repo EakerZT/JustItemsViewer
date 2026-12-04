@@ -185,7 +185,7 @@ public class ConfigScreen extends EakerConfigScreen {
 			.size(58, topBarH)
 			.onClick(e -> applyPendingChanges(() -> {}, () -> {}));
 
-		Button discardBtn = UI.button("↺").style(Button.Style.ICON);
+		Button discardBtn = UI.button("↺");
 		discardBtn.size(18, topBarH)
 			.enabledWhen(() -> !changeRequestPending && pendingCountState.get() > 0)
 			.richTooltip(() -> List.of(Component.translatable("jiv_config.config.screen.discard")))
@@ -193,7 +193,7 @@ public class ConfigScreen extends EakerConfigScreen {
 
 		Row topBar = UI.row(r -> r.alignCross(Align.CENTER).gap(4), searchField, applyBtn, discardBtn);
 		if (navigation.canOpenScreenList(parent)) {
-			Button modsBtn = UI.button("≡").style(Button.Style.ICON);
+			Button modsBtn = UI.button("≡");
 			modsBtn.size(18, topBarH)
 				.richTooltip(() -> List.of(Component.translatable("jiv_config.config.screen.list.title")))
 				.onClick(e -> requestLeave(() -> ConfigClientUtil.setScreen(navigation.createScreenList(parent))));
