@@ -4,6 +4,8 @@ import eakerzt.jiv.api.gui.drawable.IDrawable;
 import eakerzt.jiv.api.gui.drawable.IDrawableAnimated;
 import eakerzt.jiv.api.gui.drawable.IDrawableStatic;
 import eakerzt.jiv.api.gui.ingredient.IRecipeSlotDrawable;
+import eakerzt.jiv.api.gui.widgets.RecipeFluidSlotWidget;
+import eakerzt.jiv.api.gui.widgets.RecipeFluidTankWidget;
 import eakerzt.jiv.common.Internal;
 import eakerzt.jiv.common.gui.elements.DrawableAnimated;
 import eakerzt.jiv.common.gui.textures.Textures;
@@ -24,9 +26,25 @@ public final class JivRecipeUI {
 	private JivRecipeUI() {
 	}
 
-	/** Standard 18x18 themed recipe slot. */
+	/** Standard 18x18 themed recipe slot (or auto-sized to the wrapped slot's inner dimensions). */
 	public static JivRecipeSlotWidget slot(IRecipeSlotDrawable slot) {
 		return new JivRecipeSlotWidget(slot);
+	}
+
+	/** Capacity-free fluid slot that always fills the entire inner area. */
+	public static RecipeFluidSlotWidget fluidSlot(IRecipeSlotDrawable slot) {
+		return new JivFluidSlotWidget(slot);
+	}
+
+	/** Capacity-aware fluid tank that fills vertically according to {@code amount / capacity}. */
+	public static RecipeFluidTankWidget fluidTank(IRecipeSlotDrawable slot) {
+		return new JivFluidTankWidget(slot);
+	}
+
+	/** Wraps a JIV {@link IDrawable} as a non-interactive {@code et-uilib} element. */
+	public static UIElement drawable(IDrawable drawable) {
+		return UI.canvas(drawable.getWidth(), drawable.getHeight(), JivThemeRenderer.asDrawable(drawable))
+			.hitTestable(false);
 	}
 
 	/**

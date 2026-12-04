@@ -53,6 +53,79 @@ public void setRecipe(IRecipeLayoutBuilder builder, DemoRecipe recipe,
 
 如果用原始 `SlotDisplay` 表达输入，直接 `.add(display)` 能让 JIV 使用槽位上下文并保留解释器语义。自行解析时使用 `builder.getContextMap()`，避免用不完整上下文解析。
 
+## 声明式配方 API（推荐：`buildRecipe` + `buildRecipeUI`）
+
+对于新编写的自定义分类，推荐将**纯数据声明**与 **ET-UI-Lib 声明式渲染**彻底分离：
+
+- **`buildRecipe(IRecipeDataBuilder builder, T recipe, IFocusGroup focuses)`**：只声明命名槽位、原料及元数据（不写像素坐标、不配背景和流体尺寸），在启动建索引和创建配方布局时都会调用。
+- **`buildRecipeUI(IRecipeUIContext ctx, T recipe, IFocusGroup focuses)`**：仅在配方真正展示到屏幕上时懒加载调用，通过 `ctx` 直接获取公开槽位和装饰组件，再用 ET-UI-Lib 的 `UI.row` / `UI.column` / `UI.grid` / `UI.stack` 排版。
+
+> 原有的 `setRecipe(IRecipeLayoutBuilder, T, IFocusGroup)` 仍作为 `default` 空方法保留并在索引与布局阶段调用，老分类无需改动即可兼容；新分类只需覆写 `buildRecipe` 与 `buildRecipeUI`。
+
+### 1. 声明配方数据（`IRecipeDataBuilder`）
+
+| 方法 | 对应角色 | R/U 查询索引 | `+` 号自动转移 |
+| --- | --- | --- | --- |
+| `addInput(name, ...)` | `INPUT` | U 键（用途） | 会转移 |
+| `addOutput(name, ...)` | `OUTPUT` | R 键（合成） | 不转移 |
+| `addCatalyst(name, ...)` | `CRAFTING_STATION` | U 键（工作站/触媒） | 不转移 |
+| `addDecoration(name, ...)` | `RENDER_ONLY` | 不参与索引 | 不转移 |
+
+四个方法均支持直接传入 `ItemStack` / `ItemLike` / `Ingredient` / `List<ItemStack>` / `(Fluid, amount)`，或传入 `Consumer<IRecipeDataSlotBuilder>` 配置多候选、自定义 `IIngredientType`、`.chance(double)`、`.nonConsumed()` 与 `.tooltip(...)`。
+
+如果某条配方（如多方块 3D 结构预览）**不需要在主配方区生成标准 `RecipeSlot` 槽位与鼠标热区**，只需参与全局 R/U 查询索引，可使用：
+- `indexInput(...)` / `indexOutput(...)` / `indexCatalyst(...)`（无需槽位名，支持常见类型直传或 `Consumer<IIngredientAcceptor<?>>`）。
+
+### 2. 构建声明式界面（`IRecipeUIContext`）
+
+`IRecipeUIContext` 直接下发全部公开组件，无需引用任何 JIV 内部类：
+
+- **通用与物品槽**：`ctx.slot(name)` / `ctx.itemSlot(name)`（返回 `RecipeSlotWidget`，继承自 `AbstractSlotWidget`）、`ctx.outputSlot(name)`（26×26 大输出槽，返回 `UIElement`）
+- **自定义扩展**：`RecipeSlotWidget`、`RecipeFluidSlotWidget`、`RecipeFluidTankWidget` 均位于 `eakerzt.jiv.api.gui.widgets` 下并支持继承；第三方直接继承 `RecipeSlotWidget` 放进 `buildRecipeUI` 树中即可自动获得卡片相对坐标同步、悬停高亮、R/U 跳转与交互式 Tooltip。
+- **流体槽与流体罐**（按是否有容量拆分，均继承 `AbstractSlotWidget` 并支持 `.size(w, h)` 自动同步渲染与命中区）：
+
+| 组件 | 渲染方式 | Tooltip | 默认数量角标 (`showFluidAmount`) |
+| --- | --- | --- | --- |
+| `ctx.fluidSlot(name)` | **无容量，始终满格绘制**，避免小用量只剩 1–2px 细线 | 只显示用量（不显示容量分母） | 默认 `true`（可 `.showFluidAmount(false)` 关闭） |
+| `ctx.fluidTank(name)` / `ctx.fluidTank(name, capacity)` | **有容量，按 `amount / capacity` 从下往上画液位** | 默认显示 `用量 / 容量`（可 `.showCapacity(false)` 关闭） | 默认 `false`（可 `.showFluidAmount(true)` 开启） |
+
+- **可选槽位与按对象创建**：每个槽位方法都有 `findSlot` / `findItemSlot` / `findOutputSlot` / `findFluidSlot` / `findFluidTank` 返回 `Optional`，以及接收 `IRecipeSlotDrawable` 的重载（按名称找不到槽位时 `slot/itemSlot/fluidSlot/fluidTank/outputSlot` 会抛出 `IllegalArgumentException`）。
+- **常用配方装饰**：`ctx.arrow()`、`ctx.animatedArrow(ticksPerCycle)`、`ctx.animatedFlame(ticksPerCycle)`、`ctx.shapelessIcon()`、`ctx.plusIcon()`、`ctx.drawable(IDrawable)`、`ctx.scrollableText(lines, w, h)`、`ctx.scrollableSlotGrid(slots/role, cols, visibleRows)`。
+- **侧边收藏／转移按钮布局**：`ctx.moveRecipeButtons(x, y)`、`ctx.recipeButtonDirection(RecipeButtonDirection)` 或合体方法 `ctx.recipeButtons(x, y, direction)`，用于显式调整转移、收藏及插件按钮组的锚点坐标和展开方向（无需再保留 `setRecipe` 仅为了挪按钮）。
+- **配方窗口扩展**：`ctx.addScreenExtension(IRecipeScreenExtension)`，可在 `buildRecipeUI` 中直接登记自定义标题、左右侧栏、额外占用区域与拖拽捕获，无需再保留 `createRecipeExtras`。
+
+### 完整示例
+
+```java
+@Override
+public void buildRecipe(IRecipeDataBuilder builder, DemoMachineRecipe recipe, IFocusGroup focuses) {
+    builder
+        .addInput("item_in", recipe.input())
+        .addInput("fluid_in", recipe.fluid(), recipe.fluidAmount())
+        .addCatalyst("mold", recipe.mold())
+        .addOutput("out", recipe.output())
+        .addOutput("bonus", s -> s.add(recipe.bonus()).chance(0.25));
+}
+
+@Override
+public UIElement buildRecipeUI(IRecipeUIContext ctx, DemoMachineRecipe recipe, IFocusGroup focuses) {
+    return UI.row(r -> r.gap(6).alignCross(Align.CENTER),
+        // 无容量满格流体槽；如需按液位展示大储罐可改用：
+        // ctx.fluidTank("fluid_in", 4000).showFluidAmount(true).size(18, 54)
+        ctx.fluidSlot("fluid_in"),
+        ctx.itemSlot("item_in"),
+        ctx.itemSlot("mold"),
+        ctx.animatedArrow(200),
+        UI.column(c -> c.gap(2),
+            ctx.outputSlot("out"),
+            ctx.itemSlot("bonus")
+        )
+    );
+}
+```
+
+源码：[IRecipeDataBuilder](https://github.com/EakerZT/JustItemsViewer/blob/main/src/main/java/eakerzt/jiv/api/gui/builder/IRecipeDataBuilder.java)、[IRecipeUIContext](https://github.com/EakerZT/JustItemsViewer/blob/main/src/main/java/eakerzt/jiv/api/gui/builder/IRecipeUIContext.java)、[RecipeSlotWidget](https://github.com/EakerZT/JustItemsViewer/blob/main/src/main/java/eakerzt/jiv/api/gui/widgets/RecipeSlotWidget.java)、[RecipeFluidSlotWidget](https://github.com/EakerZT/JustItemsViewer/blob/main/src/main/java/eakerzt/jiv/api/gui/widgets/RecipeFluidSlotWidget.java)、[RecipeFluidTankWidget](https://github.com/EakerZT/JustItemsViewer/blob/main/src/main/java/eakerzt/jiv/api/gui/widgets/RecipeFluidTankWidget.java)。
+
 ## 注册分类、配方与工作站
 
 在插件的三个回调中分别调用：

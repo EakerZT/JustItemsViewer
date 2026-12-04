@@ -99,7 +99,8 @@ public final class RecipeLayoutsHost extends UIElement {
 	}
 
 	@Override
-	protected void onRender(IUICanvas canvas) {
+	protected void renderChildren(IUICanvas canvas) {
+		super.renderChildren(canvas);
 		if (!(canvas instanceof GuiGraphicsCanvas gg)) {
 			this.lastHoveredLayout = null;
 			return;

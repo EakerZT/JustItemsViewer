@@ -2,6 +2,7 @@ package eakerzt.jiv.gui.recipes;
 
 import eakerzt.jiv.api.gui.IRecipeLayoutDrawable;
 import eakerzt.jiv.api.gui.drawable.IScalableDrawable;
+import eakerzt.jiv.api.gui.widgets.RecipeSlotWidget;
 import eakerzt.jiv.common.Internal;
 import xyz.eaker.etuilib.core.Constraints;
 import xyz.eaker.etuilib.core.Rect;
@@ -33,7 +34,7 @@ public final class RecipeCardElement extends UIElement {
 	}
 
 	private void bindSlotsRecursive(UIElement node) {
-		if (node instanceof JivRecipeSlotWidget slotWidget) {
+		if (node instanceof RecipeSlotWidget slotWidget) {
 			slotWidget.bindRecipeOrigin(this::contentOrigin);
 		}
 		for (UIElement child : node.children()) {

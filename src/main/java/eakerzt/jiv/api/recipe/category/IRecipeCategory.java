@@ -1,6 +1,7 @@
 package eakerzt.jiv.api.recipe.category;
 
 import com.mojang.serialization.Codec;
+import eakerzt.jiv.api.gui.builder.IRecipeDataBuilder;
 import eakerzt.jiv.api.gui.builder.IRecipeLayoutBuilder;
 import eakerzt.jiv.api.gui.builder.IRecipeSlotBuilder;
 import eakerzt.jiv.api.gui.builder.IRecipeUIContext;
@@ -83,12 +84,28 @@ public interface IRecipeCategory<T> {
 	IDrawable getIcon();
 
 	/**
+	 * Declares this recipe's named slots and ingredients using the pure data builder.
+	 *
+	 * <p>Preferred for new categories paired with {@link #buildRecipeUI}. Invoked both during
+	 * recipe indexing and when constructing a recipe layout. Legacy categories may continue
+	 * implementing {@link #setRecipe} instead.
+	 */
+	default void buildRecipe(IRecipeDataBuilder builder, T recipe, IFocusGroup focuses) {
+
+	}
+
+	/**
 	 * Sets all the recipe's ingredients by filling out an instance of {@link IRecipeLayoutBuilder}.
 	 * This is used by JIV for lookups, to figure out what ingredients are inputs and outputs for a recipe.
 	 *
+	 * <p>Retained for compatibility with legacy categories. New categories paired with
+	 * {@link #buildRecipeUI} may implement {@link #buildRecipe} instead.
+	 *
 	 * @since 9.4.0
 	 */
-	void setRecipe(IRecipeLayoutBuilder builder, T recipe, IFocusGroup focuses);
+	default void setRecipe(IRecipeLayoutBuilder builder, T recipe, IFocusGroup focuses) {
+
+	}
 
 	/**
 	 * Create per-recipe extras like {@link IRecipeWidget} and {@link IJivInputHandler}.

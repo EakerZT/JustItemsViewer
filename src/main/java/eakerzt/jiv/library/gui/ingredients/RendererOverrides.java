@@ -35,6 +35,16 @@ public class RendererOverrides {
 		this.overrides.put(ingredientType, ingredientRenderer);
 	}
 
+	public <T> void setOverride(IIngredientType<T> ingredientType, IIngredientRenderer<T> ingredientRenderer) {
+		int width = ingredientRenderer.getWidth();
+		int height = ingredientRenderer.getHeight();
+		Preconditions.checkArgument(width > 0, "ingredient renderer width must be > 0");
+		Preconditions.checkArgument(height > 0, "ingredient renderer height must be > 0");
+		this.width = width;
+		this.height = height;
+		this.overrides.put(ingredientType, ingredientRenderer);
+	}
+
 	public <T> Optional<IIngredientRenderer<T>> getIngredientRenderer(IIngredientType<T> ingredientType) {
 		@SuppressWarnings("unchecked")
 		IIngredientRenderer<T> ingredientRenderer = (IIngredientRenderer<T>) overrides.get(ingredientType);

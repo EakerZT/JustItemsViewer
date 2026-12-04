@@ -41,7 +41,9 @@ import eakerzt.jiv.common.util.MathUtil;
 import eakerzt.jiv.common.util.LimitedLogger;
 import eakerzt.jiv.library.gui.ingredients.CycleTicker;
 import eakerzt.jiv.library.gui.ingredients.RecipeSlot;
+import eakerzt.jiv.library.gui.recipes.layout.builder.RecipeDataBuilderAdapter;
 import eakerzt.jiv.library.gui.recipes.layout.builder.RecipeLayoutBuilder;
+import eakerzt.jiv.gui.recipes.RecipeUIContext;
 import eakerzt.jiv.library.ingredients.IIngredientManagerInternal;
 import eakerzt.jiv.library.gui.widgets.ScrollBoxRecipeWidget;
 import eakerzt.jiv.library.gui.widgets.ScrollGridRecipeWidget;
@@ -93,8 +95,9 @@ public class RecipeLayout<R> implements IRecipeLayoutDrawable<R>, IRecipeExtrasB
 	private final R recipe;
 	private final IScalableDrawable recipeBackground;
 	private final int recipeBorderPadding;
-	private final ImmutableRect2i recipeTransferButtonArea;
-	private final RecipeButtonLayout recipeButtonLayout;
+	private ImmutableRect2i recipeTransferButtonArea;
+	private RecipeButtonDirection recipeButtonDirection;
+	private RecipeButtonLayout recipeButtonLayout;
 	private final @Nullable ShapelessIcon shapelessIcon;
 	private final RecipeLayoutInputHandler<R> inputHandler;
 	private boolean extrasCreated = false;
@@ -117,6 +120,7 @@ public class RecipeLayout<R> implements IRecipeLayoutDrawable<R>, IRecipeExtrasB
 	) {
 		RecipeLayoutBuilder<T> builder = new RecipeLayoutBuilder<>(recipeCategory, recipe, ingredientManager, contextMap);
 		try {
+			recipeCategory.buildRecipe(new RecipeDataBuilderAdapter(builder), recipe, focuses);
 			recipeCategory.setRecipe(builder, recipe, focuses);
 			return builder.buildRecipeLayout(focuses, decorators, recipeBackground, recipeBorderPadding)
 				.<IRecipeLayoutDrawable<T>>map(layout -> layout);
@@ -180,7 +184,8 @@ public class RecipeLayout<R> implements IRecipeLayoutDrawable<R>, IRecipeExtrasB
 			RECIPE_BUTTON_SIZE,
 			RECIPE_BUTTON_SIZE
 		);
-		this.recipeButtonLayout = new RecipeButtonLayout(recipeTransferButtonArea, recipeButtonDirection,
+		this.recipeButtonDirection = java.util.Objects.requireNonNull(recipeButtonDirection);
+		this.recipeButtonLayout = new RecipeButtonLayout(recipeTransferButtonArea, this.recipeButtonDirection,
 			recipeCategory.getHeight() + recipeBorderPadding * 2);
 
 		this.recipe = recipe;
@@ -203,30 +208,34 @@ public class RecipeLayout<R> implements IRecipeLayoutDrawable<R>, IRecipeExtrasB
 	public @Nullable UIElement getDeclarativeUI() {
 		if (!declarativeUiResolved) {
 			declarativeUiResolved = true;
-			IRecipeUIContext ctx = new IRecipeUIContext() {
-				@Override
-				public List<IRecipeSlotDrawable> slots() {
-					return Collections.unmodifiableList(slots);
-				}
-
-				@Override
-				public List<IRecipeSlotDrawable> slots(RecipeIngredientRole role) {
-					return slots.stream().filter(s -> s.getRole() == role).toList();
-				}
-
-				@Override
-				public Optional<IRecipeSlotDrawable> slotByName(String slotName) {
-					return slots.stream().filter(s -> s.getSlotName().map(slotName::equals).orElse(false)).findFirst();
-				}
-
-				@Override
-				public boolean isShapeless() {
-					return shapelessIcon != null;
-				}
-			};
+			IRecipeUIContext ctx = new RecipeUIContext(
+				slots,
+				shapelessIcon != null,
+				this::moveRecipeButtons,
+				this::setRecipeButtonDirection,
+				this::addScreenExtension
+			);
 			declarativeUi = recipeCategory.buildRecipeUI(ctx, recipe, focuses);
 		}
 		return declarativeUi;
+	}
+
+	private void moveRecipeButtons(int posX, int posY) {
+		this.recipeTransferButtonArea = new ImmutableRect2i(posX, posY, RECIPE_BUTTON_SIZE, RECIPE_BUTTON_SIZE);
+		rebuildRecipeButtonLayout();
+	}
+
+	private void setRecipeButtonDirection(RecipeButtonDirection direction) {
+		this.recipeButtonDirection = java.util.Objects.requireNonNull(direction);
+		rebuildRecipeButtonLayout();
+	}
+
+	private void rebuildRecipeButtonLayout() {
+		this.recipeButtonLayout = new RecipeButtonLayout(
+			recipeTransferButtonArea,
+			recipeButtonDirection,
+			recipeCategory.getHeight() + recipeBorderPadding * 2
+		);
 	}
 
 	public int getBorderPadding() {
@@ -240,6 +249,7 @@ public class RecipeLayout<R> implements IRecipeLayoutDrawable<R>, IRecipeExtrasB
 
 	@Override
 	public List<eakerzt.jiv.api.gui.widgets.IRecipeScreenExtension> getScreenExtensions() {
+		getDeclarativeUI();
 		ensureRecipeExtrasAreCreated();
 		return List.copyOf(screenExtensions);
 	}
@@ -458,11 +468,13 @@ public class RecipeLayout<R> implements IRecipeLayoutDrawable<R>, IRecipeExtrasB
 
 	@Override
 	public Rect2i getSideButtonArea(int buttonIndex) {
+		getDeclarativeUI();
 		return recipeButtonLayout.getArea(buttonIndex);
 	}
 
 	@Override
 	public Rect2i getSideButtonArea(int buttonIndex, int visibleButtonCount) {
+		getDeclarativeUI();
 		return recipeButtonLayout.getArea(buttonIndex, visibleButtonCount);
 	}
 

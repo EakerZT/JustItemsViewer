@@ -3,6 +3,7 @@ package eakerzt.jiv.library.util;
 import eakerzt.jiv.api.recipe.category.IRecipeCategory;
 import eakerzt.jiv.common.util.ErrorUtil;
 import eakerzt.jiv.library.focus.FocusGroup;
+import eakerzt.jiv.library.gui.recipes.layout.builder.RecipeDataBuilderAdapter;
 import eakerzt.jiv.library.gui.recipes.supplier.builder.IngredientSupplierBuilder;
 import eakerzt.jiv.library.ingredients.RecipeIngredientSupplier;
 import eakerzt.jiv.library.ingredients.IIngredientManagerInternal;
@@ -22,6 +23,7 @@ public final class IngredientSupplierHelper {
 			return builder.buildIngredientSupplier();
 		}
 		try {
+			recipeCategory.buildRecipe(new RecipeDataBuilderAdapter(builder), recipe, FocusGroup.EMPTY);
 			recipeCategory.setRecipe(builder, recipe, FocusGroup.EMPTY);
 		} catch (RuntimeException | LinkageError e) {
 			String recipeInfo = ErrorUtil.getRecipeInfo(recipeCategory, recipe);

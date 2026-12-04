@@ -4,6 +4,7 @@ import com.mojang.datafixers.util.Either;
 import eakerzt.jiv.api.gui.builder.IIngredientAcceptor;
 import eakerzt.jiv.api.gui.builder.ITooltipBuilder;
 import eakerzt.jiv.api.gui.drawable.IDrawable;
+import eakerzt.jiv.api.gui.drawable.TilingDirection;
 import eakerzt.jiv.api.gui.ingredient.IRecipeSlotDrawable;
 import eakerzt.jiv.api.gui.ingredient.IRecipeSlotRichTooltipCallback;
 import eakerzt.jiv.api.gui.ingredient.IRecipeSlotView;
@@ -52,7 +53,7 @@ public class RecipeSlot implements IRecipeSlotView, IRecipeSlotDrawable {
 	private final RecipeSlotIngredients ingredients;
 	private final ICycler cycler;
 	private final List<IRecipeSlotRichTooltipCallback> tooltipCallbacks;
-	private final @Nullable RendererOverrides rendererOverrides;
+	private @Nullable RendererOverrides rendererOverrides;
 	private final @Nullable OffsetDrawable background;
 	private final @Nullable IDrawable overlay;
 	private final @Nullable String slotName;
@@ -75,6 +76,68 @@ public class RecipeSlot implements IRecipeSlotView, IRecipeSlotDrawable {
 	}
 
 	public void setShowFluidAmount(boolean showFluidAmount) { this.showFluidAmount = showFluidAmount; }
+
+	public int getWidth() {
+		return this.rect.width();
+	}
+
+	public int getHeight() {
+		return this.rect.height();
+	}
+
+	public void setSize(int width, int height) {
+		int w = Math.max(1, width);
+		int h = Math.max(1, height);
+		if (this.rect.width() != w || this.rect.height() != h) {
+			this.rect = new ImmutableRect2i(this.rect.x(), this.rect.y(), w, h);
+		}
+	}
+
+	public void configureFluidSlot(int width, int height, TilingDirection tilingDirection) {
+		eakerzt.jiv.common.platform.IPlatformFluidHelperInternal<?> fluidHelper = Services.PLATFORM.getFluidHelper();
+		configureFluidSlot(fluidHelper, width, height, tilingDirection);
+	}
+
+	private <T> void configureFluidSlot(
+		eakerzt.jiv.common.platform.IPlatformFluidHelperInternal<T> fluidHelper,
+		int width,
+		int height,
+		TilingDirection tilingDirection
+	) {
+		int w = Math.max(1, width);
+		int h = Math.max(1, height);
+		var type = fluidHelper.getFluidIngredientType();
+		var renderer = eakerzt.jiv.library.render.FluidTankRenderer.createFullFill(fluidHelper, type, w, h, tilingDirection);
+		setRendererOverride(type, renderer, w, h);
+	}
+
+	public void configureFluidTank(long capacity, boolean showCapacity, int width, int height, TilingDirection tilingDirection) {
+		eakerzt.jiv.common.platform.IPlatformFluidHelperInternal<?> fluidHelper = Services.PLATFORM.getFluidHelper();
+		configureFluidTank(fluidHelper, capacity, showCapacity, width, height, tilingDirection);
+	}
+
+	private <T> void configureFluidTank(
+		eakerzt.jiv.common.platform.IPlatformFluidHelperInternal<T> fluidHelper,
+		long capacity,
+		boolean showCapacity,
+		int width,
+		int height,
+		TilingDirection tilingDirection
+	) {
+		int w = Math.max(1, width);
+		int h = Math.max(1, height);
+		var type = fluidHelper.getFluidIngredientType();
+		var renderer = new eakerzt.jiv.library.render.FluidTankRenderer<>(fluidHelper, type, capacity, showCapacity, w, h, tilingDirection);
+		setRendererOverride(type, renderer, w, h);
+	}
+
+	private <T> void setRendererOverride(IIngredientType<T> type, IIngredientRenderer<T> renderer, int width, int height) {
+		if (this.rendererOverrides == null) {
+			this.rendererOverrides = new RendererOverrides();
+		}
+		this.rendererOverrides.setOverride(type, renderer);
+		setSize(width, height);
+	}
 
 	public java.util.OptionalLong getDisplayedFluidAmount() {
 		if (!showFluidAmount) return java.util.OptionalLong.empty();

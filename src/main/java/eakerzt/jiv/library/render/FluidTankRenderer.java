@@ -37,6 +37,7 @@ public class FluidTankRenderer<T> implements IIngredientRenderer<T> {
 	private final int width;
 	private final int height;
 	private final TilingDirection tilingDirection;
+	private final boolean fillByRatio;
 
 	enum TooltipMode {
 		SHOW_AMOUNT,
@@ -45,7 +46,26 @@ public class FluidTankRenderer<T> implements IIngredientRenderer<T> {
 	}
 
 	public FluidTankRenderer(IPlatformFluidHelperInternal<T> fluidHelper) {
-		this(fluidHelper, fluidHelper.getFluidIngredientType(), fluidHelper.bucketVolume(), TooltipMode.ITEM_LIST, 16, 16, TilingDirection.UP_RIGHT);
+		this(fluidHelper, fluidHelper.getFluidIngredientType(), fluidHelper.bucketVolume(), TooltipMode.ITEM_LIST, 16, 16, TilingDirection.UP_RIGHT, true);
+	}
+
+	public static <T> FluidTankRenderer<T> createFullFill(
+		IPlatformFluidHelperInternal<T> fluidHelper,
+		IIngredientTypeWithSubtypes<Fluid, T> type,
+		int width,
+		int height,
+		TilingDirection tilingDirection
+	) {
+		return new FluidTankRenderer<>(
+			fluidHelper,
+			type,
+			Math.max(1L, fluidHelper.bucketVolume()),
+			TooltipMode.SHOW_AMOUNT,
+			width,
+			height,
+			tilingDirection,
+			false
+		);
 	}
 
 	public FluidTankRenderer(
@@ -64,7 +84,8 @@ public class FluidTankRenderer<T> implements IIngredientRenderer<T> {
 			getTooltipMode(showCapacity),
 			width,
 			height,
-			tilingDirection
+			tilingDirection,
+			true
 		);
 	}
 
@@ -82,7 +103,8 @@ public class FluidTankRenderer<T> implements IIngredientRenderer<T> {
 		TooltipMode tooltipMode,
 		int width,
 		int height,
-		TilingDirection tilingDirection
+		TilingDirection tilingDirection,
+		boolean fillByRatio
 	) {
 		Preconditions.checkArgument(capacity > 0, "capacity must be > 0");
 		Preconditions.checkArgument(width > 0, "width must be > 0");
@@ -96,6 +118,7 @@ public class FluidTankRenderer<T> implements IIngredientRenderer<T> {
 		this.width = width;
 		this.height = height;
 		this.tilingDirection = tilingDirection;
+		this.fillByRatio = fillByRatio;
 	}
 
 	@Override
@@ -116,8 +139,13 @@ public class FluidTankRenderer<T> implements IIngredientRenderer<T> {
 
 				long amount = fluidHelper.getAmount(ingredient);
 				if (amount > 0) {
-					long longScaledAmount = (amount * height) / capacity;
-					int scaledAmount = Math.clamp(longScaledAmount, MIN_FLUID_HEIGHT, height);
+					int scaledAmount;
+					if (!fillByRatio) {
+						scaledAmount = height;
+					} else {
+						long longScaledAmount = (amount * height) / capacity;
+						scaledAmount = Math.clamp(longScaledAmount, MIN_FLUID_HEIGHT, height);
+					}
 					drawTiledSprite(
 						guiGraphics,
 						width,
