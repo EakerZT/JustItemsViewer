@@ -122,7 +122,7 @@ sourceSets.main {
 
 dependencies {
     implementation("org.jetbrains:annotations:26.0.2")
-    implementation("io.github.eakerzt:etuilib-26.1.2-neoforge:0.1")
+    implementation("io.github.eakerzt:etuilib-26.1.2-neoforge:0.2")
     testImplementation("org.junit.jupiter:junit-jupiter:${propertyValue("jUnitVersion")}")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
