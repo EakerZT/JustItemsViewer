@@ -8,7 +8,7 @@ import org.jetbrains.annotations.ApiStatus;
  *
  * <p>Unlike {@link IRecipeSlotBuilder}, this builder intentionally excludes layout coordinates,
  * slot backgrounds, and fluid renderer sizing so recipe data declarations remain decoupled from
- * declarative {@code et-uilib} rendering in {@code IRecipeCategory#buildRecipeUI}.
+ * declarative {@code etlib} rendering in {@code IRecipeCategory#buildRecipeUI}.
  */
 @ApiStatus.NonExtendable
 public interface IRecipeDataSlotBuilder extends IIngredientAcceptor<IRecipeDataSlotBuilder> {

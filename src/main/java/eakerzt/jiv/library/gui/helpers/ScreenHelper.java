@@ -19,7 +19,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import xyz.eaker.etuilib.neoforge.IETUIScreen;
+import xyz.eaker.etlib.api.ui.IETUIScreen;
 
 import java.util.ArrayList;
 import java.util.Collection;

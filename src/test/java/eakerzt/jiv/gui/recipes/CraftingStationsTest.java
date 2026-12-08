@@ -4,10 +4,10 @@ import eakerzt.jiv.common.util.ImmutableRect2i;
 import eakerzt.jiv.api.gui.builder.IIngredientAcceptor;
 import eakerzt.jiv.api.gui.ingredient.IRecipeSlotDrawable;
 import eakerzt.jiv.api.helpers.IGuiHelper;
-import xyz.eaker.etuilib.core.Rect;
-import xyz.eaker.etuilib.core.UIElement;
-import xyz.eaker.etuilib.core.UIRoot;
-import xyz.eaker.etuilib.widget.UI;
+import xyz.eaker.etlib.ui.core.Rect;
+import xyz.eaker.etlib.ui.core.UIElement;
+import xyz.eaker.etlib.ui.core.UIRoot;
+import xyz.eaker.etlib.api.ui.ETUI;
 
 import java.lang.reflect.Proxy;
 import java.util.ArrayList;
@@ -149,7 +149,7 @@ public class CraftingStationsTest {
 		List<Consumer<IIngredientAcceptor<?>>> stations = IntStream.range(0, 11)
 			.<Consumer<IIngredientAcceptor<?>>>mapToObj(index -> acceptor -> {}).toList();
 		ear.updateStations(stations, 100);
-		var window = UI.window(frame -> frame.body(new UIElement().size(198, 200)).addLeftEar(ear, 0));
+		var window = ETUI.window(frame -> frame.body(new UIElement().size(198, 200)).addLeftEar(ear, 0));
 		UIRoot root = new UIRoot(window);
 		try {
 			root.resize(640, 480);

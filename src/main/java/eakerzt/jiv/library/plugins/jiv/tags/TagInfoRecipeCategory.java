@@ -29,9 +29,9 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Items;
 import org.apache.commons.lang3.StringUtils;
 import org.jspecify.annotations.Nullable;
-import xyz.eaker.etuilib.core.Align;
-import xyz.eaker.etuilib.core.UIElement;
-import xyz.eaker.etuilib.widget.UI;
+import xyz.eaker.etlib.ui.core.Align;
+import xyz.eaker.etlib.ui.core.UIElement;
+import xyz.eaker.etlib.api.ui.ETUI;
 
 import java.util.List;
 
@@ -106,12 +106,12 @@ public class TagInfoRecipeCategory<R extends ITagInfoRecipe, T extends IRecipeTy
 			.withStyle(style -> style.withColor(TextColor.fromRgb(JivGuiColors.getColor(GuiColor.TAG_INFORMATION_IDENTIFIER_TEXT) & 0xFFFFFF)));
 		List<IRecipeSlotDrawable> ingredientSlots = ctx.slots(RecipeIngredientRole.RENDER_ONLY);
 
-		return UI.column(c -> c.gap(2).alignCross(Align.CENTER),
-			UI.richLabel(tagName)
+		return ETUI.column(c -> c.gap(2).alignCross(Align.CENTER),
+			ETUI.richLabel(tagName)
 				.color(() -> JivGuiColors.getColor(GuiColor.TAG_INFORMATION_TEXT))
 				.textAlign(Align.CENTER)
 				.width(WIDTH),
-			UI.richLabel(tagId)
+			ETUI.richLabel(tagId)
 				.textAlign(Align.CENTER)
 				.width(WIDTH),
 			JivRecipeUI.scrollableSlotGrid(ingredientSlots, 7, 5)

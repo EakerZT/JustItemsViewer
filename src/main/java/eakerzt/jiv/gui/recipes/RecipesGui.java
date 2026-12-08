@@ -54,17 +54,17 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import org.jspecify.annotations.Nullable;
-import xyz.eaker.etuilib.core.Align;
-import xyz.eaker.etuilib.core.Insets;
-import xyz.eaker.etuilib.core.Rect;
-import xyz.eaker.etuilib.core.UIElement;
-import xyz.eaker.etuilib.core.UIRoot;
-import xyz.eaker.etuilib.neoforge.GuiGraphicsCanvas;
-import xyz.eaker.etuilib.neoforge.IETUIScreen;
-import xyz.eaker.etuilib.render.IUICanvas;
-import xyz.eaker.etuilib.widget.IconButton;
-import xyz.eaker.etuilib.widget.UI;
-import xyz.eaker.etuilib.widget.WindowFrame;
+import xyz.eaker.etlib.ui.core.Align;
+import xyz.eaker.etlib.ui.core.Insets;
+import xyz.eaker.etlib.ui.core.Rect;
+import xyz.eaker.etlib.ui.core.UIElement;
+import xyz.eaker.etlib.ui.core.UIRoot;
+import xyz.eaker.etlib.api.ui.GuiGraphicsCanvas;
+import xyz.eaker.etlib.api.ui.IETUIScreen;
+import xyz.eaker.etlib.ui.render.IUICanvas;
+import xyz.eaker.etlib.ui.widget.IconButton;
+import xyz.eaker.etlib.api.ui.ETUI;
+import xyz.eaker.etlib.ui.widget.WindowFrame;
 
 import java.util.List;
 import java.util.Optional;
@@ -242,7 +242,7 @@ public class RecipesGui extends Screen implements IRecipesGui, IRecipeFocusSourc
 			titleElement,
 			navigationButton(true, logic::hasMultipleCategories, () -> logic.nextRecipeCategory())
 		);
-		UIElement pageLabel = UI.label(() -> pageString)
+		UIElement pageLabel = ETUI.label(() -> pageString)
 			.color(() -> JivGuiColors.getColor(GuiColor.PAGE_NAVIGATION_TEXT))
 			.shadow(true)
 			.textAlign(Align.CENTER)
@@ -254,9 +254,9 @@ public class RecipesGui extends Screen implements IRecipesGui, IRecipeFocusSourc
 		);
 		this.body = createBody(categoryNavigation, pageNavigation, layoutsHost, recipeGuiSize.ySize());
 		recipeGuiTabs.initDslLayout(idealArea.width() - 4);
-		this.tabNavigation = UI.row(r -> r.alignCross(Align.CENTER),
-			UI.spacer(1), recipeGuiTabs.navigation(), UI.spacer(1)).width(minGuiWidth);
-		this.window = UI.window(frame -> frame
+		this.tabNavigation = ETUI.row(r -> r.alignCross(Align.CENTER),
+			ETUI.spacer(1), recipeGuiTabs.navigation(), ETUI.spacer(1)).width(minGuiWidth);
+		this.window = ETUI.window(frame -> frame
 			.body(body)
 			.panelOffsetY(guiTop - (height - recipeGuiSize.ySize()) / 2)
 			.tabSize(RecipeGuiTab.TAB_WIDTH, RecipeGuiTab.TAB_HEIGHT)
@@ -286,7 +286,7 @@ public class RecipesGui extends Screen implements IRecipesGui, IRecipeFocusSourc
 
 	static UIElement createBody(UIElement categoryNavigation, UIElement pageNavigation, RecipeLayoutsHost layoutsHost, int height) {
 		layoutsHost.weight(1).alignSelf(Align.STRETCH);
-		return UI.column(c -> c.gap(navBarPadding).alignCross(Align.CENTER),
+		return ETUI.column(c -> c.gap(navBarPadding).alignCross(Align.CENTER),
 			categoryNavigation, pageNavigation, layoutsHost)
 			.padding(new Insets(borderPadding, 4, borderPadding, borderPadding))
 			.size(minGuiWidth, height);
@@ -294,14 +294,14 @@ public class RecipesGui extends Screen implements IRecipesGui, IRecipeFocusSourc
 
 	private UIElement navigationButton(boolean next, BooleanSupplier enabled, Runnable action) {
 		Textures textures = Internal.getTextures();
-		IconButton button = UI.iconButton(JivThemeRenderer.asDrawable(next ? textures.getArrowNext() : textures.getArrowPrevious()));
+		IconButton button = ETUI.iconButton(JivThemeRenderer.asDrawable(next ? textures.getArrowNext() : textures.getArrowPrevious()));
 		return button.size(smallButtonWidth, smallButtonHeight)
 			.enabledWhen(enabled)
 			.onClick(e -> action.run());
 	}
 
 	private UIElement navigationRow(UIElement previous, UIElement label, UIElement next) {
-		return UI.row(r -> r.alignCross(Align.CENTER), previous, label, next)
+		return ETUI.row(r -> r.alignCross(Align.CENTER), previous, label, next)
 			.size(minGuiWidth - 2 * borderPadding, smallButtonHeight)
 			.background((canvas, rect) -> canvas.fillRect(rect.x(), rect.y(), rect.width(), rect.height(),
 				JivGuiColors.getColor(GuiColor.PAGE_NAVIGATION_BACKGROUND)));

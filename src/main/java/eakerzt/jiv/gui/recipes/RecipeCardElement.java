@@ -4,15 +4,15 @@ import eakerzt.jiv.api.gui.IRecipeLayoutDrawable;
 import eakerzt.jiv.api.gui.drawable.IScalableDrawable;
 import eakerzt.jiv.api.gui.widgets.RecipeSlotWidget;
 import eakerzt.jiv.common.Internal;
-import xyz.eaker.etuilib.core.Constraints;
-import xyz.eaker.etuilib.core.Rect;
-import xyz.eaker.etuilib.core.Size;
-import xyz.eaker.etuilib.core.UIElement;
-import xyz.eaker.etuilib.neoforge.GuiGraphicsCanvas;
-import xyz.eaker.etuilib.render.IUICanvas;
+import xyz.eaker.etlib.ui.core.Constraints;
+import xyz.eaker.etlib.ui.core.Rect;
+import xyz.eaker.etlib.ui.core.Size;
+import xyz.eaker.etlib.ui.core.UIElement;
+import xyz.eaker.etlib.api.ui.GuiGraphicsCanvas;
+import xyz.eaker.etlib.ui.render.IUICanvas;
 
 /**
- * Unified {@code et-uilib} card container for a single recipe built via {@code IRecipeCategory#buildRecipeUI}.
+ * Unified {@code etlib} card container for a single recipe built via {@code IRecipeCategory#buildRecipeUI}.
  *
  * <p>Draws the recipe border frame around the category's {@link UIElement}, binds all nested
  * {@link JivRecipeSlotWidget} instances to the card's inner origin, and keeps the underlying

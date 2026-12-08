@@ -21,9 +21,9 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
-import xyz.eaker.etuilib.core.Align;
-import xyz.eaker.etuilib.core.UIElement;
-import xyz.eaker.etuilib.widget.UI;
+import xyz.eaker.etlib.ui.core.Align;
+import xyz.eaker.etlib.ui.core.UIElement;
+import xyz.eaker.etlib.api.ui.ETUI;
 
 import java.text.NumberFormat;
 import java.util.List;
@@ -90,11 +90,11 @@ public abstract class AbstractFuelCategory extends AbstractRecipeCategory<IJivFu
 		}
 		int burnTime = recipe.getBurnTime() / burnDivisor;
 		Component smeltCountText = createSmeltCountText(recipe.getBurnTime());
-		return UI.row(r -> r.gap(4).alignCross(Align.CENTER),
-			UI.column(c -> c.gap(2).alignCross(Align.CENTER),
+		return ETUI.row(r -> r.gap(4).alignCross(Align.CENTER),
+			ETUI.column(c -> c.gap(2).alignCross(Align.CENTER),
 				JivRecipeUI.animatedFlame(burnTime),
 				JivRecipeUI.slot(allSlots.getFirst())),
-			UI.richLabel(smeltCountText)
+			ETUI.richLabel(smeltCountText)
 				.color(() -> JivGuiColors.getColor(GuiColor.RECIPE_FUEL_SMELT_COUNT_TEXT))
 				.textAlign(Align.CENTER)
 				.weight(1)

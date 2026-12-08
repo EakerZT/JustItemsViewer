@@ -34,9 +34,9 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.level.block.Blocks;
 import org.jspecify.annotations.Nullable;
-import xyz.eaker.etuilib.core.Align;
-import xyz.eaker.etuilib.core.UIElement;
-import xyz.eaker.etuilib.widget.UI;
+import xyz.eaker.etlib.ui.core.Align;
+import xyz.eaker.etlib.ui.core.UIElement;
+import xyz.eaker.etlib.api.ui.ETUI;
 
 import java.util.List;
 
@@ -91,9 +91,9 @@ public class CraftingRecipeCategory extends AbstractRecipeCategory<RecipeHolder<
 			return null;
 		}
 		UIElement[] inputWidgets = inputs.stream().map(JivRecipeUI::slot).toArray(UIElement[]::new);
-		return UI.stack(s -> {
-			s.put(UI.row(r -> r.gap(7).alignCross(Align.CENTER),
-				UI.grid(g -> g.columns(3).cellSize(18, 18), inputWidgets),
+		return ETUI.stack(s -> {
+			s.put(ETUI.row(r -> r.gap(7).alignCross(Align.CENTER),
+				ETUI.grid(g -> g.columns(3).cellSize(18, 18), inputWidgets),
 				JivRecipeUI.arrow(),
 				JivRecipeUI.outputSlot(outputs.getFirst())
 			));

@@ -5,11 +5,11 @@ import eakerzt.jiv.common.util.ImmutableRect2i;
 import eakerzt.jiv.library.gui.recipes.RecipeLayout;
 import net.minecraft.client.renderer.Rect2i;
 import org.jspecify.annotations.Nullable;
-import xyz.eaker.etuilib.core.Constraints;
-import xyz.eaker.etuilib.core.Size;
-import xyz.eaker.etuilib.core.UIElement;
-import xyz.eaker.etuilib.neoforge.GuiGraphicsCanvas;
-import xyz.eaker.etuilib.render.IUICanvas;
+import xyz.eaker.etlib.ui.core.Constraints;
+import xyz.eaker.etlib.ui.core.Size;
+import xyz.eaker.etlib.ui.core.UIElement;
+import xyz.eaker.etlib.api.ui.GuiGraphicsCanvas;
+import xyz.eaker.etlib.ui.render.IUICanvas;
 
 import java.util.ArrayList;
 import java.util.List;

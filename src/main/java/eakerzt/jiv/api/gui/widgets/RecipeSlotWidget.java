@@ -3,18 +3,18 @@ package eakerzt.jiv.api.gui.widgets;
 import eakerzt.jiv.api.gui.ingredient.IRecipeSlotDrawable;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
-import xyz.eaker.etuilib.core.Constraints;
-import xyz.eaker.etuilib.core.Rect;
-import xyz.eaker.etuilib.core.Size;
-import xyz.eaker.etuilib.neoforge.GuiGraphicsCanvas;
-import xyz.eaker.etuilib.render.IUICanvas;
-import xyz.eaker.etuilib.widget.AbstractSlotWidget;
+import xyz.eaker.etlib.ui.core.Constraints;
+import xyz.eaker.etlib.ui.core.Rect;
+import xyz.eaker.etlib.ui.core.Size;
+import xyz.eaker.etlib.api.ui.GuiGraphicsCanvas;
+import xyz.eaker.etlib.ui.render.IUICanvas;
+import xyz.eaker.etlib.ui.widget.AbstractSlotWidget;
 
 import java.util.Objects;
 import java.util.function.Supplier;
 
 /**
- * Extendable {@code et-uilib} base widget wrapping a JIV {@link IRecipeSlotDrawable}.
+ * Extendable {@code etlib} base widget wrapping a JIV {@link IRecipeSlotDrawable}.
  *
  * <p>Third-party mods may subclass this widget to build custom recipe slot visuals (for example
  * custom energy, gas, or themed frames) while automatically participating in JIV recipe card

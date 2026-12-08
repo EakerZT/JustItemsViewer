@@ -11,18 +11,18 @@ import eakerzt.jiv.config.gui.api.IConfigRangeValueEditorSerializer;
 import eakerzt.jiv.config.gui.api.IConfigScreenValue;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.Nullable;
-import xyz.eaker.etuilib.core.Align;
-import xyz.eaker.etuilib.core.State;
-import xyz.eaker.etuilib.core.UIElement;
-import xyz.eaker.etuilib.widget.Button;
-import xyz.eaker.etuilib.widget.Checkbox;
-import xyz.eaker.etuilib.widget.ColorPicker;
-import xyz.eaker.etuilib.widget.Dropdown;
-import xyz.eaker.etuilib.widget.Label;
-import xyz.eaker.etuilib.widget.RangeSlider;
-import xyz.eaker.etuilib.widget.Slider;
-import xyz.eaker.etuilib.widget.TextField;
-import xyz.eaker.etuilib.widget.UI;
+import xyz.eaker.etlib.ui.core.Align;
+import xyz.eaker.etlib.ui.core.State;
+import xyz.eaker.etlib.ui.core.UIElement;
+import xyz.eaker.etlib.ui.widget.Button;
+import xyz.eaker.etlib.ui.widget.Checkbox;
+import xyz.eaker.etlib.ui.widget.ColorPicker;
+import xyz.eaker.etlib.ui.widget.Dropdown;
+import xyz.eaker.etlib.ui.widget.Label;
+import xyz.eaker.etlib.ui.widget.RangeSlider;
+import xyz.eaker.etlib.ui.widget.Slider;
+import xyz.eaker.etlib.ui.widget.TextField;
+import xyz.eaker.etlib.api.ui.ETUI;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -62,23 +62,23 @@ final class EakerConfigEntryBuilder {
 		ConfigInfo info = buildInfo(configValue, nameComp, descComp);
 
 		int labelW = Math.max(60, rowWidth - CONTROL_WIDTH - RESET_SIZE - 18);
-		Label nameLabel = UI.richLabel(nameComp)
+		Label nameLabel = ETUI.richLabel(nameComp)
 			.wrap(true);
 		nameLabel.width(labelW);
 
 		UIElement control = createControl(configValue, editableSupplier, sink);
 
-		Button resetBtn = UI.button("↺");
+		Button resetBtn = ETUI.button("↺");
 		resetBtn.size(RESET_SIZE, RESET_SIZE)
 			.enabledWhen(() -> editableSupplier.getAsBoolean()
 				&& !Objects.equals(sink.currentValue(configValue), configValue.getDefaultValue()))
 			.richTooltip(() -> List.of(Component.translatable("jiv_config.config.screen.reset")))
 			.onClick(e -> sink.onValueEdited(configValue, configValue.getDefaultValue()));
 
-		UIElement row = UI.row(
+		UIElement row = ETUI.row(
 			r -> r.alignCross(Align.CENTER).gap(4).padding(4).width(rowWidth),
 			nameLabel,
-			UI.spacer(1f),
+			ETUI.spacer(1f),
 			control,
 			resetBtn
 		);
@@ -112,7 +112,7 @@ final class EakerConfigEntryBuilder {
 		if (current instanceof Boolean) {
 			IConfigScreenValue<Boolean> boolVal = (IConfigScreenValue<Boolean>) configValue;
 			State<Boolean> state = State.of((Boolean) current);
-			Checkbox cb = UI.checkbox(state)
+			Checkbox cb = ETUI.checkbox(state)
 				.onChange(next -> sink.onValueEdited(boolVal, next));
 			cb.enabledWhen(editableSupplier);
 			return cb;
@@ -123,7 +123,7 @@ final class EakerConfigEntryBuilder {
 			IConfigScreenValue<PackedColor> colorVal = (IConfigScreenValue<PackedColor>) configValue;
 			boolean withAlpha = packed.format() == ConfigColorFormat.ARGB;
 			State<Integer> state = State.of(packed.packedValue());
-			ColorPicker picker = UI.colorPicker(state)
+			ColorPicker picker = ETUI.colorPicker(state)
 				.withAlpha(withAlpha)
 				.onChange(nextInt -> {
 					PackedColor nextColor = withAlpha
@@ -143,7 +143,7 @@ final class EakerConfigEntryBuilder {
 				IConfigScreenValue<ConfigValueRange<Integer>> typed = (IConfigScreenValue<ConfigValueRange<Integer>>) configValue;
 				State<Integer> loState = State.of(curLo);
 				State<Integer> hiState = State.of(curHi);
-				RangeSlider rs = UI.intRangeSlider(loState, hiState, minI, maxI, 1)
+				RangeSlider rs = ETUI.intRangeSlider(loState, hiState, minI, maxI, 1)
 					.formatInt((lo, hi) -> lo + " ~ " + hi)
 					.onChange((lo, hi) -> sink.onValueEdited(typed, new ConfigValueRange<>(Math.round(lo), Math.round(hi))));
 				rs.size(CONTROL_WIDTH, 16).enabledWhen(editableSupplier);
@@ -154,7 +154,7 @@ final class EakerConfigEntryBuilder {
 				IConfigScreenValue<ConfigValueRange<Double>> typed = (IConfigScreenValue<ConfigValueRange<Double>>) configValue;
 				State<Float> loState = State.of(curLo.floatValue());
 				State<Float> hiState = State.of(curHi.floatValue());
-				RangeSlider rs = UI.rangeSlider(loState, hiState, minN.floatValue(), maxN.floatValue(), 0.05f)
+				RangeSlider rs = ETUI.rangeSlider(loState, hiState, minN.floatValue(), maxN.floatValue(), 0.05f)
 					.format((lo, hi) -> String.format("%.2f ~ %.2f", lo, hi))
 					.onChange((lo, hi) -> sink.onValueEdited(typed, new ConfigValueRange<>((double) lo, (double) hi)));
 				rs.size(CONTROL_WIDTH, 16).enabledWhen(editableSupplier);
@@ -166,7 +166,7 @@ final class EakerConfigEntryBuilder {
 		Optional<List<T>> validValues = serializer.getAllValidValues();
 		if (validValues.isPresent() && !validValues.get().isEmpty()) {
 			State<T> state = State.of(current);
-			Dropdown<T> dropdown = UI.dropdown(state, validValues.get())
+			Dropdown<T> dropdown = ETUI.dropdown(state, validValues.get())
 				.labelFormatter(v -> formatValue(configValue, v))
 				.onSelect(v -> sink.onValueEdited(configValue, v));
 			dropdown.size(CONTROL_WIDTH, 18).enabledWhen(editableSupplier);
@@ -179,7 +179,7 @@ final class EakerConfigEntryBuilder {
 			if ((long) r.max() - (long) r.min() <= 10_000L) {
 				IConfigScreenValue<Integer> intVal = (IConfigScreenValue<Integer>) configValue;
 				State<Integer> state = State.of(curInt);
-				Slider slider = UI.intSlider(state, r.min(), r.max(), 1)
+				Slider slider = ETUI.intSlider(state, r.min(), r.max(), 1)
 					.formatInt(String::valueOf)
 					.onChange(v -> sink.onValueEdited(intVal, Math.round(v)));
 				slider.size(CONTROL_WIDTH, 16).enabledWhen(editableSupplier);
@@ -195,7 +195,7 @@ final class EakerConfigEntryBuilder {
 				float maxF = maxN.floatValue();
 				State<Float> state = State.of(((Number) current).floatValue());
 				boolean isFloat = current instanceof Float;
-				Slider slider = UI.slider(state, minF, maxF, (maxF - minF) / 100f)
+				Slider slider = ETUI.slider(state, minF, maxF, (maxF - minF) / 100f)
 					.format(v -> String.format("%.2f", v))
 					.onChange(v -> {
 						if (isFloat) {
@@ -224,7 +224,7 @@ final class EakerConfigEntryBuilder {
 		};
 		textState.subscribe(commitText);
 
-		TextField field = UI.textField(textState)
+		TextField field = ETUI.textField(textState)
 			.maxLength(256)
 			.borderColor(() -> validState.get() ? null : 0xFFFF5555)
 			.onSubmit(commitText);

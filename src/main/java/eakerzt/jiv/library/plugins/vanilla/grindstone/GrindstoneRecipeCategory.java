@@ -21,9 +21,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import org.jspecify.annotations.Nullable;
-import xyz.eaker.etuilib.core.Align;
-import xyz.eaker.etuilib.core.UIElement;
-import xyz.eaker.etuilib.widget.UI;
+import xyz.eaker.etlib.ui.core.Align;
+import xyz.eaker.etlib.ui.core.UIElement;
+import xyz.eaker.etlib.api.ui.ETUI;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -113,22 +113,22 @@ public class GrindstoneRecipeCategory extends AbstractRecipeCategory<IJivGrindst
 		if (allSlots.size() < 3) {
 			return null;
 		}
-		UIElement mainRow = UI.row(r -> r.alignCross(Align.CENTER),
-			UI.column(c -> c.gap(5),
+		UIElement mainRow = ETUI.row(r -> r.alignCross(Align.CENTER),
+			ETUI.column(c -> c.gap(5),
 				JivRecipeUI.slot(allSlots.get(0)),
 				JivRecipeUI.slot(allSlots.get(1))),
-			UI.spacer(1),
+			ETUI.spacer(1),
 			JivRecipeUI.arrow(),
-			UI.spacer(1),
+			ETUI.spacer(1),
 			JivRecipeUI.outputSlot(allSlots.get(2))
 		).width(getWidth());
 
-		return UI.stack(s -> {
+		return ETUI.stack(s -> {
 			s.put(mainRow, Align.START, Align.START);
 			int maxXpReward = recipe.getMaxXpReward();
 			if (maxXpReward > 0) {
 				Component text = Component.translatable("gui.jiv.category.grindstone.experience", recipe.getMinXpReward(), maxXpReward);
-				s.put(UI.richLabel(text)
+				s.put(ETUI.richLabel(text)
 					.color(() -> JivGuiColors.getColor(GuiColor.GRINDSTONE_EXPERIENCE_REWARD_TEXT))
 					.shadow(true), Align.END, Align.END);
 			}

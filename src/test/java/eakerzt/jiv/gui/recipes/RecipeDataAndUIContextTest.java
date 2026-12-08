@@ -35,11 +35,11 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.material.Fluid;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
-import xyz.eaker.etuilib.core.Align;
-import xyz.eaker.etuilib.core.Rect;
-import xyz.eaker.etuilib.core.UIRoot;
-import xyz.eaker.etuilib.widget.AbstractSlotWidget;
-import xyz.eaker.etuilib.widget.UI;
+import xyz.eaker.etlib.ui.core.Align;
+import xyz.eaker.etlib.ui.core.Rect;
+import xyz.eaker.etlib.ui.core.UIRoot;
+import xyz.eaker.etlib.ui.widget.AbstractSlotWidget;
+import xyz.eaker.etlib.api.ui.ETUI;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -127,7 +127,7 @@ class RecipeDataAndUIContextTest {
 		assertThrows(IllegalArgumentException.class, () -> ctx.fluidTank("missing"));
 		assertThrows(IllegalArgumentException.class, () -> ctx.fluidTank("fluid_tank", 0L));
 
-		UIRoot root = new UIRoot(UI.row(r -> r.gap(4).alignCross(Align.START), itemWidget, fluidWidget, tankWidget));
+		UIRoot root = new UIRoot(ETUI.row(r -> r.gap(4).alignCross(Align.START), itemWidget, fluidWidget, tankWidget));
 		root.resize(200, 100);
 		root.layoutIfNeeded();
 
@@ -150,7 +150,7 @@ class RecipeDataAndUIContextTest {
 		JivFluidSlotWidget widget = new JivFluidSlotWidget(fluidSlot);
 		widget.bindRecipeOrigin(() -> new Rect(10, 20, 100, 100));
 
-		UIRoot root = new UIRoot(UI.column(widget).padding(10));
+		UIRoot root = new UIRoot(ETUI.column(widget).padding(10));
 		root.resize(100, 100);
 		root.layoutIfNeeded();
 
@@ -170,7 +170,7 @@ class RecipeDataAndUIContextTest {
 		};
 		customWidget.bindRecipeOrigin(() -> new Rect(5, 5, 100, 100));
 
-		UIRoot root = new UIRoot(UI.column(customWidget).padding(10));
+		UIRoot root = new UIRoot(ETUI.column(customWidget).padding(10));
 		root.resize(100, 100);
 		root.layoutIfNeeded();
 

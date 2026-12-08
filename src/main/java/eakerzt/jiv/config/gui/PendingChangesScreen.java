@@ -9,15 +9,15 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import xyz.eaker.etuilib.core.Align;
-import xyz.eaker.etuilib.core.UIElement;
-import xyz.eaker.etuilib.layout.Column;
-import xyz.eaker.etuilib.layout.ScrollView;
-import xyz.eaker.etuilib.neoforge.GuiGraphicsCanvas;
-import xyz.eaker.etuilib.widget.Button;
-import xyz.eaker.etuilib.widget.Label;
-import xyz.eaker.etuilib.widget.UI;
-import xyz.eaker.etuilib.widget.WindowFrame;
+import xyz.eaker.etlib.ui.core.Align;
+import xyz.eaker.etlib.ui.core.UIElement;
+import xyz.eaker.etlib.ui.layout.Column;
+import xyz.eaker.etlib.ui.layout.ScrollView;
+import xyz.eaker.etlib.api.ui.GuiGraphicsCanvas;
+import xyz.eaker.etlib.ui.widget.Button;
+import xyz.eaker.etlib.ui.widget.Label;
+import xyz.eaker.etlib.api.ui.ETUI;
+import xyz.eaker.etlib.ui.widget.WindowFrame;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -63,29 +63,29 @@ final class PendingChangesScreen extends EakerConfigScreen {
 		int contentWidth = Math.min(CONTENT_MAX_WIDTH, Math.max(CONTENT_MIN_WIDTH, this.width - 64));
 		int maxListHeight = Math.max(48, Math.min(180, this.height - 150));
 
-		Label messageLabel = UI.richLabel(getPendingChangesMessage(restartRequirement))
+		Label messageLabel = ETUI.richLabel(getPendingChangesMessage(restartRequirement))
 			.wrap(true)
 			.lineGap(2)
 			.color(ConfigGuiColors.getColor(ConfigGuiColors.GuiColor.PENDING_CHANGES_MESSAGE_TEXT));
 		messageLabel.width(contentWidth);
 
-		Column rowsCol = UI.column(c -> c.gap(2).width(contentWidth - 4));
+		Column rowsCol = ETUI.column(c -> c.gap(2).width(contentWidth - 4));
 		int rowTextW = Math.max(40, contentWidth - 4 - ROW_PADDING * 2);
 		for (int i = 0; i < pendingChanges.size(); i++) {
 			PendingConfigChange change = pendingChanges.get(i);
 			int rowIndex = i;
 
-			Label nameLabel = UI.richLabel(change.name())
+			Label nameLabel = ETUI.richLabel(change.name())
 				.wrap(true)
 				.color(ConfigGuiColors.getColor(ConfigGuiColors.GuiColor.PENDING_CHANGES_ROW_TEXT));
 			nameLabel.width(rowTextW);
 
-			Label changeLabel = UI.richLabel(change.valueChange())
+			Label changeLabel = ETUI.richLabel(change.valueChange())
 				.wrap(true)
 				.color(ConfigGuiColors.getColor(ConfigGuiColors.GuiColor.PENDING_CHANGES_CHANGE_TEXT));
 			changeLabel.width(rowTextW);
 
-			UIElement row = UI.column(c -> c.gap(1).padding(ROW_PADDING).width(contentWidth - 4), nameLabel, changeLabel);
+			UIElement row = ETUI.column(c -> c.gap(1).padding(ROW_PADDING).width(contentWidth - 4), nameLabel, changeLabel);
 			row.background((canvas, r) -> {
 				boolean hovered = uiRoot != null && uiRoot.hoveredElement() == row;
 				int bg = hovered
@@ -99,7 +99,7 @@ final class PendingChangesScreen extends EakerConfigScreen {
 			rowsCol.addChild(row);
 		}
 
-		ScrollView scrollView = UI.scrollView(sv -> sv.scrollStep(SCROLL_STEP).size(contentWidth, maxListHeight), rowsCol);
+		ScrollView scrollView = ETUI.scrollView(sv -> sv.scrollStep(SCROLL_STEP).size(contentWidth, maxListHeight), rowsCol);
 		scrollView.padding(2).background((canvas, r) -> {
 			canvas.fillRect(r.x(), r.y(), r.width(), r.height(),
 				ConfigGuiColors.getColor(ConfigGuiColors.GuiColor.PENDING_CHANGES_PANEL_BACKGROUND));
@@ -107,33 +107,33 @@ final class PendingChangesScreen extends EakerConfigScreen {
 				ConfigGuiColors.getColor(ConfigGuiColors.GuiColor.PENDING_CHANGES_PANEL_BORDER));
 		});
 
-		Button applyBtn = UI.richButton(Component.translatable("jiv_config.config.screen.apply"));
+		Button applyBtn = ETUI.richButton(Component.translatable("jiv_config.config.screen.apply"));
 		applyBtn.size(BUTTON_WIDTH, BUTTON_HEIGHT)
 			.richTooltip(() -> List.of(getApplyInfo(restartRequirement)))
 			.onClick(e -> callback.accept(true));
 
-		Button discardBtn = UI.richButton(Component.translatable("jiv_config.config.screen.discard"));
+		Button discardBtn = ETUI.richButton(Component.translatable("jiv_config.config.screen.discard"));
 		discardBtn.size(BUTTON_WIDTH, BUTTON_HEIGHT)
 			.richTooltip(() -> List.of(Component.translatable("jiv_config.config.screen.discard.info")))
 			.onClick(e -> callback.accept(false));
 
-		Button backBtn = UI.richButton(CommonComponents.GUI_BACK);
+		Button backBtn = ETUI.richButton(CommonComponents.GUI_BACK);
 		backBtn.size(BUTTON_WIDTH, BUTTON_HEIGHT)
 			.richTooltip(() -> List.of(Component.translatable("jiv_config.config.screen.back.info")))
 			.onClick(e -> backAction.run());
 
-		UIElement scrollEar = UI.scrollBarEar(scrollView, maxListHeight)
+		UIElement scrollEar = ETUI.scrollBarEar(scrollView, maxListHeight)
 			.visibleWhen(scrollView::canScroll);
 
-		UIElement body = UI.column(
+		UIElement body = ETUI.column(
 			c -> c.gap(8).alignCross(Align.CENTER).padding(10),
 			messageLabel,
 			scrollView,
-			UI.row(r -> r.gap(BUTTON_GAP), applyBtn, discardBtn),
+			ETUI.row(r -> r.gap(BUTTON_GAP), applyBtn, discardBtn),
 			backBtn
 		);
 
-		return UI.window(w -> w
+		return ETUI.window(w -> w
 			.richTitleTab(this.title)
 			.rightAttachment(scrollEar, 32)
 			.body(body)

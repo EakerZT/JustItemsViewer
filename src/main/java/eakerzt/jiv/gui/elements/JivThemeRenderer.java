@@ -4,12 +4,12 @@ import eakerzt.jiv.api.gui.drawable.IDrawable;
 import eakerzt.jiv.common.util.ImmutableRect2i;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import xyz.eaker.etuilib.neoforge.GuiGraphicsCanvas;
-import xyz.eaker.etuilib.render.IUICanvas;
-import xyz.eaker.etuilib.render.ThemeSlot;
+import xyz.eaker.etlib.api.ui.GuiGraphicsCanvas;
+import xyz.eaker.etlib.ui.render.IUICanvas;
+import xyz.eaker.etlib.ui.render.ThemeSlot;
 
 /**
- * Thin bridge for adapting JIV drawables and legacy widgets onto {@code et-uilib}'s active {@code UITheme}.
+ * Thin bridge for adapting JIV drawables and legacy widgets onto {@code etlib}'s active {@code UITheme}.
  */
 public final class JivThemeRenderer {
 	private static final int CORNER_SIZE = 4;
@@ -18,7 +18,7 @@ public final class JivThemeRenderer {
 	private JivThemeRenderer() {
 	}
 
-	public static xyz.eaker.etuilib.render.IDrawable asDrawable(IDrawable jivDrawable) {
+	public static xyz.eaker.etlib.ui.render.IDrawable asDrawable(IDrawable jivDrawable) {
 		return (canvas, rect) -> {
 			if (jivDrawable == null || !(canvas instanceof GuiGraphicsCanvas gg)) {
 				return;
@@ -70,7 +70,7 @@ public final class JivThemeRenderer {
 	}
 
 	/**
-	 * Draws a standard top-edge tab using {@code et-uilib}'s 3-layer z-order convention.
+	 * Draws a standard top-edge tab using {@code etlib}'s 3-layer z-order convention.
 	 * Call with {@code selected == false} BEFORE the main panel, and with {@code selected == true}
 	 * AFTER the main panel so the active tab covers the panel's 4px top border seamlessly.
 	 */

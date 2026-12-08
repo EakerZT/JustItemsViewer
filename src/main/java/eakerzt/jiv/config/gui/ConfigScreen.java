@@ -25,28 +25,28 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.Nullable;
-import xyz.eaker.etuilib.core.Align;
-import xyz.eaker.etuilib.core.Constraints;
-import xyz.eaker.etuilib.core.OverlayEntry;
-import xyz.eaker.etuilib.core.OverlayLayer;
-import xyz.eaker.etuilib.core.Rect;
-import xyz.eaker.etuilib.core.Size;
-import xyz.eaker.etuilib.core.State;
-import xyz.eaker.etuilib.core.UICursor;
-import xyz.eaker.etuilib.core.UIElement;
-import xyz.eaker.etuilib.layout.Column;
-import xyz.eaker.etuilib.layout.Row;
-import xyz.eaker.etuilib.layout.ScrollView;
-import xyz.eaker.etuilib.neoforge.GuiGraphicsCanvas;
-import xyz.eaker.etuilib.render.IDrawable;
-import xyz.eaker.etuilib.render.IUICanvas;
-import xyz.eaker.etuilib.widget.Button;
-import xyz.eaker.etuilib.widget.DynamicTabController;
-import xyz.eaker.etuilib.widget.Label;
-import xyz.eaker.etuilib.widget.TabEntry;
-import xyz.eaker.etuilib.widget.TextField;
-import xyz.eaker.etuilib.widget.UI;
-import xyz.eaker.etuilib.widget.WindowFrame;
+import xyz.eaker.etlib.ui.core.Align;
+import xyz.eaker.etlib.ui.core.Constraints;
+import xyz.eaker.etlib.ui.core.OverlayEntry;
+import xyz.eaker.etlib.ui.core.OverlayLayer;
+import xyz.eaker.etlib.ui.core.Rect;
+import xyz.eaker.etlib.ui.core.Size;
+import xyz.eaker.etlib.ui.core.State;
+import xyz.eaker.etlib.ui.core.UICursor;
+import xyz.eaker.etlib.ui.core.UIElement;
+import xyz.eaker.etlib.ui.layout.Column;
+import xyz.eaker.etlib.ui.layout.Row;
+import xyz.eaker.etlib.ui.layout.ScrollView;
+import xyz.eaker.etlib.api.ui.GuiGraphicsCanvas;
+import xyz.eaker.etlib.ui.render.IDrawable;
+import xyz.eaker.etlib.ui.render.IUICanvas;
+import xyz.eaker.etlib.ui.widget.Button;
+import xyz.eaker.etlib.ui.widget.DynamicTabController;
+import xyz.eaker.etlib.ui.widget.Label;
+import xyz.eaker.etlib.ui.widget.TabEntry;
+import xyz.eaker.etlib.ui.widget.TextField;
+import xyz.eaker.etlib.api.ui.ETUI;
+import xyz.eaker.etlib.ui.widget.WindowFrame;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -154,7 +154,7 @@ public class ConfigScreen extends EakerConfigScreen {
 		int listH = Math.max(64, totalH - topBarH - infoH - 28);
 
 		// 1. Left category navigation list (custom Button subclass reproducing original flat list style)
-		Column navCol = UI.column(c -> c.gap(0).width(navW - 4));
+		Column navCol = ETUI.column(c -> c.gap(0).width(navW - 4));
 		for (int i = 0; i < categories.size(); i++) {
 			int idx = i;
 			ConfigScreenCategory cat = categories.get(i);
@@ -164,19 +164,19 @@ public class ConfigScreen extends EakerConfigScreen {
 				.onClick(e -> activeCategoryIndex.set(idx));
 			navCol.addChild(navItem);
 		}
-		ScrollView navScroll = UI.scrollView(sv -> sv.scrollStep(18).size(navW, listH + topBarH + 6), navCol);
+		ScrollView navScroll = ETUI.scrollView(sv -> sv.scrollStep(18).size(navW, listH + topBarH + 6), navCol);
 		navScroll.padding(2).background((canvas, r) -> {
 			canvas.drawSlotBackground(r.x(), r.y(), r.width(), r.height());
 		});
 
 		// 2. Top search & action bar
 		int searchW = Math.max(60, rightW - 110);
-		TextField searchField = UI.textField(searchState)
+		TextField searchField = ETUI.textField(searchState)
 			.placeholder(Component.translatable("jiv_config.config.screen.search").getString())
 			.maxLength(64);
 		searchField.size(searchW, topBarH);
 
-		Button applyBtn = UI.button("");
+		Button applyBtn = ETUI.button("");
 		applyBtn.text(() -> {
 			int count = pendingCountState.get();
 			String base = Component.translatable("jiv_config.config.screen.apply").getString();
@@ -185,15 +185,15 @@ public class ConfigScreen extends EakerConfigScreen {
 			.size(58, topBarH)
 			.onClick(e -> applyPendingChanges(() -> {}, () -> {}));
 
-		Button discardBtn = UI.button("↺");
+		Button discardBtn = ETUI.button("↺");
 		discardBtn.size(18, topBarH)
 			.enabledWhen(() -> !changeRequestPending && pendingCountState.get() > 0)
 			.richTooltip(() -> List.of(Component.translatable("jiv_config.config.screen.discard")))
 			.onClick(e -> discardPendingChanges());
 
-		Row topBar = UI.row(r -> r.alignCross(Align.CENTER).gap(4), searchField, applyBtn, discardBtn);
+		Row topBar = ETUI.row(r -> r.alignCross(Align.CENTER).gap(4), searchField, applyBtn, discardBtn);
 		if (navigation.canOpenScreenList(parent)) {
-			Button modsBtn = UI.button("≡");
+			Button modsBtn = ETUI.button("≡");
 			modsBtn.size(18, topBarH)
 				.richTooltip(() -> List.of(Component.translatable("jiv_config.config.screen.list.title")))
 				.onClick(e -> requestLeave(() -> ConfigClientUtil.setScreen(navigation.createScreenList(parent))));
@@ -202,8 +202,8 @@ public class ConfigScreen extends EakerConfigScreen {
 
 		// 3. Center scrollable entries container
 		this.entriesRowWidth = Math.max(120, rightW - 6);
-		this.entriesColumn = UI.column(c -> c.gap(2).width(this.entriesRowWidth));
-		ScrollView contentScroll = UI.scrollView(
+		this.entriesColumn = ETUI.column(c -> c.gap(2).width(this.entriesRowWidth));
+		ScrollView contentScroll = ETUI.scrollView(
 			sv -> sv.scrollStep(Math.max(12, ConfigGuiOptions.getScrollSpeed())).size(rightW, listH),
 			this.entriesColumn
 		);
@@ -212,7 +212,7 @@ public class ConfigScreen extends EakerConfigScreen {
 		});
 
 		// 4. Bottom hovered description bar
-		Label infoLabel = UI.richLabel(() -> {
+		Label infoLabel = ETUI.richLabel(() -> {
 			ConfigInfo info = hoveredInfoState.get();
 			if (info == null || info.lines().isEmpty()) {
 				return Component.translatable("jiv_config.config.screen.search");
@@ -220,19 +220,19 @@ public class ConfigScreen extends EakerConfigScreen {
 			return info.lines().getFirst();
 		}).wrap(true);
 		infoLabel.width(rightW - 8);
-		UIElement infoBox = UI.column(c -> c.padding(4).size(rightW, infoH), infoLabel);
+		UIElement infoBox = ETUI.column(c -> c.padding(4).size(rightW, infoH), infoLabel);
 		infoBox.background((canvas, r) -> {
 			canvas.drawSlotBackground(r.x(), r.y(), r.width(), r.height());
 		});
 
-		Column rightCol = UI.column(c -> c.gap(5), topBar, contentScroll, infoBox);
-		Row mainRow = UI.row(r -> r.gap(6).padding(8), navScroll, rightCol);
+		Column rightCol = ETUI.column(c -> c.gap(5), topBar, contentScroll, infoBox);
+		Row mainRow = ETUI.row(r -> r.gap(6).padding(8), navScroll, rightCol);
 
-		UIElement scrollEar = UI.scrollBarEar(contentScroll, listH)
+		UIElement scrollEar = ETUI.scrollBarEar(contentScroll, listH)
 			.visibleWhen(contentScroll::canScroll);
 
 		// 5. Standard ET-UILib leftTabs for external Mod Tabs (keeping 36x32 tab size & 24x24 icon size)
-		WindowFrame frame = UI.window(w -> w
+		WindowFrame frame = ETUI.window(w -> w
 			.richTitleTab(this.title)
 			.rightAttachment(scrollEar, 34)
 			.body(mainRow)
@@ -307,7 +307,7 @@ public class ConfigScreen extends EakerConfigScreen {
 					}
 				}
 				if (!matching.isEmpty()) {
-					Label header = UI.richLabel(category.getLocalizedName())
+					Label header = ETUI.richLabel(category.getLocalizedName())
 						.shadow(true);
 					header.padding(2);
 					entriesColumn.addChild(header);

@@ -25,7 +25,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import org.jspecify.annotations.Nullable;
-import xyz.eaker.etuilib.core.UIElement;
+import xyz.eaker.etlib.ui.core.UIElement;
 
 import java.util.List;
 
@@ -121,7 +121,7 @@ public interface IRecipeCategory<T> {
 	}
 
 	/**
-	 * Optional declarative {@code et-uilib} render tree for this recipe.
+	 * Optional declarative {@code etlib} render tree for this recipe.
 	 * When non-null, JIV mounts the returned {@link UIElement} inside the unified recipe card
 	 * frame instead of running legacy manual {@code draw(...)} / {@code createRecipeExtras(...)}.
 	 */

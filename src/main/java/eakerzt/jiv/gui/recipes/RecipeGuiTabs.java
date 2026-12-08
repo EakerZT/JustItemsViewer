@@ -16,13 +16,13 @@ import eakerzt.jiv.gui.input.IPaged;
 import eakerzt.jiv.gui.input.handlers.ProxyInputHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import xyz.eaker.etuilib.core.Align;
-import xyz.eaker.etuilib.core.UIElement;
-import xyz.eaker.etuilib.widget.DynamicTabController;
-import xyz.eaker.etuilib.widget.IconButton;
-import xyz.eaker.etuilib.widget.Label;
-import xyz.eaker.etuilib.widget.TabEntry;
-import xyz.eaker.etuilib.widget.UI;
+import xyz.eaker.etlib.ui.core.Align;
+import xyz.eaker.etlib.ui.core.UIElement;
+import xyz.eaker.etlib.ui.widget.DynamicTabController;
+import xyz.eaker.etlib.ui.widget.IconButton;
+import xyz.eaker.etlib.ui.widget.Label;
+import xyz.eaker.etlib.ui.widget.TabEntry;
+import xyz.eaker.etlib.api.ui.ETUI;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -47,7 +47,7 @@ public class RecipeGuiTabs implements IPaged {
 	private int pageNumber = 0;
 	private int categoriesPerPage = 1;
 	private final DynamicTabController tabController = new DynamicTabController();
-	private final Label pageLabel = UI.label("1/1")
+	private final Label pageLabel = ETUI.label("1/1")
 		.color(() -> JivGuiColors.getColor(JivGuiColors.GuiColor.PAGE_NAVIGATION_TEXT))
 		.shadow(true);
 	private final UIElement navigation;
@@ -59,16 +59,16 @@ public class RecipeGuiTabs implements IPaged {
 		this.recipeManager = recipeManager;
 		this.guiHelper = guiHelper;
 		this.inputHandler = this.pageNavigation.createInputHandler();
-		IconButton previous = UI.iconButton(JivThemeRenderer.asDrawable(Internal.getTextures().getArrowPrevious()));
+		IconButton previous = ETUI.iconButton(JivThemeRenderer.asDrawable(Internal.getTextures().getArrowPrevious()));
 		previous.size(NAVIGATION_HEIGHT, NAVIGATION_HEIGHT)
 			.enabledWhen(this::hasPrevious)
 			.onClick(e -> previousPage());
-		IconButton next = UI.iconButton(JivThemeRenderer.asDrawable(Internal.getTextures().getArrowNext()));
+		IconButton next = ETUI.iconButton(JivThemeRenderer.asDrawable(Internal.getTextures().getArrowNext()));
 		next.size(NAVIGATION_HEIGHT, NAVIGATION_HEIGHT)
 			.enabledWhen(this::hasNext)
 			.onClick(e -> nextPage());
 		pageLabel.textAlign(Align.CENTER).weight(1);
-		this.navigation = UI.row(r -> r.alignCross(Align.CENTER),
+		this.navigation = ETUI.row(r -> r.alignCross(Align.CENTER),
 			previous, pageLabel, next)
 			.height(NAVIGATION_HEIGHT)
 			.visible(false)

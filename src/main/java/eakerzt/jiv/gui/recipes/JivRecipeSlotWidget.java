@@ -3,9 +3,9 @@ package eakerzt.jiv.gui.recipes;
 import eakerzt.jiv.api.gui.ingredient.IRecipeSlotDrawable;
 import eakerzt.jiv.api.gui.widgets.RecipeSlotWidget;
 import eakerzt.jiv.library.gui.ingredients.RecipeSlot;
-import xyz.eaker.etuilib.core.Rect;
-import xyz.eaker.etuilib.neoforge.GuiGraphicsCanvas;
-import xyz.eaker.etuilib.render.IUICanvas;
+import xyz.eaker.etlib.ui.core.Rect;
+import xyz.eaker.etlib.api.ui.GuiGraphicsCanvas;
+import xyz.eaker.etlib.ui.render.IUICanvas;
 
 /**
  * Default internal {@link RecipeSlotWidget} implementation backed by {@link RecipeSlot#drawContents}

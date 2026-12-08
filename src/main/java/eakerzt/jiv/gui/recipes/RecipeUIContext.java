@@ -10,7 +10,7 @@ import eakerzt.jiv.api.gui.widgets.RecipeFluidTankWidget;
 import eakerzt.jiv.api.gui.widgets.RecipeSlotWidget;
 import eakerzt.jiv.api.recipe.RecipeIngredientRole;
 import net.minecraft.network.chat.FormattedText;
-import xyz.eaker.etuilib.core.UIElement;
+import xyz.eaker.etlib.ui.core.UIElement;
 
 import java.util.Collections;
 import java.util.List;

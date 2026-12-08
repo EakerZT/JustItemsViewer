@@ -23,9 +23,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import org.jspecify.annotations.Nullable;
-import xyz.eaker.etuilib.core.Align;
-import xyz.eaker.etuilib.core.UIElement;
-import xyz.eaker.etuilib.widget.UI;
+import xyz.eaker.etlib.ui.core.Align;
+import xyz.eaker.etlib.ui.core.UIElement;
+import xyz.eaker.etlib.api.ui.ETUI;
 
 import java.util.List;
 import java.util.Optional;
@@ -110,15 +110,15 @@ public class AnvilRecipeCategory extends AbstractRecipeCategory<IJivAnvilRecipe>
 		if (allSlots.size() < 3) {
 			return null;
 		}
-		UIElement slotsRow = UI.row(r -> r.alignCross(Align.CENTER),
+		UIElement slotsRow = ETUI.row(r -> r.alignCross(Align.CENTER),
 			JivRecipeUI.slot(allSlots.get(0)),
-			UI.spacer(1),
+			ETUI.spacer(1),
 			JivRecipeUI.plusIcon(),
-			UI.spacer(1),
+			ETUI.spacer(1),
 			JivRecipeUI.slot(allSlots.get(1)),
-			UI.spacer(1),
+			ETUI.spacer(1),
 			JivRecipeUI.arrow(),
-			UI.spacer(1),
+			ETUI.spacer(1),
 			JivRecipeUI.slot(allSlots.get(2))
 		).width(getWidth());
 
@@ -128,7 +128,7 @@ public class AnvilRecipeCategory extends AbstractRecipeCategory<IJivAnvilRecipe>
 			? AnvilHelper.findLevelsCost(leftStack.get(), rightStack.get())
 			: null;
 
-		return UI.stack(s -> {
+		return ETUI.stack(s -> {
 			s.put(slotsRow, Align.START, Align.START);
 			if (cost != null) {
 				String costText = cost >= 0 ? Integer.toString(cost) : "err";
@@ -136,7 +136,7 @@ public class AnvilRecipeCategory extends AbstractRecipeCategory<IJivAnvilRecipe>
 				int textColor = playerHasEnoughLevels(Minecraft.getInstance().player, cost)
 					? JivGuiColors.getColor(GuiColor.ANVIL_EXPERIENCE_COST_TEXT)
 					: JivGuiColors.getColor(GuiColor.ANVIL_EXPERIENCE_COST_ERROR_TEXT);
-				s.put(UI.richLabel(text).color(textColor).shadow(true), Align.END, Align.END);
+				s.put(ETUI.richLabel(text).color(textColor).shadow(true), Align.END, Align.END);
 			}
 		}).size(getWidth(), getHeight());
 	}

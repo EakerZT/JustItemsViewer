@@ -13,11 +13,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
 import org.jspecify.annotations.Nullable;
-import xyz.eaker.etuilib.core.Rect;
-import xyz.eaker.etuilib.core.UIElement;
-import xyz.eaker.etuilib.core.UIRoot;
-import xyz.eaker.etuilib.neoforge.GuiGraphicsCanvas;
-import xyz.eaker.etuilib.widget.WindowFrame;
+import xyz.eaker.etlib.ui.core.Rect;
+import xyz.eaker.etlib.ui.core.UIElement;
+import xyz.eaker.etlib.ui.core.UIRoot;
+import xyz.eaker.etlib.api.ui.GuiGraphicsCanvas;
+import xyz.eaker.etlib.ui.widget.WindowFrame;
 
 import java.util.List;
 

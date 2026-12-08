@@ -12,15 +12,15 @@ import eakerzt.jiv.common.gui.textures.Textures;
 import eakerzt.jiv.gui.elements.JivThemeRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
-import xyz.eaker.etuilib.core.Align;
-import xyz.eaker.etuilib.core.UIElement;
-import xyz.eaker.etuilib.layout.ScrollView;
-import xyz.eaker.etuilib.widget.UI;
+import xyz.eaker.etlib.ui.core.Align;
+import xyz.eaker.etlib.ui.core.UIElement;
+import xyz.eaker.etlib.ui.layout.ScrollView;
+import xyz.eaker.etlib.api.ui.ETUI;
 
 import java.util.List;
 
 /**
- * Concise DSL building blocks for declarative JIV recipe UI trees built on {@code et-uilib}.
+ * Concise DSL building blocks for declarative JIV recipe UI trees built on {@code etlib}.
  */
 public final class JivRecipeUI {
 	private JivRecipeUI() {
@@ -41,9 +41,9 @@ public final class JivRecipeUI {
 		return new JivFluidTankWidget(slot);
 	}
 
-	/** Wraps a JIV {@link IDrawable} as a non-interactive {@code et-uilib} element. */
+	/** Wraps a JIV {@link IDrawable} as a non-interactive {@code etlib} element. */
 	public static UIElement drawable(IDrawable drawable) {
-		return UI.canvas(drawable.getWidth(), drawable.getHeight(), JivThemeRenderer.asDrawable(drawable))
+		return ETUI.canvas(drawable.getWidth(), drawable.getHeight(), JivThemeRenderer.asDrawable(drawable))
 			.hitTestable(false);
 	}
 
@@ -55,7 +55,7 @@ public final class JivRecipeUI {
 	public static UIElement outputSlot(IRecipeSlotDrawable slot) {
 		JivRecipeSlotWidget inner = new JivRecipeSlotWidget(slot);
 		inner.showBackground(false);
-		return UI.stack(s -> s.align(Align.CENTER), inner)
+		return ETUI.stack(s -> s.align(Align.CENTER), inner)
 			.size(26, 26)
 			.background(JivThemeRenderer.asDrawable(Internal.getTextures().getOutputSlot()));
 	}
@@ -63,7 +63,7 @@ public final class JivRecipeUI {
 	/** Static recipe arrow (22x16). */
 	public static UIElement arrow() {
 		IDrawable arrow = Internal.getTextures().getRecipeArrow();
-		return UI.canvas(arrow.getWidth(), arrow.getHeight(), JivThemeRenderer.asDrawable(arrow))
+		return ETUI.canvas(arrow.getWidth(), arrow.getHeight(), JivThemeRenderer.asDrawable(arrow))
 			.hitTestable(false);
 	}
 
@@ -77,7 +77,7 @@ public final class JivRecipeUI {
 			IDrawableAnimated.StartDirection.LEFT,
 			false
 		);
-		return UI.canvas(empty.getWidth(), empty.getHeight(), (canvas, rect) -> {
+		return ETUI.canvas(empty.getWidth(), empty.getHeight(), (canvas, rect) -> {
 			JivThemeRenderer.asDrawable(empty).draw(canvas, rect);
 			JivThemeRenderer.asDrawable(filled).draw(canvas, rect);
 		}).hitTestable(false);
@@ -93,7 +93,7 @@ public final class JivRecipeUI {
 			IDrawableAnimated.StartDirection.TOP,
 			true
 		);
-		return UI.canvas(empty.getWidth(), empty.getHeight(), (canvas, rect) -> {
+		return ETUI.canvas(empty.getWidth(), empty.getHeight(), (canvas, rect) -> {
 			JivThemeRenderer.asDrawable(empty).draw(canvas, rect);
 			JivThemeRenderer.asDrawable(filled).draw(canvas, rect);
 		}).hitTestable(false);
@@ -102,7 +102,7 @@ public final class JivRecipeUI {
 	/** Shapeless crafting icon with standard tooltip. */
 	public static UIElement shapelessIcon() {
 		IDrawable icon = Internal.getTextures().getShapelessIcon();
-		return UI.canvas(icon.getWidth(), icon.getHeight(), JivThemeRenderer.asDrawable(icon))
+		return ETUI.canvas(icon.getWidth(), icon.getHeight(), JivThemeRenderer.asDrawable(icon))
 			.hitTestable(true)
 			.richTooltip(() -> List.of(Component.translatable("jiv.tooltip.shapeless.recipe")));
 	}
@@ -110,7 +110,7 @@ public final class JivRecipeUI {
 	/** Static '+' icon (13x13, used by anvil / smithing / grindstone). */
 	public static UIElement plusIcon() {
 		IDrawable plus = Internal.getTextures().getRecipePlusSign();
-		return UI.canvas(plus.getWidth(), plus.getHeight(), JivThemeRenderer.asDrawable(plus))
+		return ETUI.canvas(plus.getWidth(), plus.getHeight(), JivThemeRenderer.asDrawable(plus))
 			.hitTestable(false);
 	}
 
@@ -119,15 +119,15 @@ public final class JivRecipeUI {
 		int scrollBarW = 8;
 		int contentW = Math.max(16, width - scrollBarW - 2);
 		UIElement[] labels = lines.stream()
-			.map(line -> UI.richLabel(line).wrap(true).width(contentW))
+			.map(line -> ETUI.richLabel(line).wrap(true).width(contentW))
 			.toArray(UIElement[]::new);
-		ScrollView scrollView = UI.scrollView(
+		ScrollView scrollView = ETUI.scrollView(
 			sv -> sv.scrollStep(10).size(contentW, height),
-			UI.column(c -> c.gap(2).width(contentW), labels)
+			ETUI.column(c -> c.gap(2).width(contentW), labels)
 		);
-		return UI.row(r -> r.gap(2),
+		return ETUI.row(r -> r.gap(2),
 			scrollView,
-			UI.scrollBar(scrollView).height(height).visibleWhen(scrollView::canScroll)
+			ETUI.scrollBar(scrollView).height(height).visibleWhen(scrollView::canScroll)
 		).size(width, height);
 	}
 
@@ -138,13 +138,13 @@ public final class JivRecipeUI {
 		int gridW = cols * 18;
 		int viewH = rows * 18;
 		UIElement[] widgets = slots.stream().map(JivRecipeUI::slot).toArray(UIElement[]::new);
-		ScrollView scrollView = UI.scrollView(
+		ScrollView scrollView = ETUI.scrollView(
 			sv -> sv.scrollStep(18).size(gridW, viewH),
-			UI.grid(g -> g.columns(cols).cellSize(18, 18), widgets)
+			ETUI.grid(g -> g.columns(cols).cellSize(18, 18), widgets)
 		);
-		return UI.row(r -> r.gap(2),
+		return ETUI.row(r -> r.gap(2),
 			scrollView,
-			UI.scrollBar(scrollView).height(viewH).visibleWhen(scrollView::canScroll)
+			ETUI.scrollBar(scrollView).height(viewH).visibleWhen(scrollView::canScroll)
 		);
 	}
 }

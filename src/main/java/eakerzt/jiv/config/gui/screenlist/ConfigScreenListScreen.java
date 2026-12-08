@@ -14,17 +14,17 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.Nullable;
-import xyz.eaker.etuilib.core.Align;
-import xyz.eaker.etuilib.core.ObservableList;
-import xyz.eaker.etuilib.core.State;
-import xyz.eaker.etuilib.core.UICursor;
-import xyz.eaker.etuilib.core.UIElement;
-import xyz.eaker.etuilib.neoforge.GuiGraphicsCanvas;
-import xyz.eaker.etuilib.widget.Label;
-import xyz.eaker.etuilib.widget.TextField;
-import xyz.eaker.etuilib.widget.UI;
-import xyz.eaker.etuilib.widget.VirtualScrollList;
-import xyz.eaker.etuilib.widget.WindowFrame;
+import xyz.eaker.etlib.ui.core.Align;
+import xyz.eaker.etlib.ui.core.ObservableList;
+import xyz.eaker.etlib.ui.core.State;
+import xyz.eaker.etlib.ui.core.UICursor;
+import xyz.eaker.etlib.ui.core.UIElement;
+import xyz.eaker.etlib.api.ui.GuiGraphicsCanvas;
+import xyz.eaker.etlib.ui.widget.Label;
+import xyz.eaker.etlib.ui.widget.TextField;
+import xyz.eaker.etlib.api.ui.ETUI;
+import xyz.eaker.etlib.ui.widget.VirtualScrollList;
+import xyz.eaker.etlib.ui.widget.WindowFrame;
 
 import java.util.List;
 
@@ -94,12 +94,12 @@ public final class ConfigScreenListScreen extends EakerConfigScreen {
 		int listH = Math.max(88, Math.min(240, this.height - 96));
 		int innerW = panelW - 16;
 
-		TextField searchField = UI.textField(searchState)
+		TextField searchField = ETUI.textField(searchState)
 			.placeholder(SEARCH.getString())
 			.maxLength(64);
 		searchField.size(innerW, 18);
 
-		VirtualScrollList<ConfigScreenListEntry> list = UI.virtualScrollList(visibleEntries, (idx, entry) -> {
+		VirtualScrollList<ConfigScreenListEntry> list = ETUI.virtualScrollList(visibleEntries, (idx, entry) -> {
 			UIElement row = new UIElement()
 				.size(innerW - 2, ROW_HEIGHT)
 				.cursor(UICursor.POINTER);
@@ -145,22 +145,22 @@ public final class ConfigScreenListScreen extends EakerConfigScreen {
 					ConfigGuiColors.getColor(ConfigGuiColors.GuiColor.SCREEN_LIST_INSET_BORDER_DARK));
 			});
 
-		Label emptyLabel = UI.richLabel(EMPTY)
+		Label emptyLabel = ETUI.richLabel(EMPTY)
 			.color(ConfigGuiColors.getColor(ConfigGuiColors.GuiColor.SCREEN_LIST_EMPTY_TEXT));
 		emptyLabel.visibleWhen(() -> visibleEntries.isEmpty());
 
-		UIElement listStack = UI.stack(list, emptyLabel).align(Align.CENTER);
+		UIElement listStack = ETUI.stack(list, emptyLabel).align(Align.CENTER);
 
-		UIElement scrollEar = UI.scrollBarEar(list, listH)
+		UIElement scrollEar = ETUI.scrollBarEar(list, listH)
 			.visibleWhen(list::canScroll);
 
-		UIElement body = UI.column(
+		UIElement body = ETUI.column(
 			c -> c.gap(6).padding(8),
 			searchField,
 			listStack
 		);
 
-		return UI.window(w -> w
+		return ETUI.window(w -> w
 			.richTitleTab(TITLE)
 			.rightAttachment(scrollEar, 32)
 			.body(body)

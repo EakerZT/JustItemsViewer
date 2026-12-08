@@ -17,9 +17,9 @@ import net.minecraft.world.item.crafting.display.FurnaceRecipeDisplay;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.level.block.Blocks;
 import org.jspecify.annotations.Nullable;
-import xyz.eaker.etuilib.core.Align;
-import xyz.eaker.etuilib.core.UIElement;
-import xyz.eaker.etuilib.widget.UI;
+import xyz.eaker.etlib.ui.core.Align;
+import xyz.eaker.etlib.ui.core.UIElement;
+import xyz.eaker.etlib.api.ui.ETUI;
 
 import java.util.List;
 
@@ -74,21 +74,21 @@ public class CampfireCookingCategory extends AbstractCookingCategory<CampfireCoo
 		}
 		int cookTime = furnaceRecipeDisplay.duration() > 0 ? furnaceRecipeDisplay.duration() : regularCookTime;
 
-		UIElement mainRow = UI.row(r -> r.alignCross(Align.CENTER),
-			UI.column(c -> c.gap(2).alignCross(Align.CENTER),
+		UIElement mainRow = ETUI.row(r -> r.alignCross(Align.CENTER),
+			ETUI.column(c -> c.gap(2).alignCross(Align.CENTER),
 				JivRecipeUI.slot(allSlots.get(0)),
 				JivRecipeUI.animatedFlame(300)),
-			UI.spacer(1),
+			ETUI.spacer(1),
 			JivRecipeUI.animatedArrow(cookTime),
-			UI.spacer(1),
+			ETUI.spacer(1),
 			JivRecipeUI.outputSlot(allSlots.get(1))
 		).size(getWidth(), getHeight());
 
-		return UI.stack(s -> {
+		return ETUI.stack(s -> {
 			s.put(mainRow, Align.START, Align.START);
 			if (cookTime > 0) {
 				Component timeText = Component.translatable("gui.jiv.category.smelting.time.seconds", cookTime / 20);
-				UIElement timeLabel = UI.richLabel(timeText)
+				UIElement timeLabel = ETUI.richLabel(timeText)
 					.color(() -> JivGuiColors.getColor(GuiColor.RECIPE_COOKING_TIME_TEXT));
 				s.put(timeLabel, Align.CENTER, Align.END);
 			}

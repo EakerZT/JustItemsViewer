@@ -5,8 +5,8 @@ import eakerzt.jiv.api.gui.drawable.TilingDirection;
 import eakerzt.jiv.api.gui.ingredient.IRecipeSlotDrawable;
 import eakerzt.jiv.api.gui.widgets.RecipeFluidTankWidget;
 import eakerzt.jiv.library.gui.ingredients.RecipeSlot;
-import xyz.eaker.etuilib.core.Rect;
-import xyz.eaker.etuilib.render.IUICanvas;
+import xyz.eaker.etlib.ui.core.Rect;
+import xyz.eaker.etlib.ui.render.IUICanvas;
 
 import java.util.Objects;
 

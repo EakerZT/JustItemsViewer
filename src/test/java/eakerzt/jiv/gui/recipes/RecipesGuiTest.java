@@ -22,10 +22,10 @@ import eakerzt.jiv.common.config.IClientConfig;
 import eakerzt.jiv.api.gui.IRecipeLayoutDrawable;
 import eakerzt.jiv.api.recipe.IRecipeManager;
 import net.minecraft.client.renderer.Rect2i;
-import xyz.eaker.etuilib.core.Rect;
-import xyz.eaker.etuilib.core.UIElement;
-import xyz.eaker.etuilib.core.UIRoot;
-import xyz.eaker.etuilib.widget.UI;
+import xyz.eaker.etlib.ui.core.Rect;
+import xyz.eaker.etlib.ui.core.UIElement;
+import xyz.eaker.etlib.ui.core.UIRoot;
+import xyz.eaker.etlib.api.ui.ETUI;
 
 import java.lang.reflect.Proxy;
 import java.util.ArrayList;
@@ -84,7 +84,7 @@ public class RecipesGuiTest {
 		UIElement categoryNavigation = new UIElement().size(186, 13);
 		UIElement pageNavigation = new UIElement().size(186, 13);
 		UIElement body = RecipesGui.createBody(categoryNavigation, pageNavigation, host, 200);
-		var window = UI.window(frame -> frame.body(body));
+		var window = ETUI.window(frame -> frame.body(body));
 		UIRoot root = new UIRoot(window);
 		try {
 			root.resize(640, 480);
@@ -138,7 +138,7 @@ public class RecipesGuiTest {
 		RecipeLayoutsHost host = new RecipeLayoutsHost(layouts, 186, 160);
 		host.updateDimensions(186, 160, 2);
 		UIElement body = RecipesGui.createBody(new UIElement().size(186, 13), new UIElement().size(186, 13), host, 200);
-		UIRoot root = new UIRoot(UI.window(frame -> frame.body(body)));
+		UIRoot root = new UIRoot(ETUI.window(frame -> frame.body(body)));
 		try {
 			root.resize(640, 480);
 			root.layoutIfNeeded();

@@ -59,9 +59,9 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jspecify.annotations.Nullable;
 import org.jetbrains.annotations.Unmodifiable;
-import xyz.eaker.etuilib.core.UIElement;
-import xyz.eaker.etuilib.core.UIRoot;
-import xyz.eaker.etuilib.neoforge.GuiGraphicsCanvas;
+import xyz.eaker.etlib.ui.core.UIElement;
+import xyz.eaker.etlib.ui.core.UIRoot;
+import xyz.eaker.etlib.api.ui.GuiGraphicsCanvas;
 
 import java.time.Duration;
 import java.util.ArrayList;

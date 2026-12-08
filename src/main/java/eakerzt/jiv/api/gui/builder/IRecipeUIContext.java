@@ -10,14 +10,14 @@ import eakerzt.jiv.api.gui.widgets.RecipeSlotWidget;
 import eakerzt.jiv.api.recipe.RecipeIngredientRole;
 import net.minecraft.network.chat.FormattedText;
 import org.jetbrains.annotations.ApiStatus;
-import xyz.eaker.etuilib.core.UIElement;
+import xyz.eaker.etlib.ui.core.UIElement;
 
 import java.util.List;
 import java.util.Optional;
 
 /**
  * Context passed to {@code IRecipeCategory#buildRecipeUI} to look up declared recipe slots
- * and construct {@code et-uilib} recipe widgets without depending on internal JIV classes.
+ * and construct {@code etlib} recipe widgets without depending on internal JIV classes.
  */
 @ApiStatus.NonExtendable
 public interface IRecipeUIContext {

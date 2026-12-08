@@ -26,9 +26,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import org.jspecify.annotations.Nullable;
-import xyz.eaker.etuilib.core.UIElement;
-import xyz.eaker.etuilib.neoforge.GuiGraphicsCanvas;
-import xyz.eaker.etuilib.widget.UI;
+import xyz.eaker.etlib.ui.core.UIElement;
+import xyz.eaker.etlib.api.ui.GuiGraphicsCanvas;
+import xyz.eaker.etlib.api.ui.ETUI;
 
 import java.util.List;
 
@@ -89,7 +89,7 @@ public class BrewingRecipeCategory extends AbstractRecipeCategory<IJivBrewingRec
 		String stepsStr = brewingSteps < Integer.MAX_VALUE ? Integer.toString(brewingSteps) : "?";
 		Component steps = Component.translatable("gui.jiv.category.brewing.steps", stepsStr);
 
-		UIElement bgCanvas = UI.canvas(getWidth(), getHeight(), (canvas, rect) -> {
+		UIElement bgCanvas = ETUI.canvas(getWidth(), getHeight(), (canvas, rect) -> {
 			if (canvas instanceof GuiGraphicsCanvas gg) {
 				background.draw(gg.raw(), rect.x(), rect.y() + 1);
 				blazeHeat.draw(gg.raw(), rect.x() + 5, rect.y() + 30);
@@ -98,14 +98,14 @@ public class BrewingRecipeCategory extends AbstractRecipeCategory<IJivBrewingRec
 			}
 		}).hitTestable(false);
 
-		return UI.absolute(abs -> {
+		return ETUI.absolute(abs -> {
 			abs.put(bgCanvas, 0, 0);
 			abs.put(JivRecipeUI.slot(allSlots.get(0)).showBackground(false), 0, 36);
 			abs.put(JivRecipeUI.slot(allSlots.get(1)).showBackground(false), 23, 43);
 			abs.put(JivRecipeUI.slot(allSlots.get(2)).showBackground(false), 46, 36);
 			abs.put(JivRecipeUI.slot(allSlots.get(3)).showBackground(false), 23, 2);
 			abs.put(JivRecipeUI.slot(allSlots.get(4)), 80, 2);
-			abs.put(UI.richLabel(steps)
+			abs.put(ETUI.richLabel(steps)
 				.color(() -> JivGuiColors.getColor(GuiColor.RECIPE_BREWING_STEPS_TEXT)), 70, 28);
 		}).size(getWidth(), getHeight());
 	}

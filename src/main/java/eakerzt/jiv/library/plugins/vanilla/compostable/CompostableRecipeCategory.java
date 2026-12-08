@@ -18,9 +18,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Blocks;
 import org.jspecify.annotations.Nullable;
-import xyz.eaker.etuilib.core.Align;
-import xyz.eaker.etuilib.core.UIElement;
-import xyz.eaker.etuilib.widget.UI;
+import xyz.eaker.etlib.ui.core.Align;
+import xyz.eaker.etlib.ui.core.UIElement;
+import xyz.eaker.etlib.api.ui.ETUI;
 
 import java.util.List;
 
@@ -62,9 +62,9 @@ public class CompostableRecipeCategory extends AbstractRecipeCategory<IJivCompos
 		}
 		int chancePercent = (int) Math.floor(recipe.getChance() * 100);
 		Component text = Component.translatable("gui.jiv.category.compostable.chance", chancePercent);
-		return UI.row(r -> r.gap(6).alignCross(Align.CENTER),
+		return ETUI.row(r -> r.gap(6).alignCross(Align.CENTER),
 			JivRecipeUI.slot(allSlots.getFirst()),
-			UI.richLabel(text)
+			ETUI.richLabel(text)
 				.color(() -> JivGuiColors.getColor(GuiColor.RECIPE_COMPOSTING_CHANCE_TEXT))
 				.textAlign(Align.CENTER)
 				.weight(1)

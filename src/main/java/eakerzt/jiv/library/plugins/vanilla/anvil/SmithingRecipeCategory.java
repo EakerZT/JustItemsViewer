@@ -20,9 +20,9 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.SmithingRecipe;
 import net.minecraft.world.level.block.Blocks;
 import org.jspecify.annotations.Nullable;
-import xyz.eaker.etuilib.core.Align;
-import xyz.eaker.etuilib.core.UIElement;
-import xyz.eaker.etuilib.widget.UI;
+import xyz.eaker.etlib.ui.core.Align;
+import xyz.eaker.etlib.ui.core.UIElement;
+import xyz.eaker.etlib.api.ui.ETUI;
 
 import java.util.HashMap;
 import java.util.List;
@@ -101,13 +101,13 @@ public class SmithingRecipeCategory extends AbstractRecipeCategory<RecipeHolder<
 		if (allSlots.size() < 4) {
 			return null;
 		}
-		return UI.row(r -> r.alignCross(Align.CENTER),
+		return ETUI.row(r -> r.alignCross(Align.CENTER),
 			JivRecipeUI.slot(allSlots.get(0)),
 			JivRecipeUI.slot(allSlots.get(1)),
 			JivRecipeUI.slot(allSlots.get(2)),
-			UI.spacer(1),
+			ETUI.spacer(1),
 			JivRecipeUI.arrow(),
-			UI.spacer(1),
+			ETUI.spacer(1),
 			JivRecipeUI.slot(allSlots.get(3))
 		).size(getWidth(), getHeight());
 	}

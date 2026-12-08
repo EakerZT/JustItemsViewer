@@ -484,7 +484,7 @@ public class RecipeSlot implements IRecipeSlotView, IRecipeSlotDrawable {
 	/**
 	 * Draws only the slot contents (ingredient, custom overlay, fluid amount, metadata badges, and
 	 * candidate badge) at the given screen coordinates, without background or hover highlight.
-	 * Used by {@code et-uilib} slot widgets where {@code AbstractSlotWidget} owns background &amp; highlight.
+	 * Used by {@code etlib} slot widgets where {@code AbstractSlotWidget} owns background &amp; highlight.
 	 */
 	public void drawContents(GuiGraphicsExtractor guiGraphics, int x, int y) {
 		Optional<SlotIngredient<?>> displayedIngredient = getDisplayedSlotIngredient();

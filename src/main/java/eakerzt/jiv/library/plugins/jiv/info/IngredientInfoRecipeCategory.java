@@ -17,9 +17,9 @@ import eakerzt.jiv.gui.recipes.JivRecipeUI;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
-import xyz.eaker.etuilib.core.Align;
-import xyz.eaker.etuilib.core.UIElement;
-import xyz.eaker.etuilib.widget.UI;
+import xyz.eaker.etlib.ui.core.Align;
+import xyz.eaker.etlib.ui.core.UIElement;
+import xyz.eaker.etlib.api.ui.ETUI;
 
 import java.util.List;
 
@@ -66,7 +66,7 @@ public class IngredientInfoRecipeCategory extends AbstractRecipeCategory<IJivIng
 		if (allSlots.isEmpty()) {
 			return null;
 		}
-		return UI.column(c -> c.gap(4).alignCross(Align.CENTER),
+		return ETUI.column(c -> c.gap(4).alignCross(Align.CENTER),
 			JivRecipeUI.slot(allSlots.getFirst()),
 			JivRecipeUI.scrollableText(recipe.getDescription(), recipeWidth, recipeHeight - 22)
 		).size(recipeWidth, recipeHeight);

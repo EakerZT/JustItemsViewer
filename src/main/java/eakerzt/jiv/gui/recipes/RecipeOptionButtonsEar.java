@@ -6,15 +6,15 @@ import eakerzt.jiv.common.config.RecipeSorterStage;
 import eakerzt.jiv.common.gui.textures.Textures;
 import eakerzt.jiv.gui.elements.JivThemeRenderer;
 import net.minecraft.network.chat.Component;
-import xyz.eaker.etuilib.core.Insets;
-import xyz.eaker.etuilib.core.UIElement;
-import xyz.eaker.etuilib.widget.IconButton;
-import xyz.eaker.etuilib.widget.UI;
+import xyz.eaker.etlib.ui.core.Insets;
+import xyz.eaker.etlib.ui.core.UIElement;
+import xyz.eaker.etlib.ui.widget.IconButton;
+import xyz.eaker.etlib.api.ui.ETUI;
 
 import java.util.List;
 
 /**
- * Seamless bottom-left ear declared via {@code et-uilib} DSL ({@link UI#leftEar}),
+ * Seamless bottom-left ear declared via {@code etlib} DSL ({@link UI#leftEar}),
  * hosting the recipe sort toggle buttons (Bookmarks First / Craftable First).
  */
 public final class RecipeOptionButtonsEar {
@@ -36,20 +36,20 @@ public final class RecipeOptionButtonsEar {
 
 		syncState(false);
 
-		IconButton bookmarksBtn = UI.iconButton(JivThemeRenderer.asDrawable(textures.getBookmarksFirst()))
+		IconButton bookmarksBtn = ETUI.iconButton(JivThemeRenderer.asDrawable(textures.getBookmarksFirst()))
 			.selectedWhen(() -> bookmarksFirst);
 		bookmarksBtn.size(BUTTON_SIZE, BUTTON_SIZE)
 			.richTooltip(() -> List.of(bookmarksFirst ? bookmarksEnabled : bookmarksDisabled))
 			.onClick(e -> toggleStage(RecipeSorterStage.BOOKMARKED));
 
-		IconButton craftableBtn = UI.iconButton(JivThemeRenderer.asDrawable(textures.getCraftableFirst()))
+		IconButton craftableBtn = ETUI.iconButton(JivThemeRenderer.asDrawable(textures.getCraftableFirst()))
 			.selectedWhen(() -> craftableFirst);
 		craftableBtn.size(BUTTON_SIZE, BUTTON_SIZE)
 			.richTooltip(() -> List.of(craftableFirst ? craftableEnabled : craftableDisabled))
 			.onClick(e -> toggleStage(RecipeSorterStage.CRAFTABLE));
 
-		this.earElement = UI.leftEar(
-			UI.column(c -> c.gap(0), bookmarksBtn, craftableBtn)
+		this.earElement = ETUI.leftEar(
+			ETUI.column(c -> c.gap(0), bookmarksBtn, craftableBtn)
 		).padding(new Insets(5, 5, 4, 5));
 	}
 

@@ -28,5 +28,12 @@ versionRange="${minecraftVersionRange}"
 ordering="NONE"
 side="BOTH"
 
+[[dependencies.${modId}]]
+modId="etlib"
+type="required"
+versionRange="[0.1,)"
+ordering="NONE"
+side="BOTH"
+
 [modproperties.${modId}]
 catalogueImageIcon="jiv-icon.png"
