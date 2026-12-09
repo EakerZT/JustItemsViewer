@@ -4,13 +4,13 @@ import it.unimi.dsi.fastutil.chars.Char2ObjectMap;
 import it.unimi.dsi.fastutil.chars.Char2ObjectOpenHashMap;
 import eakerzt.jiv.api.helpers.IColorHelper;
 import eakerzt.jiv.api.runtime.IIngredientManager;
-import eakerzt.jiv.api.search.ISearchStorageBuilderFactory;
 import eakerzt.jiv.common.config.IIngredientFilterConfig;
 import eakerzt.jiv.common.config.SearchMode;
 import eakerzt.jiv.common.search.LimitedStringStorageBuilder;
 import eakerzt.jiv.common.search.PrefixInfo;
 import eakerzt.jiv.gui.ingredients.IListElement;
 import eakerzt.jiv.gui.ingredients.IListElementInfo;
+import xyz.eaker.etlib.api.search.ETSearch;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -24,17 +24,14 @@ public class ElementPrefixParser {
 	public ElementPrefixParser(
 		IIngredientManager ingredientManager,
 		IIngredientFilterConfig config,
-		IColorHelper colorHelper,
-		ISearchStorageBuilderFactory searchStorageBuilderFactory
+		IColorHelper colorHelper
 	) {
-		ISearchStorageBuilderFactory limitedStringStorageBuilderFactory = createLimitedStringStorageBuilderFactory(searchStorageBuilderFactory);
-
 		this.noPrefix = new PrefixInfo<>(
 			"unprefixed",
 			'\0',
 			() -> SearchMode.ENABLED,
 			IListElementInfo::getNames,
-			searchStorageBuilderFactory
+			ETSearch::createStorageBuilder
 		);
 
 		addPrefix(new PrefixInfo<>(
@@ -42,59 +39,43 @@ public class ElementPrefixParser {
 			'@',
 			config.modNameSearchMode()::get,
 			info -> info.getModNames(config),
-			limitedStringStorageBuilderFactory
+			LimitedStringStorageBuilder::new
 		));
 		addPrefix(new PrefixInfo<>(
 			"tags",
 			'#',
 			config.tagSearchMode()::get,
 			e -> e.getTagStrings(ingredientManager),
-			limitedStringStorageBuilderFactory
+			LimitedStringStorageBuilder::new
 		));
 		addPrefix(new PrefixInfo<>(
 			"tooltips",
 			'$',
 			config.tooltipSearchMode()::get,
 			e -> e.getTooltipStrings(config, ingredientManager),
-			searchStorageBuilderFactory
+			ETSearch::createStorageBuilder
 		));
 		addPrefix(new PrefixInfo<>(
 			"creative_tabs",
 			'%',
 			config.creativeTabSearchMode()::get,
 			e -> e.getCreativeTabsStrings(ingredientManager),
-			limitedStringStorageBuilderFactory
+			LimitedStringStorageBuilder::new
 		));
 		addPrefix(new PrefixInfo<>(
 			"colors",
 			'^',
 			config.colorSearchMode()::get,
 			e -> e.getColorNames(ingredientManager, colorHelper),
-			limitedStringStorageBuilderFactory
+			LimitedStringStorageBuilder::new
 		));
 		addPrefix(new PrefixInfo<>(
 			"identifiers",
 			'&',
 			config.identifierSearchMode()::get,
 			element -> List.of(element.getIdentifier().toString()),
-			searchStorageBuilderFactory
+			ETSearch::createStorageBuilder
 		));
-	}
-
-	private static ISearchStorageBuilderFactory createLimitedStringStorageBuilderFactory(
-		ISearchStorageBuilderFactory searchStorageBuilderFactory
-	) {
-		return new ISearchStorageBuilderFactory() {
-			@Override
-			public <T> LimitedStringStorageBuilder<T> create() {
-				return new LimitedStringStorageBuilder<>(searchStorageBuilderFactory);
-			}
-
-			@Override
-			public <T> LimitedStringStorageBuilder<T> create(String id) {
-				return new LimitedStringStorageBuilder<>(searchStorageBuilderFactory, id);
-			}
-		};
 	}
 
 	private void addPrefix(PrefixInfo<IListElementInfo<?>, IListElement<?>> info) {

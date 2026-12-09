@@ -1,21 +1,21 @@
 package eakerzt.jiv.common.search;
 
-import eakerzt.jiv.api.search.ISearchStorage;
 import eakerzt.jiv.common.config.SearchMode;
+import xyz.eaker.etlib.api.search.IETSearchStorage;
 
 import java.util.Collection;
 import java.util.function.Consumer;
 
 public class PrefixedSearchable<T, I> implements ISearchable<I> {
-	private final ISearchStorage<I> searchStorage;
+	private final IETSearchStorage<I> searchStorage;
 	private final PrefixInfo<T, I> prefixInfo;
 
-	public PrefixedSearchable(ISearchStorage<I> searchStorage, PrefixInfo<T, I> prefixInfo) {
+	public PrefixedSearchable(IETSearchStorage<I> searchStorage, PrefixInfo<T, I> prefixInfo) {
 		this.searchStorage = searchStorage;
 		this.prefixInfo = prefixInfo;
 	}
 
-	public ISearchStorage<I> getSearchStorage() {
+	public IETSearchStorage<I> getSearchStorage() {
 		return searchStorage;
 	}
 

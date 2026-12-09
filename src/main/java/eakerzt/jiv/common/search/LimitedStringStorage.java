@@ -1,7 +1,7 @@
 package eakerzt.jiv.common.search;
 
-import eakerzt.jiv.api.search.ISearchStorage;
 import eakerzt.jiv.common.collect.SetMultiMap;
+import xyz.eaker.etlib.api.search.IETSearchStorage;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -10,23 +10,23 @@ import java.util.Set;
 import java.util.function.Consumer;
 
 /**
- * This is more memory-efficient than storing each value directly in an {@link ISearchStorage}
+ * This is more memory-efficient than storing each value directly in an {@link IETSearchStorage}
  * when many values share each key.
  *
  * It stores a map of keys to a set of values.
  * The set values are shared with the internal backing search storage to index and find them.
  * The set's values are modified directly when values with the same key are added.
  */
-public class LimitedStringStorage<T> implements ISearchStorage<T> {
+public class LimitedStringStorage<T> implements IETSearchStorage<T> {
 	private final SetMultiMap<String, T> multiMap;
-	private final ISearchStorage<Set<T>> backingStorage;
+	private final IETSearchStorage<Set<T>> backingStorage;
 
-	public LimitedStringStorage(ISearchStorage<Set<T>> searchStorage) {
+	public LimitedStringStorage(IETSearchStorage<Set<T>> searchStorage) {
 		this.backingStorage = searchStorage;
 		this.multiMap = new SetMultiMap<>(() -> Collections.newSetFromMap(new IdentityHashMap<>()));
 	}
 
-	public LimitedStringStorage(ISearchStorage<Set<T>> searchStorage, SetMultiMap<String, T> multiMap) {
+	public LimitedStringStorage(IETSearchStorage<Set<T>> searchStorage, SetMultiMap<String, T> multiMap) {
 		this.backingStorage = searchStorage;
 		this.multiMap = multiMap;
 	}

@@ -1,6 +1,5 @@
 package eakerzt.jiv.api.registration;
 
-import eakerzt.jiv.api.IModPlugin;
 import eakerzt.jiv.api.helpers.IJivHelpers;
 import eakerzt.jiv.api.recipe.IRecipeManager;
 import eakerzt.jiv.api.recipe.transfer.IRecipeTransferManager;
@@ -12,7 +11,6 @@ import eakerzt.jiv.api.runtime.IIngredientListOverlay;
 import eakerzt.jiv.api.runtime.IIngredientManager;
 import eakerzt.jiv.api.runtime.IRecipesGui;
 import eakerzt.jiv.api.runtime.IScreenHelper;
-import eakerzt.jiv.api.search.ISearchStorageBuilderFactory;
 import org.jetbrains.annotations.ApiStatus;
 
 /**
@@ -96,26 +94,4 @@ public interface IRuntimeRegistration {
 	 * This is used by JIV's GUI and can be used by other mods that want to use the same information from JIV.
 	 */
 	IEditModeConfig getEditModeConfig();
-
-	/**
-	 * Get the search storage builder factory used by JIV's ingredient filter.
-	 * This can be overridden for advanced search behavior with
-	 * {@link IModPlugin#registerAdvancedSearch(IAdvancedSearchRegistration)} and
-	 * {@link IAdvancedSearchRegistration#replaceSearchStorage}.
-	 *
-	 * <p>
-	 * This returns a factory for builders that construct independent search storage.
-	 * JIV creates a fresh builder for each independent search index, adds the initial ingredient data to it, and then
-	 * calls {@link eakerzt.jiv.api.search.ISearchStorageBuilder#build()} to create the storage used by the ingredient
-	 * filter.
-	 * </p>
-	 *
-	 * <p>
-	 * This build phase lets implementations preprocess or bake the initial index for faster searches. The storage
-	 * returned by the builder is still used for runtime ingredient additions after startup.
-	 * </p>
-	 *
-	 * @since 29.19.0
-	 */
-	ISearchStorageBuilderFactory getSearchStorageBuilderFactory();
 }

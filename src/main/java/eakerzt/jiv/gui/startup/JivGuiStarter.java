@@ -15,7 +15,6 @@ import eakerzt.jiv.api.runtime.IIngredientFilter;
 import eakerzt.jiv.api.runtime.IIngredientManager;
 import eakerzt.jiv.api.runtime.IIngredientVisibility;
 import eakerzt.jiv.api.runtime.IScreenHelper;
-import eakerzt.jiv.api.search.ISearchStorageBuilderFactory;
 import eakerzt.jiv.common.Internal;
 import eakerzt.jiv.common.config.IClientConfig;
 import eakerzt.jiv.common.config.IClientToggleState;
@@ -97,7 +96,6 @@ public class JivGuiStarter {
 		IRecipeManager recipeManager = registration.getRecipeManager();
 		IIngredientManager ingredientManager = registration.getIngredientManager();
 		IEditModeConfig editModeConfig = registration.getEditModeConfig();
-		ISearchStorageBuilderFactory searchStorageBuilderFactory = registration.getSearchStorageBuilderFactory();
 
 		IJivHelpers jivHelpers = registration.getJivHelpers();
 		IIngredientVisibility ingredientVisibility = jivHelpers.getIngredientVisibility();
@@ -154,7 +152,6 @@ public class JivGuiStarter {
 			ingredientVisibility,
 			ingredientTypeSortingConfig,
 			colorHelper,
-			searchStorageBuilderFactory,
 			toggleState
 		);
 		jivClientConfigs.registerRuntimeListenerRemoval(

@@ -8,7 +8,6 @@ import eakerzt.jiv.api.ingredients.ITypedIngredient;
 import eakerzt.jiv.api.ingredients.subtypes.UidContext;
 import eakerzt.jiv.api.runtime.IIngredientManager;
 import eakerzt.jiv.api.runtime.IIngredientVisibility;
-import eakerzt.jiv.api.search.ISearchStorageBuilderFactory;
 import eakerzt.jiv.common.Internal;
 import eakerzt.jiv.common.config.DebugConfig;
 import eakerzt.jiv.common.config.IClientConfig;
@@ -83,7 +82,6 @@ public class IngredientFilter
 		IIngredientVisibility ingredientVisibility,
 		IngredientTypeSortingConfig ingredientTypeSortingConfig,
 		IColorHelper colorHelper,
-		ISearchStorageBuilderFactory searchStorageBuilderFactory,
 		IClientToggleState clientToggleState
 	) {
 		this.filterTextSource = filterTextSource;
@@ -95,7 +93,7 @@ public class IngredientFilter
 		this.ingredientVisibility = ingredientVisibility;
 		this.ingredientTypeSortingConfig = ingredientTypeSortingConfig;
 		this.sortIndexUpdater = sortIndexUpdater;
-		this.elementPrefixParser = new ElementPrefixParser(ingredientManager, config, colorHelper, searchStorageBuilderFactory);
+		this.elementPrefixParser = new ElementPrefixParser(ingredientManager, config, colorHelper);
 		addConfigListeners(clientConfig, config);
 
 		LOGGER.info("Adding {} ingredients", ingredients.size());

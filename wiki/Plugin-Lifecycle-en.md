@@ -42,7 +42,6 @@ Only `getPluginUid()` is mandatory. Other methods have default implementations; 
 | `registerRecipeCatalysts` | Register crafting-station entries |
 | `registerRecipeTransferHandlers` | Register transfer handlers and listeners |
 | `registerGuiHandlers` | Register click areas, exclusion areas, and dragging |
-| `registerAdvancedSearch` | Replace search storage or its builder |
 | `registerAdvanced` | Extend queries, decorators, and recipe buttons |
 | `registerRuntime` | Replace runtime components for advanced integrations |
 | `onRuntimeAvailable` / `onRuntimeUnavailable` | Obtain and release the current runtime |

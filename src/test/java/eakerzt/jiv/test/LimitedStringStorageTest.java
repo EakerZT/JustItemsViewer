@@ -1,12 +1,10 @@
 package eakerzt.jiv.test;
 
-import eakerzt.jiv.api.search.ISearchStorage;
-import eakerzt.jiv.api.search.ISearchStorageBuilder;
-import eakerzt.jiv.api.search.ISearchStorageBuilderFactory;
 import eakerzt.jiv.common.search.LimitedStringStorage;
 import eakerzt.jiv.common.search.LimitedStringStorageBuilder;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import xyz.eaker.etlib.api.search.IETSearchStorage;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -33,36 +31,24 @@ public class LimitedStringStorageTest {
 	}
 
 	@Test
-	public void customBuilderFactoryIsUsedForBackingIndex() {
-		List<RecordingSearchStorageBuilder<?>> createdBuilders = new ArrayList<>();
-		ISearchStorage<String> limitedStringStorage = createLimitedStringStorage(createdBuilders);
-
-		Assertions.assertEquals(1, createdBuilders.size());
-		RecordingSearchStorageBuilder<?> backingStorageBuilder = createdBuilders.getFirst();
-		Assertions.assertEquals(List.of("alpha"), backingStorageBuilder.storage.keys);
+	public void sharesValuesAddedBeforeAndAfterBuildingETLibIndex() {
+		LimitedStringStorageBuilder<String> builder = new LimitedStringStorageBuilder<>("tags");
+		builder.put("alpha", "first");
+		builder.put("alpha", "second");
+		IETSearchStorage<String> limitedStringStorage = builder.build();
+		limitedStringStorage.put("alpha", "third");
+		limitedStringStorage.put("beta", "fourth");
 
 		Set<String> results = new HashSet<>();
 		limitedStringStorage.getSearchResults("alpha", results::addAll);
+		Assertions.assertEquals(Set.of("first", "second", "third"), results);
 
-		Assertions.assertEquals(Set.of("first", "second"), results);
+		results.clear();
+		limitedStringStorage.getSearchResults("beta", results::addAll);
+		Assertions.assertEquals(Set.of("fourth"), results);
 	}
 
-	private static ISearchStorage<String> createLimitedStringStorage(List<RecordingSearchStorageBuilder<?>> createdBuilders) {
-		LimitedStringStorageBuilder<String> limitedStringStorageBuilder = new LimitedStringStorageBuilder<>(new ISearchStorageBuilderFactory() {
-			@Override
-			public <T> ISearchStorageBuilder<T> create() {
-				RecordingSearchStorageBuilder<T> builder = new RecordingSearchStorageBuilder<>();
-				createdBuilders.add(builder);
-				return builder;
-			}
-		});
-
-		limitedStringStorageBuilder.put("alpha", "first");
-		limitedStringStorageBuilder.put("alpha", "second");
-		return limitedStringStorageBuilder.build();
-	}
-
-	private static class RecordingSearchStorage<T> implements ISearchStorage<T> {
+	private static class RecordingSearchStorage<T> implements IETSearchStorage<T> {
 		private final List<String> keys = new ArrayList<>();
 		private final List<T> values = new ArrayList<>();
 
@@ -88,17 +74,4 @@ public class LimitedStringStorageTest {
 		}
 	}
 
-	private static class RecordingSearchStorageBuilder<T> implements ISearchStorageBuilder<T> {
-		private final RecordingSearchStorage<T> storage = new RecordingSearchStorage<>();
-
-		@Override
-		public void put(String key, T value) {
-			storage.put(key, value);
-		}
-
-		@Override
-		public ISearchStorage<T> build() {
-			return storage;
-		}
-	}
 }

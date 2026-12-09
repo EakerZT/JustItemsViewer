@@ -8,8 +8,6 @@ import eakerzt.jiv.api.ingredients.subtypes.UidContext;
 import eakerzt.jiv.api.runtime.IEditModeConfig;
 import eakerzt.jiv.api.runtime.IIngredientManager;
 import eakerzt.jiv.api.runtime.IIngredientVisibility;
-import eakerzt.jiv.api.search.ISearchStorageBuilder;
-import eakerzt.jiv.api.search.ISearchStorageBuilderFactory;
 import eakerzt.jiv.common.Internal;
 import eakerzt.jiv.common.config.IClientConfig;
 import eakerzt.jiv.common.config.IClientConfigs;
@@ -17,8 +15,6 @@ import eakerzt.jiv.common.config.IClientToggleState;
 import eakerzt.jiv.common.config.IIngredientFilterConfig;
 import eakerzt.jiv.common.config.IIngredientGridConfig;
 import eakerzt.jiv.common.config.ClientToggleState;
-import eakerzt.jiv.common.search.ETSearchBridge;
-import eakerzt.jiv.common.search.SearchStorageBuilderAdapter;
 import eakerzt.jiv.gui.filter.FilterTextSource;
 import eakerzt.jiv.gui.filter.IFilterTextSource;
 import eakerzt.jiv.gui.config.IngredientTypeSortingConfig;
@@ -151,7 +147,6 @@ public class IngredientFilterTest {
 			ingredientVisibility,
 			new IngredientTypeSortingConfig(ingredientTypeSortingConfig),
 			colorHelper,
-			ETSearchBridge.builderFactory(),
 			toggleState
 		);
 

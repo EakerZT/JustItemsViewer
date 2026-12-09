@@ -1,6 +1,6 @@
 package eakerzt.jiv.gui.search;
 
-import eakerzt.jiv.api.search.ISearchStorage;
+import xyz.eaker.etlib.api.search.IETSearchStorage;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -23,7 +23,7 @@ public class ElementSearchTest {
 		Assertions.assertEquals(List.of(element), storage.values);
 	}
 
-	private static class RecordingSearchStorage<T> implements ISearchStorage<T> {
+	private static class RecordingSearchStorage<T> implements IETSearchStorage<T> {
 		private final List<String> keys = new ArrayList<>();
 		private final List<T> values = new ArrayList<>();
 

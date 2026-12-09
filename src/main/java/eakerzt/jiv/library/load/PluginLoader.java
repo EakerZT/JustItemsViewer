@@ -22,14 +22,12 @@ import eakerzt.jiv.api.registration.ISlotDisplayInterpreterRegistration;
 import eakerzt.jiv.api.runtime.IIngredientManager;
 import eakerzt.jiv.api.runtime.IJivFeatures;
 import eakerzt.jiv.api.runtime.IScreenHelper;
-import eakerzt.jiv.api.search.ISearchStorageBuilderFactory;
 import eakerzt.jiv.common.Internal;
 import eakerzt.jiv.common.config.IClientToggleState;
 import eakerzt.jiv.common.network.IConnectionToServer;
 import eakerzt.jiv.common.platform.IPlatformFluidHelperInternal;
 import eakerzt.jiv.common.platform.Services;
 import eakerzt.jiv.common.recipes.BrewingExtensionHelper;
-import eakerzt.jiv.common.search.ETSearchBridge;
 import eakerzt.jiv.common.util.LoggedTimer;
 import eakerzt.jiv.common.util.StackHelper;
 import eakerzt.jiv.library.config.EditModeConfig;
@@ -46,7 +44,6 @@ import eakerzt.jiv.library.ingredients.IngredientVisibility;
 import eakerzt.jiv.library.ingredients.subtypes.SubtypeInterpreters;
 import eakerzt.jiv.library.ingredients.subtypes.SubtypeManager;
 import eakerzt.jiv.library.load.registration.AdvancedRegistration;
-import eakerzt.jiv.library.load.registration.AdvancedSearchRegistration;
 import eakerzt.jiv.library.load.registration.GuiHandlerRegistration;
 import eakerzt.jiv.library.load.registration.IngredientManagerBuilder;
 import eakerzt.jiv.library.load.registration.ModInfoRegistration;
@@ -212,14 +209,6 @@ public final class PluginLoader {
 		RecipeTransferRegistration recipeTransferRegistration = new RecipeTransferRegistration(stackHelper, handlerHelper, jivHelpers, connectionToServer);
 		PluginCaller.callOnPlugins("Registering recipes transfer handlers", plugins, p -> p.registerRecipeTransferHandlers(recipeTransferRegistration));
 		return recipeTransferRegistration.createRecipeTransferManager();
-	}
-
-	public static ISearchStorageBuilderFactory createSearchStorageFactory(List<IModPlugin> plugins) {
-		ISearchStorageBuilderFactory defaultSearchStorageBuilderFactory = ETSearchBridge.builderFactory();
-		AdvancedSearchRegistration searchRegistration = new AdvancedSearchRegistration(defaultSearchStorageBuilderFactory);
-		PluginCaller.callOnPlugins("Registering advanced search", plugins, p -> p.registerAdvancedSearch(searchRegistration));
-		return searchRegistration.getSearchStorageBuilderFactoryOverride()
-			.orElse(defaultSearchStorageBuilderFactory);
 	}
 
 	public static RecipeManager createRecipeManager(

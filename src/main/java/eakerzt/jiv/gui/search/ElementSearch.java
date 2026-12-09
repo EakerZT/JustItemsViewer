@@ -4,18 +4,18 @@ import eakerzt.jiv.api.ingredients.IIngredientHelper;
 import eakerzt.jiv.api.ingredients.ITypedIngredient;
 import eakerzt.jiv.api.ingredients.subtypes.UidContext;
 import eakerzt.jiv.api.runtime.IIngredientManager;
-import eakerzt.jiv.api.search.ISearchStorage;
+import eakerzt.jiv.common.config.SearchMode;
 import eakerzt.jiv.common.search.CombinedSearchables;
-import eakerzt.jiv.api.search.ISearchStorageBuilder;
 import eakerzt.jiv.common.search.ISearchable;
 import eakerzt.jiv.common.search.PrefixInfo;
 import eakerzt.jiv.common.search.PrefixedSearchable;
-import eakerzt.jiv.common.config.SearchMode;
 import eakerzt.jiv.gui.ingredients.IListElement;
 import eakerzt.jiv.gui.ingredients.IListElementInfo;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jspecify.annotations.Nullable;
+import xyz.eaker.etlib.api.search.IETSearchStorage;
+import xyz.eaker.etlib.api.search.IETSearchStorageBuilder;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -46,7 +46,7 @@ public class ElementSearch implements IElementSearch {
 		}
 
 		for (PrefixInfo<IListElementInfo<?>, IListElement<?>> prefixInfo : elementPrefixParser.allPrefixInfos()) {
-			ISearchStorageBuilder<IListElement<?>> storageBuilder = prefixInfo.createStorageBuilder();
+			IETSearchStorageBuilder<IListElement<?>> storageBuilder = prefixInfo.createStorageBuilder();
 
 			SearchMode searchMode = prefixInfo.getMode();
 			if (searchMode != SearchMode.DISABLED) {
@@ -58,7 +58,7 @@ public class ElementSearch implements IElementSearch {
 					}
 				}
 			}
-			ISearchStorage<IListElement<?>> searchStorage = storageBuilder.build();
+			IETSearchStorage<IListElement<?>> searchStorage = storageBuilder.build();
 			var prefixedSearchable = new PrefixedSearchable<>(searchStorage, prefixInfo);
 			this.prefixedSearchables.put(prefixInfo, prefixedSearchable);
 			this.combinedSearchables.addSearchable(prefixedSearchable);
@@ -98,7 +98,7 @@ public class ElementSearch implements IElementSearch {
 			SearchMode searchMode = prefixedSearchable.getMode();
 			if (searchMode != SearchMode.DISABLED) {
 				Collection<String> strings = prefixedSearchable.getStrings(info);
-				ISearchStorage<IListElement<?>> storage = prefixedSearchable.getSearchStorage();
+				IETSearchStorage<IListElement<?>> storage = prefixedSearchable.getSearchStorage();
 				for (String string : strings) {
 					putIfNotBlank(storage, string, element);
 				}
@@ -106,14 +106,14 @@ public class ElementSearch implements IElementSearch {
 		}
 	}
 
-	static <T> void putIfNotBlank(ISearchStorageBuilder<T> storageBuilder, String string, T element) {
+	static <T> void putIfNotBlank(IETSearchStorageBuilder<T> storageBuilder, String string, T element) {
 		String trimmedString = string.trim();
 		if (!trimmedString.isEmpty()) {
 			storageBuilder.put(trimmedString, element);
 		}
 	}
 
-	static <T> void putIfNotBlank(ISearchStorage<T> storage, String string, T element) {
+	static <T> void putIfNotBlank(IETSearchStorage<T> storage, String string, T element) {
 		String trimmedString = string.trim();
 		if (!trimmedString.isEmpty()) {
 			storage.put(trimmedString, element);
@@ -146,7 +146,7 @@ public class ElementSearch implements IElementSearch {
 	public void logStatistics() {
 		this.prefixedSearchables.forEach((prefixInfo, value) -> {
 			if (prefixInfo.getMode() != SearchMode.DISABLED) {
-				ISearchStorage<IListElement<?>> storage = value.getSearchStorage();
+				IETSearchStorage<IListElement<?>> storage = value.getSearchStorage();
 				LOGGER.info("ElementSearch {} Storage Stats: {}", prefixInfo, storage.statistics());
 			}
 		});

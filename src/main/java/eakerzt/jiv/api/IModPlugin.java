@@ -2,7 +2,6 @@ package eakerzt.jiv.api;
 
 import eakerzt.jiv.api.helpers.IPlatformFluidHelper;
 import eakerzt.jiv.api.registration.IAdvancedRegistration;
-import eakerzt.jiv.api.registration.IAdvancedSearchRegistration;
 import eakerzt.jiv.api.registration.IExtraIngredientRegistration;
 import eakerzt.jiv.api.registration.IGuiHandlerRegistration;
 import eakerzt.jiv.api.registration.IIngredientAliasRegistration;
@@ -109,15 +108,6 @@ public interface IModPlugin {
 	 * @since 19.10.0
 	 */
 	default void registerIngredientAliases(IIngredientAliasRegistration registration) {
-
-	}
-
-	/**
-	 * Register advanced custom search behavior for JIV.
-	 *
-	 * @since 29.16.0
-	 */
-	default void registerAdvancedSearch(IAdvancedSearchRegistration registration) {
 
 	}
 

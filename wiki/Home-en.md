@@ -17,7 +17,7 @@ The documentation targets **JIV 0.0.1-alpha-7 / Minecraft 26.1.2 / NeoForge 26.1
 | Add recipe click areas, exclusion areas, and ghost dragging | [GUI integration](GUI-Integration-en.md) |
 | Fill container input slots and observe transfer results | [Recipe transfer](Recipe-Transfer-en.md) |
 | Open recipes, set search text, manage bookmarks, and add dynamic content | [Runtime API](Runtime-en.md) |
-| Extend vanilla categories and replace search storage | [Advanced extensions](Advanced-en.md) |
+| Extend vanilla categories and customize runtime components | [Advanced extensions](Advanced-en.md) |
 | Use the bundled configuration system | [Configuration](Configuration-en.md) |
 | Troubleshoot integration and migrate older examples | [FAQ](FAQ-en.md) |
 | Copy the complete Java source files | [Complete examples](Examples-en.md) |

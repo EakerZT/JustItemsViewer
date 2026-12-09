@@ -1,24 +1,20 @@
 package eakerzt.jiv.common.search;
 
-import eakerzt.jiv.api.search.ISearchStorage;
-import eakerzt.jiv.api.search.ISearchStorageBuilder;
-import eakerzt.jiv.api.search.ISearchStorageBuilderFactory;
 import eakerzt.jiv.common.collect.SetMultiMap;
+import xyz.eaker.etlib.api.search.ETSearch;
+import xyz.eaker.etlib.api.search.IETSearchStorage;
+import xyz.eaker.etlib.api.search.IETSearchStorageBuilder;
 
 import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.Set;
 
-public class LimitedStringStorageBuilder<T> implements ISearchStorageBuilder<T> {
+public class LimitedStringStorageBuilder<T> implements IETSearchStorageBuilder<T> {
 	private final SetMultiMap<String, T> multiMap = new SetMultiMap<>(() -> Collections.newSetFromMap(new IdentityHashMap<>()));
-	private final ISearchStorageBuilder<Set<T>> storageBuilder;
+	private final IETSearchStorageBuilder<Set<T>> storageBuilder;
 
-	public LimitedStringStorageBuilder(ISearchStorageBuilderFactory factory) {
-		this.storageBuilder = factory.create();
-	}
-
-	public LimitedStringStorageBuilder(ISearchStorageBuilderFactory factory, String id) {
-		this.storageBuilder = factory.create(id);
+	public LimitedStringStorageBuilder(String id) {
+		this.storageBuilder = ETSearch.createStorageBuilder(id);
 	}
 
 	@Override
@@ -32,8 +28,8 @@ public class LimitedStringStorageBuilder<T> implements ISearchStorageBuilder<T> 
 	}
 
 	@Override
-	public ISearchStorage<T> build() {
-		ISearchStorage<Set<T>> searchStorage = this.storageBuilder.build();
+	public IETSearchStorage<T> build() {
+		IETSearchStorage<Set<T>> searchStorage = this.storageBuilder.build();
 		return new LimitedStringStorage<>(searchStorage, multiMap);
 	}
 }

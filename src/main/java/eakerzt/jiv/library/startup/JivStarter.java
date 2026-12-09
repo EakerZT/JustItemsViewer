@@ -5,7 +5,6 @@ import eakerzt.jiv.api.IModPlugin;
 import eakerzt.jiv.api.helpers.IColorHelper;
 import eakerzt.jiv.api.recipe.transfer.IRecipeTransferManager;
 import eakerzt.jiv.api.runtime.IScreenHelper;
-import eakerzt.jiv.api.search.ISearchStorageBuilderFactory;
 import eakerzt.jiv.common.Internal;
 import eakerzt.jiv.common.config.ClientConfigs;
 import eakerzt.jiv.common.network.ClientConnectionHelper;
@@ -150,8 +149,6 @@ public final class JivStarter {
 		);
 		stopCallbacks.add(jivHelpers::onRuntimeStopped);
 
-		ISearchStorageBuilderFactory searchStorageBuilderFactory = PluginLoader.createSearchStorageFactory(plugins);
-
 		RecipeManager recipeManager = PluginLoader.createRecipeManager(
 			plugins,
 			vanillaPlugin,
@@ -178,8 +175,7 @@ public final class JivStarter {
 			editModeConfig,
 			ingredientManager,
 			recipeTransferManager,
-			screenHelper,
-			searchStorageBuilderFactory
+			screenHelper
 		);
 		PluginCaller.callOnPlugins("Registering Runtime", plugins, p -> p.registerRuntime(runtimeRegistration));
 

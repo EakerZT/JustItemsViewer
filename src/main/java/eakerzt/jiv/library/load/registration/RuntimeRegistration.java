@@ -12,7 +12,6 @@ import eakerzt.jiv.api.runtime.IIngredientListOverlay;
 import eakerzt.jiv.api.runtime.IIngredientManager;
 import eakerzt.jiv.api.runtime.IRecipesGui;
 import eakerzt.jiv.api.runtime.IScreenHelper;
-import eakerzt.jiv.api.search.ISearchStorageBuilderFactory;
 import eakerzt.jiv.library.gui.BookmarkManagerDummy;
 import eakerzt.jiv.library.gui.BookmarkOverlayDummy;
 import eakerzt.jiv.library.gui.IngredientListOverlayDummy;
@@ -26,7 +25,6 @@ public class RuntimeRegistration implements IRuntimeRegistration {
 	private final IIngredientManager ingredientManager;
 	private final IRecipeTransferManager recipeTransferManager;
 	private final IScreenHelper screenHelper;
-	private final ISearchStorageBuilderFactory searchStorageBuilderFactory;
 
 	private IIngredientListOverlay ingredientListOverlay = IngredientListOverlayDummy.INSTANCE;
 	private IBookmarkOverlay bookmarkOverlay = BookmarkOverlayDummy.INSTANCE;
@@ -40,8 +38,7 @@ public class RuntimeRegistration implements IRuntimeRegistration {
 		IEditModeConfig editModeConfig,
 		IIngredientManager ingredientManager,
 		IRecipeTransferManager recipeTransferManager,
-		IScreenHelper screenHelper,
-		ISearchStorageBuilderFactory searchStorageBuilderFactory
+		IScreenHelper screenHelper
 	) {
 		this.recipeManager = recipeManager;
 		this.jivHelpers = jivHelpers;
@@ -49,7 +46,6 @@ public class RuntimeRegistration implements IRuntimeRegistration {
 		this.ingredientManager = ingredientManager;
 		this.recipeTransferManager = recipeTransferManager;
 		this.screenHelper = screenHelper;
-		this.searchStorageBuilderFactory = searchStorageBuilderFactory;
 	}
 
 	@Override
@@ -105,11 +101,6 @@ public class RuntimeRegistration implements IRuntimeRegistration {
 	@Override
 	public IEditModeConfig getEditModeConfig() {
 		return this.editModeConfig;
-	}
-
-	@Override
-	public ISearchStorageBuilderFactory getSearchStorageBuilderFactory() {
-		return searchStorageBuilderFactory;
 	}
 
 	public IIngredientListOverlay getIngredientListOverlay() {

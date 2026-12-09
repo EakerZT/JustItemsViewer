@@ -42,7 +42,6 @@ NeoForge 实现扫描模组文件中的 `@JivPlugin` 注解，随后通过反射
 | `registerRecipeCatalysts` | 注册工作站入口 |
 | `registerRecipeTransferHandlers` | 注册容器配方填充及监听器 |
 | `registerGuiHandlers` | 注册点击区、避让区域和拖拽处理 |
-| `registerAdvancedSearch` | 替换搜索存储或构建器 |
 | `registerAdvanced` | 高级配方查询、装饰器、按钮扩展 |
 | `registerRuntime` | 替换运行时组件，面向高级集成 |
 | `onRuntimeAvailable` / `onRuntimeUnavailable` | 获取运行时和清理连接级引用 |
