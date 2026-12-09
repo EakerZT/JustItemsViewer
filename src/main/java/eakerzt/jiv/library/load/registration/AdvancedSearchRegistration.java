@@ -4,7 +4,7 @@ import eakerzt.jiv.api.registration.IAdvancedSearchRegistration;
 import eakerzt.jiv.api.search.ISearchStorageBuilder;
 import eakerzt.jiv.api.search.ISearchStorageBuilderFactory;
 import eakerzt.jiv.api.search.ISearchStorageFactory;
-import eakerzt.jiv.common.search.BakedSubstringIndexBuilder;
+import eakerzt.jiv.common.search.ETSearchBridge;
 import eakerzt.jiv.common.search.SearchStorageBuilderAdapter;
 import eakerzt.jiv.common.util.ErrorUtil;
 import org.apache.logging.log4j.LogManager;
@@ -21,7 +21,7 @@ public class AdvancedSearchRegistration implements IAdvancedSearchRegistration {
 	private final ISearchStorageBuilderFactory defaultSearchStorageBuilderFactory;
 
 	public AdvancedSearchRegistration() {
-		this(BakedSubstringIndexBuilder::new);
+		this(ETSearchBridge.builderFactory());
 	}
 
 	public AdvancedSearchRegistration(ISearchStorageBuilderFactory defaultSearchStorageBuilderFactory) {

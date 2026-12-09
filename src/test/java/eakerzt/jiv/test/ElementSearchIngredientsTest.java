@@ -6,7 +6,7 @@ import eakerzt.jiv.api.ingredients.ITypedIngredient;
 import eakerzt.jiv.api.runtime.IIngredientManager;
 import eakerzt.jiv.api.search.ISearchStorageBuilder;
 import eakerzt.jiv.api.search.ISearchStorageBuilderFactory;
-import eakerzt.jiv.common.search.GeneralizedSuffixTreeSearchStorage;
+import eakerzt.jiv.common.search.ETSearchBridge;
 import eakerzt.jiv.common.search.SearchStorageBuilderAdapter;
 import eakerzt.jiv.gui.ingredients.IListElement;
 import eakerzt.jiv.gui.ingredients.IListElementInfo;
@@ -302,12 +302,7 @@ public class ElementSearchIngredientsTest {
 			ingredientManager,
 			FILTER_CONFIG,
 			COLOR_HELPER,
-			new ISearchStorageBuilderFactory() {
-				@Override
-				public <T> ISearchStorageBuilder<T> create() {
-					return new SearchStorageBuilderAdapter<>(new GeneralizedSuffixTreeSearchStorage<>());
-				}
-			}
+			ETSearchBridge.builderFactory()
 		);
 		return new SearchFixture(ingredientManager, elementPrefixParser, new ElementSearch(elementPrefixParser, List.of(), ingredientManager));
 	}

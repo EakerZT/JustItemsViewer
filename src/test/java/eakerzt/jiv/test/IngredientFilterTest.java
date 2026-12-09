@@ -17,7 +17,7 @@ import eakerzt.jiv.common.config.IClientToggleState;
 import eakerzt.jiv.common.config.IIngredientFilterConfig;
 import eakerzt.jiv.common.config.IIngredientGridConfig;
 import eakerzt.jiv.common.config.ClientToggleState;
-import eakerzt.jiv.common.search.GeneralizedSuffixTreeSearchStorage;
+import eakerzt.jiv.common.search.ETSearchBridge;
 import eakerzt.jiv.common.search.SearchStorageBuilderAdapter;
 import eakerzt.jiv.gui.filter.FilterTextSource;
 import eakerzt.jiv.gui.filter.IFilterTextSource;
@@ -151,12 +151,7 @@ public class IngredientFilterTest {
 			ingredientVisibility,
 			new IngredientTypeSortingConfig(ingredientTypeSortingConfig),
 			colorHelper,
-			new ISearchStorageBuilderFactory() {
-				@Override
-				public <T> ISearchStorageBuilder<T> create() {
-					return new SearchStorageBuilderAdapter<>(new GeneralizedSuffixTreeSearchStorage<>());
-				}
-			},
+			ETSearchBridge.builderFactory(),
 			toggleState
 		);
 

@@ -25,9 +25,11 @@ import eakerzt.jiv.gui.search.ElementSearchLowMem;
 import eakerzt.jiv.gui.search.IElementSearch;
 import eakerzt.jiv.gui.search.SearchTokenizer;
 import eakerzt.jiv.gui.search.Token;
+import net.minecraft.resources.Identifier;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jspecify.annotations.Nullable;
+import xyz.eaker.etlib.api.search.ETSearchRegistry;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -68,6 +70,7 @@ public class IngredientFilter
 	private final List<SourceListChangedListener> listeners = new ArrayList<>();
 	private boolean searchIndexDirty;
 	private boolean sortIndexesDirty;
+	private Identifier activeSearchProviderId = ETSearchRegistry.getActiveProviderId();
 
 	public IngredientFilter(
 		IFilterTextSource filterTextSource,
@@ -130,6 +133,16 @@ public class IngredientFilter
 		Internal.registerRuntimeListenerRemoval(config.searchModAliases().addListener(v -> markSearchIndexDirty()));
 		Internal.registerRuntimeListenerRemoval(config.searchIngredientAliases().addListener(v -> markSearchIndexDirty()));
 		Internal.registerRuntimeListenerRemoval(config.searchShortModNames().addListener(v -> markSearchIndexDirty()));
+		Internal.registerRuntimeListenerRemoval(ETSearchRegistry.addChangeListener(() -> {
+			Identifier currentId = ETSearchRegistry.getActiveProviderId();
+			if (!currentId.equals(this.activeSearchProviderId)) {
+				this.activeSearchProviderId = currentId;
+				markSearchIndexDirty();
+			} else {
+				invalidateCache();
+				notifyListenersOfChange();
+			}
+		}));
 	}
 
 	private static IElementSearch createElementSearch(IClientConfig clientConfig, ElementPrefixParser elementPrefixParser, List<IListElementInfo<?>> elementInfos, IIngredientManager ingredientManager) {

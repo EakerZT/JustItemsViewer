@@ -24,6 +24,7 @@ base {
 }
 
 repositories {
+    mavenLocal()
     mavenCentral()
     maven {
         url = uri("https://maven.eaker.xyz/releases")

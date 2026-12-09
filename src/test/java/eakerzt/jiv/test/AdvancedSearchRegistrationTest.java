@@ -4,7 +4,7 @@ import eakerzt.jiv.api.search.ISearchStorage;
 import eakerzt.jiv.api.search.ISearchStorageBuilder;
 import eakerzt.jiv.api.search.ISearchStorageBuilderFactory;
 import eakerzt.jiv.api.search.ISearchStorageFactory;
-import eakerzt.jiv.common.search.BakedSubstringIndexBuilder;
+import eakerzt.jiv.common.search.ETSearchBridge;
 import eakerzt.jiv.common.search.LimitedStringStorageBuilder;
 import eakerzt.jiv.library.load.PluginLoader;
 import eakerzt.jiv.library.load.registration.AdvancedSearchRegistration;
@@ -18,18 +18,24 @@ import java.util.function.Consumer;
 
 public class AdvancedSearchRegistrationTest {
 	@Test
-	public void defaultStorageUsesBakedSubstringIndexBuilder() {
-		ISearchStorageBuilder<String> searchStorageBuilder = PluginLoader.createSearchStorageFactory(List.of()).create();
+	public void defaultStorageUsesETSearchBridge() {
+		ISearchStorageBuilderFactory factory = PluginLoader.createSearchStorageFactory(List.of());
+		Assertions.assertSame(ETSearchBridge.builderFactory(), factory);
 
-		Assertions.assertInstanceOf(BakedSubstringIndexBuilder.class, searchStorageBuilder);
+		ISearchStorageBuilder<String> searchStorageBuilder = factory.create("unprefixed");
+		searchStorageBuilder.put("diamond sword", "sword");
+		ISearchStorage<String> storage = searchStorageBuilder.build();
+		List<String> matches = new ArrayList<>();
+		storage.getSearchResults("diamond", matches::addAll);
+		Assertions.assertEquals(List.of("sword"), matches);
 	}
 
 	@Test
 	public void defaultStorageFactoryIsAvailableFromRegistration() {
 		AdvancedSearchRegistration searchRegistration = new AdvancedSearchRegistration();
-		ISearchStorageBuilder<String> searchStorageBuilder = searchRegistration.getDefaultSearchStorageBuilderFactory().create();
+		ISearchStorageBuilderFactory factory = searchRegistration.getDefaultSearchStorageBuilderFactory();
 
-		Assertions.assertInstanceOf(BakedSubstringIndexBuilder.class, searchStorageBuilder);
+		Assertions.assertSame(ETSearchBridge.builderFactory(), factory);
 	}
 
 	@Test

@@ -10,6 +10,7 @@ import eakerzt.jiv.common.search.PrefixInfo;
 import eakerzt.jiv.gui.ingredients.DisplayNameUtil;
 import eakerzt.jiv.gui.ingredients.IListElement;
 import eakerzt.jiv.gui.ingredients.IListElementInfo;
+import xyz.eaker.etlib.api.search.ETSearch;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jspecify.annotations.Nullable;
@@ -55,7 +56,7 @@ public class ElementSearchLowMem implements IElementSearch {
 	private static boolean matchesStrings(String word, PrefixInfo<IListElementInfo<?>, IListElement<?>> prefixInfo, IListElementInfo<?> elementInfo) {
 		Collection<String> strings = prefixInfo.getStrings(elementInfo);
 		for (String string : strings) {
-			if (string.contains(word)) {
+			if (ETSearch.contains(string, word)) {
 				return true;
 			}
 		}

@@ -29,7 +29,7 @@ import eakerzt.jiv.common.network.IConnectionToServer;
 import eakerzt.jiv.common.platform.IPlatformFluidHelperInternal;
 import eakerzt.jiv.common.platform.Services;
 import eakerzt.jiv.common.recipes.BrewingExtensionHelper;
-import eakerzt.jiv.common.search.BakedSubstringIndexBuilder;
+import eakerzt.jiv.common.search.ETSearchBridge;
 import eakerzt.jiv.common.util.LoggedTimer;
 import eakerzt.jiv.common.util.StackHelper;
 import eakerzt.jiv.library.config.EditModeConfig;
@@ -215,7 +215,7 @@ public final class PluginLoader {
 	}
 
 	public static ISearchStorageBuilderFactory createSearchStorageFactory(List<IModPlugin> plugins) {
-		ISearchStorageBuilderFactory defaultSearchStorageBuilderFactory = BakedSubstringIndexBuilder::new;
+		ISearchStorageBuilderFactory defaultSearchStorageBuilderFactory = ETSearchBridge.builderFactory();
 		AdvancedSearchRegistration searchRegistration = new AdvancedSearchRegistration(defaultSearchStorageBuilderFactory);
 		PluginCaller.callOnPlugins("Registering advanced search", plugins, p -> p.registerAdvancedSearch(searchRegistration));
 		return searchRegistration.getSearchStorageBuilderFactoryOverride()
