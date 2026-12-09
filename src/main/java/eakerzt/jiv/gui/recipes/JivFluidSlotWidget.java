@@ -6,6 +6,7 @@ import eakerzt.jiv.api.gui.widgets.RecipeFluidSlotWidget;
 import eakerzt.jiv.library.gui.ingredients.RecipeSlot;
 import xyz.eaker.etlib.ui.core.Rect;
 import xyz.eaker.etlib.ui.render.IUICanvas;
+import xyz.eaker.etlib.ui.render.ThemeSlot;
 
 import java.util.Objects;
 
@@ -22,6 +23,7 @@ public final class JivFluidSlotWidget extends RecipeFluidSlotWidget {
 
 	public JivFluidSlotWidget(IRecipeSlotDrawable slot) {
 		super(slot, JivRecipeSlotWidget.resolveDefaultWidth(slot), JivRecipeSlotWidget.resolveDefaultHeight(slot));
+		backgroundThemeSlot(ThemeSlot.FLUID_SLOT);
 		applyFluidConfig(Math.max(1, this.defaultWidth - 2), Math.max(1, this.defaultHeight - 2));
 	}
 
