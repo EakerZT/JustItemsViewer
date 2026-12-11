@@ -21,6 +21,7 @@ import eakerzt.jiv.api.gui.widgets.IScrollBoxWidget;
 import eakerzt.jiv.api.gui.widgets.IScrollGridWidget;
 import eakerzt.jiv.api.gui.widgets.ISlottedRecipeWidget;
 import eakerzt.jiv.api.gui.widgets.ITextWidget;
+import eakerzt.jiv.api.gui.widgets.RecipeSlotWidget;
 import eakerzt.jiv.api.ingredients.IIngredientType;
 import eakerzt.jiv.api.recipe.IFocusGroup;
 import eakerzt.jiv.api.recipe.RecipeIngredientRole;
@@ -439,6 +440,11 @@ public class RecipeLayout<R> implements IRecipeLayoutDrawable<R>, IRecipeExtrasB
 
 	@Override
 	public Optional<RecipeSlotUnderMouse> getSlotUnderMouse(double mouseX, double mouseY) {
+		UIElement ui = getDeclarativeUI();
+		if (ui != null) {
+			return getDeclarativeSlotUnderMouse(ui, mouseX, mouseY);
+		}
+
 		ensureRecipeExtrasAreCreated();
 		final double recipeMouseX = mouseX - area.getX();
 		final double recipeMouseY = mouseY - area.getY();
@@ -456,6 +462,28 @@ public class RecipeLayout<R> implements IRecipeLayoutDrawable<R>, IRecipeExtrasB
 		for (IRecipeSlotDrawable slot : slots) {
 			if (slot.isMouseOver(recipeMouseX, recipeMouseY)) {
 				return Optional.of(new RecipeSlotUnderMouse(slot, area.getScreenPosition()));
+			}
+		}
+		return Optional.empty();
+	}
+
+	private Optional<RecipeSlotUnderMouse> getDeclarativeSlotUnderMouse(UIElement ui, double mouseX, double mouseY) {
+		UIRoot root = ui.root();
+		if (root == null) {
+			return Optional.empty();
+		}
+		root.layoutIfNeeded();
+
+		// Standalone previews render a local UI tree translated to the recipe area.
+		double uiMouseX = root == standaloneUiRoot ? mouseX - area.x() : mouseX;
+		double uiMouseY = root == standaloneUiRoot ? mouseY - area.y() : mouseY;
+		for (UIElement hit = ui.hitTest(uiMouseX, uiMouseY); hit != null; hit = hit.parent()) {
+			if (hit instanceof RecipeSlotWidget widget) {
+				RecipeSlotUnderMouse result = new RecipeSlotUnderMouse(widget.slot(), area.getScreenPosition());
+				return result.isMouseOver(mouseX, mouseY) ? Optional.of(result) : Optional.empty();
+			}
+			if (hit == ui) {
+				break;
 			}
 		}
 		return Optional.empty();

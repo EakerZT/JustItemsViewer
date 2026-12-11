@@ -3,11 +3,6 @@ package eakerzt.jiv.library.plugins.jiv.tags;
 import eakerzt.jiv.api.gui.builder.IRecipeLayoutBuilder;
 import eakerzt.jiv.api.gui.builder.IRecipeUIContext;
 import eakerzt.jiv.api.gui.ingredient.IRecipeSlotDrawable;
-import eakerzt.jiv.api.gui.ingredient.IRecipeSlotDrawablesView;
-import eakerzt.jiv.api.gui.placement.HorizontalAlignment;
-import eakerzt.jiv.api.gui.placement.VerticalAlignment;
-import eakerzt.jiv.api.gui.widgets.IRecipeExtrasBuilder;
-import eakerzt.jiv.api.gui.widgets.IScrollGridWidget;
 import eakerzt.jiv.api.helpers.IGuiHelper;
 import eakerzt.jiv.api.ingredients.ITypedIngredient;
 import eakerzt.jiv.api.recipe.IFocusGroup;
@@ -22,8 +17,6 @@ import eakerzt.jiv.gui.recipes.JivRecipeUI;
 import eakerzt.jiv.library.util.ResourceLocationUtil;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.FormattedText;
-import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Items;
@@ -73,46 +66,22 @@ public class TagInfoRecipeCategory<R extends ITagInfoRecipe, T extends IRecipeTy
 	}
 
 	@Override
-	public void createRecipeExtras(IRecipeExtrasBuilder builder, R recipe, IFocusGroup focuses) {
-		TagKey<?> tag = recipe.getTag();
-
-		IPlatformRenderHelper renderHelper = Services.PLATFORM.getRenderHelper();
-		Component tagName = renderHelper.getName(tag);
-		List<FormattedText> text = List.of(
-			tagName,
-			Component.literal(tag.location().toString())
-				.withStyle(style -> style.withColor(TextColor.fromRgb(JivGuiColors.getColor(GuiColor.TAG_INFORMATION_IDENTIFIER_TEXT) & 0xFFFFFF)))
-		);
-		builder.addText(text, getWidth(), 20)
-			.setPosition(0, 0)
-			.setColor(JivGuiColors.getColor(GuiColor.TAG_INFORMATION_TEXT))
-			.setLineSpacing(0)
-			.setTextAlignment(VerticalAlignment.CENTER)
-			.setTextAlignment(HorizontalAlignment.CENTER);
-
-		IRecipeSlotDrawablesView recipeSlots = builder.getRecipeSlots();
-		List<IRecipeSlotDrawable> ingredientSlots = recipeSlots.getSlots(RecipeIngredientRole.RENDER_ONLY);
-
-		IScrollGridWidget scrollGridWidget = builder.addScrollGridWidget(ingredientSlots, 7, 5);
-		scrollGridWidget.setPosition(0, 0, getWidth(), getHeight(), HorizontalAlignment.CENTER, VerticalAlignment.BOTTOM);
-	}
-
-	@Override
 	public @Nullable UIElement buildRecipeUI(IRecipeUIContext ctx, R recipe, IFocusGroup focuses) {
 		TagKey<?> tag = recipe.getTag();
 		IPlatformRenderHelper renderHelper = Services.PLATFORM.getRenderHelper();
 		Component tagName = renderHelper.getName(tag);
-		Component tagId = Component.literal(tag.location().toString())
-			.withStyle(style -> style.withColor(TextColor.fromRgb(JivGuiColors.getColor(GuiColor.TAG_INFORMATION_IDENTIFIER_TEXT) & 0xFFFFFF)));
 		List<IRecipeSlotDrawable> ingredientSlots = ctx.slots(RecipeIngredientRole.RENDER_ONLY);
 
 		return ETUI.column(c -> c.gap(2).alignCross(Align.CENTER),
 			ETUI.richLabel(tagName)
 				.color(() -> JivGuiColors.getColor(GuiColor.TAG_INFORMATION_TEXT))
 				.textAlign(Align.CENTER)
+				.ellipsis(true)
 				.width(WIDTH),
-			ETUI.richLabel(tagId)
+			ETUI.label(tag.location().toString())
+				.color(() -> JivGuiColors.getColor(GuiColor.TAG_INFORMATION_IDENTIFIER_TEXT))
 				.textAlign(Align.CENTER)
+				.ellipsis(true)
 				.width(WIDTH),
 			JivRecipeUI.scrollableSlotGrid(ingredientSlots, 7, 5)
 		).size(WIDTH, HEIGHT);

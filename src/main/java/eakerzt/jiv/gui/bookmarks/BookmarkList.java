@@ -353,6 +353,40 @@ public class BookmarkList implements IIngredientGridSource, IBookmarkManager {
 		return add(bookmark);
 	}
 
+	@Override
+	public int addSubgroup(List<GroupEntry> entries, boolean todo, boolean linked) {
+		if (entries == null || entries.isEmpty()) {
+			return -1;
+		}
+		int groupId = page().nextGroupId();
+		BookmarkGroup settings = new BookmarkGroup();
+		settings.todo = todo;
+		settings.linked = linked;
+		page().groups.put(groupId, settings);
+
+		boolean front = clientConfig.bookmarkAddPosition().get().isFront();
+		int insertIndex = front ? 0 : bookmarksList.size();
+		int added = 0;
+		for (GroupEntry entry : entries) {
+			if (entry == null || entry.ingredient() == null) {
+				continue;
+			}
+			IBookmark bookmark = bookmarkFactory.create(entry.ingredient());
+			BookmarkState st = page().state(bookmark);
+			st.group = groupId;
+			st.multiplier = Math.max(1L, entry.amount());
+			bookmarksList.add(insertIndex + added, bookmark);
+			added++;
+		}
+		if (added == 0) {
+			page().groups.remove(groupId);
+			return -1;
+		}
+		notifyListenersOfChange();
+		save();
+		return groupId;
+	}
+
 	public void toggleBookmark(IBookmark bookmark) {
 		toggleInGroup(bookmark, 0, bookmark instanceof RecipeBookmark<?, ?> ? 1 : 0);
 	}
