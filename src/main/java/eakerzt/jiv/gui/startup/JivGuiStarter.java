@@ -61,6 +61,7 @@ import eakerzt.jiv.gui.input.handlers.GlobalInputHandler;
 import eakerzt.jiv.gui.input.handlers.GuiAreaInputHandler;
 import eakerzt.jiv.common.input.handlers.UserInputRouter;
 import eakerzt.jiv.gui.overlay.IngredientListOverlay;
+import eakerzt.jiv.gui.overlay.ItemZoomOverlay;
 import eakerzt.jiv.gui.overlay.bookmarks.BookmarkOverlay;
 import eakerzt.jiv.gui.overlay.bookmarks.history.LookupHistory;
 import eakerzt.jiv.gui.recipes.RecipesGui;
@@ -236,14 +237,6 @@ public class JivGuiStarter {
 		var recipesGuiForegroundInputLayer = recipesGui.getForegroundInputLayer();
 		var bookmarkPreviewTooltipController = bookmarkOverlay.getPreviewTooltipController();
 
-		GuiEventHandler guiEventHandler = new GuiEventHandler(
-			screenHelper,
-			bookmarkOverlay,
-			ingredientListOverlay,
-			recipesGuiForegroundInputLayer,
-			bookmarkPreviewTooltipController
-		);
-
 		CombinedRecipeFocusSource recipeFocusSource = new CombinedRecipeFocusSource(
 			bookmarkPreviewTooltipController,
 			recipesGui,
@@ -254,6 +247,15 @@ public class JivGuiStarter {
 
 		List<ICharTypedHandler> charTypedHandlers = List.of(
 			ingredientListOverlay
+		);
+
+		DragRouter dragRouter = new DragRouter(
+			ingredientListOverlay.createDragHandler(),
+			bookmarkOverlay.createDragHandler()
+		);
+		ItemZoomOverlay itemZoom = new ItemZoomOverlay(
+			jivClientConfigs.getItemZoomConfig(), ingredientManager, recipeFocusSource, ingredientListOverlay, bookmarkOverlay,
+			keyMappings, () -> toggleState.isOverlayEnabled() && !dragRouter.isDragging() && !bookmarkList.isDragActive()
 		);
 
 		UserInputRouter userInputRouter = new UserInputRouter(
@@ -278,14 +280,20 @@ public class JivGuiStarter {
 				bookmarkPreviewTooltipController,
 				recipesGui
 			),
+			itemZoom,
 			new GlobalInputHandler(toggleState),
 			new GuiAreaInputHandler(screenHelper, recipesGui, focusFactory)
 		);
 
-		DragRouter dragRouter = new DragRouter(
-			ingredientListOverlay.createDragHandler(),
-			bookmarkOverlay.createDragHandler()
+		GuiEventHandler guiEventHandler = new GuiEventHandler(
+			screenHelper,
+			bookmarkOverlay,
+			ingredientListOverlay,
+			itemZoom,
+			recipesGuiForegroundInputLayer,
+			bookmarkPreviewTooltipController
 		);
+
 		ClientInputHandler clientInputHandler = new ClientInputHandler(
 			charTypedHandlers,
 			new ChatLinkInputHandler(recipesGui, focusUtil, screenHelper, bookmarkList),

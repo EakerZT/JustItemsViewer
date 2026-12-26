@@ -12,6 +12,7 @@ import java.util.Objects;
 
 public class ClientConfigs implements IClientConfigs {
 	private final IClientConfig clientConfig;
+	private final ItemZoomConfig itemZoomConfig;
 	private final IIngredientFilterConfig ingredientFilterConfig;
 	private final IIngredientGridConfig ingredientListConfig;
 	private final IIngredientGridConfig bookmarkListConfig;
@@ -32,6 +33,7 @@ public class ClientConfigs implements IClientConfigs {
 		IConfigCategoryBuilder input = builder.addCategory("input");
 		IConfigCategoryBuilder recipes = builder.addCategory("recipes");
 		IConfigCategoryBuilder tooltips = builder.addCategory("tooltips");
+		this.itemZoomConfig = ItemZoomConfig.create(builder.addCategory("itemZoom"));
 		IConfigCategoryBuilder lookups = builder.addCategory("lookups");
 		IConfigCategoryBuilder cheating = builder.addCategory("cheating");
 		IConfigCategoryBuilder advanced = builder.addCategory("advanced");
@@ -72,6 +74,11 @@ public class ClientConfigs implements IClientConfigs {
 	@Override
 	public IClientConfig getClientConfig() {
 		return clientConfig;
+	}
+
+	@Override
+	public ItemZoomConfig getItemZoomConfig() {
+		return itemZoomConfig;
 	}
 
 	@Override

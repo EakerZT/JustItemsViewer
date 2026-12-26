@@ -2,6 +2,13 @@
 
 [English README](README.md) | [中文 README](README-zh-CN.md)
 
+## 0.0.7 — 2026-12-27
+
+- Hover over an item or fluid to see a larger preview. Press `Shift + Z` to toggle it or adjust its size and placement in Item Zoom settings.
+- 鼠标悬停在物品或流体上时可查看大图。按 `Shift + Z` 可切换预览，也可以在设置中调整大小和位置。
+- JIV now requires NeoForge 26.1.2.130 or later for Minecraft 26.1.2 and ETLib 0.5.5 or later.
+- Minecraft 26.1.2 下的最低依赖版本已更新为 NeoForge 26.1.2.130 和 ETLib 0.5.5。
+
 ## 0.0.1-alpha-7 — 2026-11-23
 
 Published to Eaker Maven; anonymous downloads and SHA-256/SHA-1 checksums verified.

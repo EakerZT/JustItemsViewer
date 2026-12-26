@@ -123,7 +123,7 @@ sourceSets.main {
 
 dependencies {
     implementation("org.jetbrains:annotations:26.0.2")
-    implementation("io.github.eakerzt:etlib-26.1.2-neoforge:0.2")
+    implementation("io.github.eakerzt:etlib-$minecraftVersion-neoforge:${propertyValue("etlibVersion")}")
     testImplementation("org.junit.jupiter:junit-jupiter:${propertyValue("jUnitVersion")}")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
@@ -171,7 +171,7 @@ neoForge {
 
 val resourceProperties = listOf(
     "modId", "modName", "modAuthor", "modDescription", "minecraftVersionRange",
-    "neoforgeVersionRange", "neoforgeLoaderVersionRange"
+    "neoforgeVersionRange", "neoforgeLoaderVersionRange", "etlibVersion"
 ).associateWith(::propertyValue) + ("version" to version.toString())
 
 tasks.processResources {

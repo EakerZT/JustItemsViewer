@@ -108,7 +108,7 @@ public class EventRegistrationTest {
 		private int mouseY;
 
 		private TestGuiEventHandler() {
-			super(null, null, null);
+			super(null, null, null, null);
 		}
 
 		@Override

@@ -99,6 +99,10 @@ public class IngredientListOverlay implements IIngredientListOverlay, IRecipeFoc
 		return this.controller.isListDisplayed();
 	}
 
+	public int getElementCount() {
+		return isListDisplayed() ? contents.getElementCount() : 0;
+	}
+
 	private void markScreenPropertiesDirty() {
 		this.screenPropertiesDirty = true;
 	}

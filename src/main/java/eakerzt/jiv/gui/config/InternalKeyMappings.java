@@ -22,6 +22,10 @@ import java.util.stream.Stream;
 
 public final class InternalKeyMappings implements IInternalKeyMappings {
 	private final IJivKeyMappingInternal toggleOverlay;
+	private final IJivKeyMappingInternal toggleItemZoom;
+	private final IJivKeyMappingInternal holdItemZoom;
+	private final IJivKeyMappingInternal itemZoomIn;
+	private final IJivKeyMappingInternal itemZoomOut;
 	private final IJivKeyMappingInternal focusSearch;
 	private final IJivKeyMappingInternal toggleCheatMode;
 	private final IJivKeyMappingInternal toggleEditMode;
@@ -144,6 +148,25 @@ public final class InternalKeyMappings implements IInternalKeyMappings {
 		toggleBookmarkOverlay = overlay.createMapping("key.jiv.toggleBookmarkOverlay")
 			.setContext(JivKeyConflictContext.GUI)
 			.buildKeyboardKey(GLFW.GLFW_KEY_B)
+			.register(registerMethod);
+
+		toggleItemZoom = overlay.createMapping("key.jiv.toggleItemZoom")
+			.setContext(JivKeyConflictContext.GUI)
+			.setModifier(JivKeyModifier.SHIFT)
+			.buildKeyboardKey(GLFW.GLFW_KEY_Z)
+			.register(registerMethod);
+		holdItemZoom = overlay.createMapping("key.jiv.holdItemZoom")
+			.setContext(JivKeyConflictContext.GUI)
+			.buildUnbound()
+			.register(registerMethod);
+
+		itemZoomIn = overlay.createMapping("key.jiv.itemZoomIn")
+			.setContext(JivKeyConflictContext.GUI)
+			.buildUnbound()
+			.register(registerMethod);
+		itemZoomOut = overlay.createMapping("key.jiv.itemZoomOut")
+			.setContext(JivKeyConflictContext.GUI)
+			.buildUnbound()
 			.register(registerMethod);
 
 		// Mouse Hover
@@ -340,6 +363,10 @@ public final class InternalKeyMappings implements IInternalKeyMappings {
 				copyIngredientName,
 				toggleOverlay,
 				toggleBookmarkOverlay,
+				toggleItemZoom,
+				holdItemZoom,
+				itemZoomIn,
+				itemZoomOut,
 				previousPage,
 				nextPage,
 				recipeBack,
@@ -473,6 +500,26 @@ public final class InternalKeyMappings implements IInternalKeyMappings {
 	@Override
 	public IJivKeyMappingWithExtraModifiers getBookmark() {
 		return bookmark;
+	}
+
+	@Override
+	public IJivKeyMapping getToggleItemZoom() {
+		return toggleItemZoom;
+	}
+
+	@Override
+	public IJivKeyMappingInternal getHoldItemZoom() {
+		return holdItemZoom;
+	}
+
+	@Override
+	public IJivKeyMapping getItemZoomIn() {
+		return itemZoomIn;
+	}
+
+	@Override
+	public IJivKeyMapping getItemZoomOut() {
+		return itemZoomOut;
 	}
 
 	@Override

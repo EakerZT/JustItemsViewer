@@ -234,6 +234,7 @@ final class EakerConfigEntryBuilder {
 
 	private static <T> Component formatValue(IConfigScreenValue<T> configValue, @Nullable T value) {
 		if (value == null) return Component.empty();
+		if (value instanceof Enum<?>) return ConfigValueLocalization.getValueName(configValue, value);
 		return Component.literal(configValue.getSerializer().serialize(value));
 	}
 
@@ -250,7 +251,7 @@ final class EakerConfigEntryBuilder {
 		if (def != null) {
 			lines.add(Component.translatable(
 				"jiv_config.config.screen.defaultValue",
-				configValue.getSerializer().serialize(def)
+				formatValue(configValue, def)
 			));
 		}
 		return new ConfigInfo(title, lines);

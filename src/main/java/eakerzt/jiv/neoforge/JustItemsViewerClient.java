@@ -9,6 +9,7 @@ import eakerzt.jiv.common.gui.JivGuiColors;
 import eakerzt.jiv.common.gui.RecipeSlotOptionsTooltipComponent;
 import eakerzt.jiv.common.network.IConnectionToServer;
 import eakerzt.jiv.gui.config.InternalKeyMappings;
+import eakerzt.jiv.gui.overlay.ItemZoomRenderer;
 import eakerzt.jiv.gui.overlay.bookmarks.BookmarkGroupTooltipComponent;
 import eakerzt.jiv.gui.overlay.bookmarks.PreviewTooltipComponent;
 import eakerzt.jiv.gui.recipes.InteractiveIngredientGridTooltipComponent;
@@ -41,6 +42,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent;
 import net.neoforged.neoforge.client.event.lifecycle.ClientStoppingEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -77,6 +79,8 @@ public class JustItemsViewerClient {
 	public void register() {
 		subscriptions.register(AddClientReloadListenersEvent.class, this::onRegisterReloadListenerEvent);
 		subscriptions.register(RegisterClientTooltipComponentFactoriesEvent.class, this::onRegisterClientTooltipEvent);
+		subscriptions.register(RegisterPictureInPictureRenderersEvent.class,
+			event -> event.register(ItemZoomRenderer.State.class, ItemZoomRenderer::new));
 		subscriptions.register(ClientStoppingEvent.class, e -> onClientStopping());
 		subscriptions.register(RegisterKeyMappingsEvent.class, e -> {
 			InternalKeyMappings keyMappings = new InternalKeyMappings(e::register, id -> {

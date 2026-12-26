@@ -28,7 +28,7 @@ public class CombinedRecipeFocusSource {
 		return stream;
 	}
 
-	Stream<IClickableIngredientInternal<?>> getIngredientUnderMouse(double mouseX, double mouseY) {
+	public Stream<IClickableIngredientInternal<?>> getIngredientUnderMouse(double mouseX, double mouseY) {
 		Stream<IClickableIngredientInternal<?>> result = Stream.empty();
 		for (IRecipeFocusSource handler : handlers) {
 			result = Stream.concat(result, handler.getIngredientUnderMouse(mouseX, mouseY));

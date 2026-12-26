@@ -11,6 +11,7 @@ import eakerzt.jiv.common.util.ImmutableRect2i;
 import eakerzt.jiv.common.util.RectDebugger;
 import eakerzt.jiv.common.input.IGuiInputLayer;
 import eakerzt.jiv.gui.overlay.IngredientListOverlay;
+import eakerzt.jiv.gui.overlay.ItemZoomOverlay;
 import eakerzt.jiv.gui.overlay.bookmarks.BookmarkOverlay;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -30,17 +31,20 @@ public class GuiEventHandler {
 	private final IngredientListOverlay ingredientListOverlay;
 	private final IScreenHelper screenHelper;
 	private final BookmarkOverlay bookmarkOverlay;
+	private final ItemZoomOverlay itemZoom;
 	private final List<IGuiInputLayer> inputLayers;
 
 	public GuiEventHandler(
 		IScreenHelper screenHelper,
 		BookmarkOverlay bookmarkOverlay,
 		IngredientListOverlay ingredientListOverlay,
+		ItemZoomOverlay itemZoom,
 		IGuiInputLayer... inputLayers
 	) {
 		this.screenHelper = screenHelper;
 		this.bookmarkOverlay = bookmarkOverlay;
 		this.ingredientListOverlay = ingredientListOverlay;
+		this.itemZoom = itemZoom;
 		this.inputLayers = List.of(inputLayers);
 	}
 
@@ -162,6 +166,9 @@ public class GuiEventHandler {
 		}
 
 		if (!mouseOverInputLayer) {
+			if (guiProperties != null) {
+				itemZoom.draw(screen, guiProperties, guiGraphics, mouseX, mouseY);
+			}
 			ingredientListOverlay.drawTooltips(minecraft, guiGraphics, mouseX, mouseY);
 			bookmarkOverlay.drawTooltips(minecraft, guiGraphics, mouseX, mouseY);
 		}

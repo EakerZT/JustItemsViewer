@@ -188,6 +188,10 @@ public class BookmarkOverlay implements IRecipeFocusSource, IBookmarkOverlay {
 		return contents.hasRoom();
 	}
 
+	public int getElementCount() {
+		return isListDisplayed() ? contents.getElementCount() : 0;
+	}
+
 	private void markScreenPropertiesDirty() {
 		this.screenPropertiesDirty = true;
 	}

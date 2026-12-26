@@ -8,9 +8,9 @@ Just Items Viewer（**JIV**）是一款面向 **Minecraft 26.1.2 / NeoForge** �
 
 | Minecraft | 模组加载器 | 当前版本 |
 | --- | --- | --- |
-| 26.1.2 | NeoForge | 0.0.1-alpha-7 |
+| 26.1.2 | NeoForge | 0.0.7 |
 
-更新说明：[0.0.1-alpha-7](CHANGELOG.md)。发布仓库：[Eaker Maven](https://maven.eaker.xyz/releases)。alpha-7 已发布并完成下载校验。
+[更新说明](CHANGELOG.md) · [从 Eaker Maven 下载 JIV 0.0.7](https://maven.eaker.xyz/releases/io/github/eakerzt/jiv-26.1.2-neoforge/0.0.7/jiv-26.1.2-neoforge-0.0.7.jar)
 
 ## 功能
 
@@ -29,8 +29,8 @@ Just Items Viewer（**JIV**）是一款面向 **Minecraft 26.1.2 / NeoForge** �
 
 ## 安装
 
-1. 安装 **Minecraft 26.1.2** 和 **NeoForge 26.1.2.99 或兼容 Minecraft 26.1.2 的更新版本**。
-2. 将 `jiv-26.1.2-neoforge-0.0.1-alpha-7.jar` 放入游戏实例的 `mods` 文件夹。
+1. 安装 **Minecraft 26.1.2** 和 **NeoForge 26.1.2.130** 或兼容 Minecraft 26.1.2 的更新版本。
+2. 将适用于 NeoForge 26.1.2 的 JIV 和 **ETLib 0.5.5 或更高版本** 的 JAR 文件放入游戏实例的 `mods` 文件夹。
 3. 启动游戏，打开背包。
 
 设置界面和搜索功能均已内置，**无需另行安装 MezzConfig、MezzConfigGUI 或搜索库**。
@@ -161,6 +161,8 @@ Alt＋左键折叠书签组后，保留的产物槽外沿显示连通线框：�
 点击物品列表旁的**设置按钮**，或从 NeoForge 模组列表打开 JIV 配置界面。
 
 可以调整列表布局、物品排序、搜索选项、书签显示和提示行为。配置文件位于游戏实例的 `config/jiv/` 文件夹。
+
+**物品放大预览**默认开启，按 `Shift + Z` 切换。鼠标悬停在背包、配方、物品列表、书签或查询历史中的物品或流体上时，预览会避开鼠标所在侧。两侧均可用时，默认选择列表条目总数较少的一侧。可在「物品放大预览」中调整大小、位置、显示范围、名称和颜色。默认大小 500 约占侧边宽度的一半，按 16 个屏幕像素为一档取整。可在「选项 → 控制 → 按键绑定」中设置按住预览、放大和缩小的快捷键。
 
 ## 兼容性
 

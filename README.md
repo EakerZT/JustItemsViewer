@@ -8,9 +8,9 @@ Just Items Viewer (**JIV**) is an item and recipe viewer for **Minecraft 26.1.2 
 
 | Minecraft | Mod Loader | Current Version |
 | --- | --- | --- |
-| 26.1.2 | NeoForge | 0.0.1-alpha-7 |
+| 26.1.2 | NeoForge | 0.0.7 |
 
-Release notes: [0.0.1-alpha-7](CHANGELOG.md). Maven repository: [Eaker Maven](https://maven.eaker.xyz/releases). The alpha-7 artifacts are published and download-verified.
+[Release notes](CHANGELOG.md) · [Download JIV 0.0.7 from Eaker Maven](https://maven.eaker.xyz/releases/io/github/eakerzt/jiv-26.1.2-neoforge/0.0.7/jiv-26.1.2-neoforge-0.0.7.jar)
 
 ## Features
 
@@ -29,8 +29,8 @@ For self-hosted prerelease publishing and dependency configuration, see the [Mav
 
 ## Installation
 
-1. Install **Minecraft 26.1.2** with **NeoForge 26.1.2.99 or a newer NeoForge release for Minecraft 26.1.2**.
-2. Place `jiv-26.1.2-neoforge-0.0.1-alpha-7.jar` in your game instance's `mods` folder.
+1. Install **Minecraft 26.1.2** with **NeoForge 26.1.2.130** or a newer release for Minecraft 26.1.2.
+2. Place the JIV and **ETLib 0.5.5 or later** JARs for NeoForge 26.1.2 in your game instance's `mods` folder.
 3. Launch the game and open your inventory.
 
 Settings and search are included. **No separate MezzConfig, MezzConfigGUI, or search library installation is required.**
@@ -159,6 +159,8 @@ Ordinary item bookmarks initially have no saved amount and display no count. Rec
 Click the **settings button** beside the item list, or open JIV's configuration screen from the NeoForge mod list.
 
 Adjust the list layout, item sorting, search options, bookmark display, and tooltip behavior. Configuration files are stored in your game instance's `config/jiv/` folder.
+
+**Item Zoom** is on by default. Hover over an item or fluid in your inventory, recipes, ingredient list, bookmarks, or lookup history. The preview avoids the pointer and favors the side with fewer total entries when both sides are free. Press `Shift + Z` to toggle it. Hold, zoom in, and zoom out can be bound under **Options → Controls → Key Binds**. The **Item Zoom** settings control size, preferred side, scope, name, and text color. A size of 500 uses about half the side width, rounded to a multiple of 16 screen pixels.
 
 ## Compatibility
 

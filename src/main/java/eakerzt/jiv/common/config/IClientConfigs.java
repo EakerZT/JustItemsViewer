@@ -5,6 +5,8 @@ import eakerzt.jiv.config.api.sorting.ISortingConfig;
 public interface IClientConfigs {
 	IClientConfig getClientConfig();
 
+	ItemZoomConfig getItemZoomConfig();
+
 	IIngredientFilterConfig getIngredientFilterConfig();
 
 	IIngredientGridConfig getIngredientListConfig();

@@ -649,6 +649,11 @@ public class IngredientFilterTest {
 		}
 
 		@Override
+		public eakerzt.jiv.common.config.ItemZoomConfig getItemZoomConfig() {
+			throw new UnsupportedOperationException();
+		}
+
+		@Override
 		public IIngredientGridConfig getIngredientListConfig() {
 			throw new UnsupportedOperationException();
 		}

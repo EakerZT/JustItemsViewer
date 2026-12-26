@@ -13,6 +13,8 @@ import eakerzt.jiv.common.config.IIngredientGridConfig;
 import eakerzt.jiv.common.config.IngredientGridLayoutMode;
 import eakerzt.jiv.common.config.IngredientGridNavigationMode;
 import eakerzt.jiv.common.config.IngredientSortStage;
+import eakerzt.jiv.common.config.ItemZoomConfig;
+import eakerzt.jiv.config.api.value.color.PackedColor;
 import eakerzt.jiv.common.config.NavigationVisibility;
 import eakerzt.jiv.common.config.SearchBarPosition;
 import eakerzt.jiv.common.config.SearchMode;
@@ -39,6 +41,51 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class ClientConfigMigrationTest {
+	@Test
+	void zoomDefaultsApplyToExistingClientsAndEditsPersist(@TempDir Path tempDir) throws IOException {
+		Path file = tempDir.resolve("jiv-client.ini");
+		Files.writeString(file, "[lookups]\nenabled = false\n");
+		var watcher = ConfigFileWatcherSettings.clientDefaults().withEnabled(false);
+		var manager = new ConfigManager("Item Zoom", watcher, watcher);
+		var configs = new ClientConfigs(new ConfigSchemaBuilder("jiv", file, "jiv.config.client", manager),
+			false, manager.createInMemorySortingConfig(Comparator.<String>naturalOrder(), true));
+		var zoom = configs.getItemZoomConfig();
+		assertTrue(zoom.enabled().get());
+		assertEquals(500, zoom.zoom().get());
+		assertEquals(ItemZoomConfig.Side.AUTO, zoom.preferredSide().get());
+		assertFalse(zoom.jivOnly().get());
+		assertFalse(zoom.onlySolid().get());
+		assertTrue(zoom.showName().get());
+		assertEquals(0xFFFFFFFF, zoom.nameArgb());
+		assertTrue(zoom.helpText().get());
+
+		zoom.enabled().set(false);
+		zoom.zoom().set(800);
+		zoom.preferredSide().set(ItemZoomConfig.Side.RIGHT);
+		zoom.jivOnly().set(true);
+		zoom.onlySolid().set(true);
+		zoom.showName().set(false);
+		zoom.nameColor().set(PackedColor.rgb(0x123456));
+		assertEquals(0xFF123456, zoom.nameArgb());
+		zoom.nameColor().set(PackedColor.argb(0x80123456));
+		zoom.helpText().set(false);
+		((eakerzt.jiv.config.internal.scheduler.DelayedExecutor) manager.getSaveScheduler()).shutdown();
+
+		var reload = new ConfigManager("Item Zoom Reload", watcher, watcher);
+		var restored = new ClientConfigs(new ConfigSchemaBuilder("jiv", file, "jiv.config.client", reload),
+			false, reload.createInMemorySortingConfig(Comparator.<String>naturalOrder(), true));
+		assertFalse(restored.getClientConfig().lookupHistoryEnabled().get());
+		var saved = restored.getItemZoomConfig();
+		assertFalse(saved.enabled().get());
+		assertEquals(800, saved.zoom().get());
+		assertEquals(ItemZoomConfig.Side.RIGHT, saved.preferredSide().get());
+		assertTrue(saved.jivOnly().get());
+		assertTrue(saved.onlySolid().get());
+		assertFalse(saved.showName().get());
+		assertEquals(0x80123456, saved.nameArgb());
+		assertFalse(saved.helpText().get());
+	}
+
     @Test
     public void sidebarsUseAllAvailableRowsWithoutAHeightSetting(@TempDir Path tempDir) throws IOException {
         var watcher = ConfigFileWatcherSettings.clientDefaults().withEnabled(false);

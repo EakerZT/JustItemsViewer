@@ -168,6 +168,12 @@ public class IngredientGridWithNavigation implements IIngredientListOverlayConte
 		this.controller.setPageAnchorElement(pageAnchorElement);
 	}
 
+	@Override
+	public int getElementCount() {
+		updateLayoutIfDirty();
+		return size() == 0 ? 0 : ingredientSource.getElements().size();
+	}
+
 	public List<IElement<?>> getPageElements() {
 		updateLayoutIfDirty();
 		return this.controller.getPageElements();

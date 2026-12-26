@@ -18,6 +18,8 @@ public interface IIngredientListOverlayContents extends IIngredientGridView, IIn
 	 */
 	boolean isEmpty();
 
+	int getElementCount();
+
 	/**
 	 * Draws the background for the ingredient-list contents.
 	 */

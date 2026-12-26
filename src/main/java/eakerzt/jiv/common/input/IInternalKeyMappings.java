@@ -11,6 +11,10 @@ import java.util.List;
 
 public interface IInternalKeyMappings extends IJivKeyMappings {
 	IJivKeyMapping getToggleOverlay();
+	IJivKeyMapping getToggleItemZoom();
+	IJivKeyMappingInternal getHoldItemZoom();
+	IJivKeyMapping getItemZoomIn();
+	IJivKeyMapping getItemZoomOut();
 	IJivKeyMapping getFocusSearch();
 	IJivKeyMapping getToggleCheatMode();
 	IJivKeyMapping getToggleEditMode();

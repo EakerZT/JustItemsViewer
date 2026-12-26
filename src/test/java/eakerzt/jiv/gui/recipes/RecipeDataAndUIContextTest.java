@@ -20,11 +20,19 @@ import eakerzt.jiv.api.gui.widgets.RecipeSlotWidget;
 import eakerzt.jiv.api.ingredients.IIngredientRenderer;
 import eakerzt.jiv.api.ingredients.IIngredientType;
 import eakerzt.jiv.api.ingredients.ITypedIngredient;
+import eakerzt.jiv.api.recipe.IFocusGroup;
 import eakerzt.jiv.api.recipe.RecipeIngredientRole;
+import eakerzt.jiv.api.recipe.category.AbstractRecipeCategory;
+import eakerzt.jiv.api.recipe.types.IRecipeType;
+import eakerzt.jiv.common.util.ImmutablePoint2i;
+import eakerzt.jiv.library.focus.FocusGroup;
+import eakerzt.jiv.library.gui.ingredients.CycleTicker;
+import eakerzt.jiv.library.gui.recipes.RecipeLayout;
 import eakerzt.jiv.library.gui.recipes.layout.builder.RecipeDataBuilderAdapter;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.network.chat.Component;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.item.ItemStack;
@@ -37,6 +45,7 @@ import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import xyz.eaker.etlib.ui.core.Align;
 import xyz.eaker.etlib.ui.core.Rect;
+import xyz.eaker.etlib.ui.core.UIElement;
 import xyz.eaker.etlib.ui.core.UIRoot;
 import xyz.eaker.etlib.ui.widget.AbstractSlotWidget;
 import xyz.eaker.etlib.api.ui.ETUI;
@@ -50,6 +59,7 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -178,6 +188,40 @@ class RecipeDataAndUIContextTest {
 		assertEquals(customSlot, customWidget.slot());
 		assertEquals(6, customSlot.posX);
 		assertEquals(6, customSlot.posY);
+	}
+
+	@Test
+	void recipeSlotLookupFollowsScrollViewport() {
+		var first = new StubRecipeSlotDrawable(RecipeIngredientRole.RENDER_ONLY, "first");
+		var second = new StubRecipeSlotDrawable(RecipeIngredientRole.RENDER_ONLY, "second");
+		var viewport = ETUI.scrollView(view -> view.size(18, 18),
+			ETUI.column(JivRecipeUI.slot(first), JivRecipeUI.slot(second)));
+		UIElement content = ETUI.column(viewport).padding(6).size(30, 40);
+		var category = new AbstractRecipeCategory<>(
+			IRecipeType.create("jiv", "slot_lookup_test", String.class), Component.empty(), null, 30, 40
+		) {
+			@Override
+			public UIElement buildRecipeUI(IRecipeUIContext ctx, String recipe, IFocusGroup focuses) {
+				return content;
+			}
+		};
+		var layout = new RecipeLayout<>(category, List.of(), "test",
+			(graphics, x, y, width, height) -> {}, 2, null, new ImmutablePoint2i(0, 0),
+			RecipeButtonDirection.UP, List.of(), CycleTicker.createWithRandomOffset(), FocusGroup.EMPTY);
+		UIRoot root = new UIRoot(ETUI.column(new RecipeCardElement(layout, layout.getDeclarativeUI(), 2)).padding(10));
+		root.resize(80, 80);
+		root.layoutIfNeeded();
+
+		Rect bounds = viewport.globalRect();
+		int x = bounds.x() + 8;
+		assertSame(first, layout.getSlotUnderMouse(x, bounds.y() + 12).orElseThrow().slot());
+		assertTrue(layout.getSlotUnderMouse(x, bounds.bottom() + 2).isEmpty());
+
+		viewport.scrollBy(9);
+		assertSame(first, layout.getSlotUnderMouse(x, bounds.y() + 2).orElseThrow().slot());
+		assertSame(second, layout.getSlotUnderMouse(x, bounds.y() + 12).orElseThrow().slot());
+		assertTrue(layout.getSlotUnderMouse(x, bounds.y() - 2).isEmpty());
+		assertTrue(layout.getSlotUnderMouse(x, bounds.bottom() + 2).isEmpty());
 	}
 
 	@Test
@@ -466,7 +510,7 @@ class RecipeDataAndUIContextTest {
 
 		@Override
 		public boolean isMouseOver(double mouseX, double mouseY) {
-			return false;
+			return new Rect(posX, posY, 16, 16).contains(mouseX, mouseY);
 		}
 
 		@Override
