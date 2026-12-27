@@ -8,15 +8,16 @@ Just Items Viewer（**JIV**）是一款面向 **Minecraft 26.1.2 / NeoForge** �
 
 | Minecraft | 模组加载器 | 当前版本 |
 | --- | --- | --- |
-| 26.1.2 | NeoForge | 0.0.7 |
+| 26.1.2 | NeoForge | 0.0.8 |
 
-[更新说明](CHANGELOG.md) · [从 Eaker Maven 下载 JIV 0.0.7](https://maven.eaker.xyz/releases/io/github/eakerzt/jiv-26.1.2-neoforge/0.0.7/jiv-26.1.2-neoforge-0.0.7.jar)
+[更新说明](CHANGELOG.md) · [从 Eaker Maven 下载 JIV 0.0.8](https://maven.eaker.xyz/releases/io/github/eakerzt/jiv-26.1.2-neoforge/0.0.8/jiv-26.1.2-neoforge-0.0.8.jar)
 
 ## 功能
 
 维护者发布及测试版依赖配置参阅[自建 Maven 发布指南](SELF-HOSTED-MAVEN.md)。
 
 - **物品浏览与搜索**：在侧栏浏览物品，按名称、模组、标签等条件筛选。
+- **世界信息 HUD**：准星指向世界中的方块、流体或实体时展示双端同步的能量、流体、容器与原版机器／实体信息；直接按 JIV 的 `R` / `U` 快捷键查目标配方与用途，支持开界面保留 Pin 实时面板，并通过 `RegisterJivHudProvidersEvent` 为附属模组扩展自定义信息与挖掘工具图标。
 - **配方与用途查询**：查看物品如何制作，以及哪些配方需要该物品。
 - **物品与配方书签**：收藏物品、流体或指定配方产物，管理书签空间与书签组，通过拖拽预览排序、选择替代材料。
 - **配方链与制作树**：根据已收藏的配方计算材料需求，查看中间制作步骤和合成媒介／配方分类角标。

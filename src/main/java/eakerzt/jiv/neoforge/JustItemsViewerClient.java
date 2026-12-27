@@ -13,6 +13,7 @@ import eakerzt.jiv.gui.overlay.ItemZoomRenderer;
 import eakerzt.jiv.gui.overlay.bookmarks.BookmarkGroupTooltipComponent;
 import eakerzt.jiv.gui.overlay.bookmarks.PreviewTooltipComponent;
 import eakerzt.jiv.gui.recipes.InteractiveIngredientGridTooltipComponent;
+import eakerzt.jiv.hud.client.HudClientBootstrap;
 import eakerzt.jiv.library.config.JivConfigData;
 import eakerzt.jiv.library.config.JivConfigRegistration;
 import eakerzt.jiv.library.gui.ingredients.TagContentTooltipComponent;
@@ -94,6 +95,7 @@ public class JustItemsViewerClient {
 		JivChatEventHandler.register(subscriptions);
 		JivChatTooltipEventHandler.register(subscriptions);
 		JivInternalShowCommand.register(subscriptions);
+		HudClientBootstrap.register(subscriptions);
 
 		IEventBus modEventBus = subscriptions.getModEventBus();
 		DeferredRegister<RecipeSerializer<?>> deferredRegister = DeferredRegister.create(BuiltInRegistries.RECIPE_SERIALIZER, ModIds.JIV_ID);

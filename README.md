@@ -8,15 +8,16 @@ Just Items Viewer (**JIV**) is an item and recipe viewer for **Minecraft 26.1.2 
 
 | Minecraft | Mod Loader | Current Version |
 | --- | --- | --- |
-| 26.1.2 | NeoForge | 0.0.7 |
+| 26.1.2 | NeoForge | 0.0.8 |
 
-[Release notes](CHANGELOG.md) · [Download JIV 0.0.7 from Eaker Maven](https://maven.eaker.xyz/releases/io/github/eakerzt/jiv-26.1.2-neoforge/0.0.7/jiv-26.1.2-neoforge-0.0.7.jar)
+[Release notes](CHANGELOG.md) · [Download JIV 0.0.8 from Eaker Maven](https://maven.eaker.xyz/releases/io/github/eakerzt/jiv-26.1.2-neoforge/0.0.8/jiv-26.1.2-neoforge-0.0.8.jar)
 
 ## Features
 
 For self-hosted prerelease publishing and dependency configuration, see the [Maven publishing guide](SELF-HOSTED-MAVEN.md) (Chinese).
 
 - **Item browsing and search**: Browse items in a sidebar and filter by name, mod, or tag.
+- **World inspection HUD**: View targeted blocks, fluids, and entities in-world with synced energy, fluid, inventory, and vanilla machine/entity info; press JIV's `R` / `U` keys directly in-world to inspect recipes or uses, pin live panels across GUIs, or extend via `RegisterJivHudProvidersEvent`.
 - **Recipes and uses**: See how to make an item and which recipes use it.
 - **Item and recipe bookmarks**: Save items, fluids, or selected recipe outputs; organize workspaces and subgroups, reorder with live drag previews, and choose substitute ingredients.
 - **Recipe chains and crafting trees**: Calculate material requirements from bookmarked recipes, inspect intermediate steps, and display crafting-medium/category badges.

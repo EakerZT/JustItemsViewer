@@ -5,6 +5,7 @@ import eakerzt.jiv.common.Internal;
 import eakerzt.jiv.common.config.ClientConfigs;
 import eakerzt.jiv.common.config.DebugConfig;
 import eakerzt.jiv.common.config.legacy.LegacyConfigPaths;
+import eakerzt.jiv.hud.client.HudClientConfig;
 import eakerzt.jiv.common.platform.Services;
 import eakerzt.jiv.config.api.Configs;
 import eakerzt.jiv.config.api.IConfigRegistration;
@@ -35,6 +36,10 @@ public final class JivConfigRegistration {
 		DebugConfig.create(debugFileBuilder);
 		debugFileBuilder.setLegacySources(LegacyConfigPaths.get(jivConfigDirectory, profileId, "jiv-debug.ini"));
 		debugFileBuilder.build();
+
+		IConfigSchemaBuilder hudFileBuilder = registration.createClientSchemaBuilder("jiv-hud.ini", "jiv.config.hud");
+		HudClientConfig.create(hudFileBuilder);
+		hudFileBuilder.build();
 
 		IConfigSchemaBuilder modFileBuilder = registration.createClientSchemaBuilder("jiv-mod-id-format.ini", "jiv.config.modIdFormat");
 		var legacyModNameFormatPaths = LegacyConfigPaths.get(jivConfigDirectory, profileId, "jiv-mod-id-format.ini");

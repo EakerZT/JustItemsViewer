@@ -6,6 +6,7 @@ import eakerzt.jiv.common.util.MinecraftLocaleSupplier;
 import eakerzt.jiv.common.util.Translator;
 import eakerzt.jiv.config.neoforge.ConfigNeoForge;
 import eakerzt.jiv.config.gui.neoforge.ConfigGuiNeoForge;
+import eakerzt.jiv.hud.HudProviderRegistry;
 import eakerzt.jiv.neoforge.config.ServerConfig;
 import eakerzt.jiv.neoforge.events.PermanentEventSubscriptions;
 import eakerzt.jiv.neoforge.network.NetworkHandler;
@@ -14,6 +15,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 
@@ -30,8 +32,9 @@ public class JustItemsViewer {
 		ModLoadingContext modLoadingContext = ModLoadingContext.get();
 		IServerConfig serverConfig = ServerConfig.register(modLoadingContext);
 
-		NetworkHandler networkHandler = new NetworkHandler("3", serverConfig);
+		NetworkHandler networkHandler = new NetworkHandler("4", serverConfig);
 		networkHandler.registerPacketHandlers(subscriptions);
+		subscriptions.register(FMLLoadCompleteEvent.class, e -> e.enqueueWork(() -> HudProviderRegistry.getInstance().initialize()));
 
 		eventBus.addListener(false, OnDatapackSyncEvent.class, e -> e.sendRecipes(
 			RecipeType.CRAFTING,

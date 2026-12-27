@@ -2,6 +2,15 @@
 
 [English README](README.md) | [中文 README](README-zh-CN.md)
 
+## 0.0.8 — 2026-12-27
+
+- Add a built-in World Inspection HUD (`eakerzt.jiv.api.hud`): inspect targeted blocks, fluids, and entities with server-synchronized energy, fluid, and inventory views (NeoForge 26.1 Capabilities), vanilla block/entity providers, survival camouflage protection, top-right harvest tool badges, bottom-edge breaking progress lines, and smooth transition animations.
+- 新增内置世界信息 HUD（`eakerzt.jiv.api.hud`）：支持准星查看方块、流体与实体，内置双端同步的通用能量/流体/容器视图（NeoForge 26.1 Capabilities）、原版方块与实体 Provider、生存伪装保护、右上角推荐工具图标与挖掘等级、底部渐入渐出挖掘细线及平滑过渡动画。
+- Reuse JIV's Show Recipe / Show Uses keys (`R` / `U`) directly in-world (including direct fluid recipe lookups), add Pin-in-GUI support, target ID/coordinate copying, F3+H developer debug info, built-in themes (`DARK`, `MINIMAL`, `CLASSIC`), customizable anchor/scale/opacity, inventory item mod-name tooltips, and custom harvest tool icon registration via `RegisterJivHudProvidersEvent`.
+- 世界内直接复用 JIV 原生查看配方／用途快捷键（默认 `R` / `U`，支持流体直查配方）；支持开界面保留 Pin 面板、复制目标 ID／坐标、跟随 F3+H 的开发者调试信息、三套内置主题（`DARK` / `MINIMAL` / `CLASSIC`）、锚点／缩放／透明度配置、背包物品 Tooltip 模组名显示，以及通过 `RegisterJivHudProvidersEvent` 注册自定义挖掘工具图标（如扳手）。
+- Bump JIV network protocol version to `4`.
+- JIV 网络协议版本升级至 `4`。
+
 ## 0.0.7 — 2026-12-27
 
 - Hover over an item or fluid to see a larger preview. Press `Shift + Z` to toggle it or adjust its size and placement in Item Zoom settings.

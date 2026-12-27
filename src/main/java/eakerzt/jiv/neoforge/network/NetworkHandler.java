@@ -20,6 +20,8 @@ import eakerzt.jiv.common.network.packets.PlayToClientPacket;
 import eakerzt.jiv.common.network.packets.PlayToServerPacket;
 import eakerzt.jiv.common.network.packets.legacy.PacketRecipeTransfer;
 import eakerzt.jiv.common.network.packets.legacy.PacketRecipeTransferCounted;
+import eakerzt.jiv.hud.network.PacketHudInspectRequest;
+import eakerzt.jiv.hud.network.PacketHudInspectResponse;
 import eakerzt.jiv.neoforge.events.PermanentEventSubscriptions;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.server.level.ServerPlayer;
@@ -60,7 +62,9 @@ public class NetworkHandler {
 				.playToServer(PacketSetHotbarItemStack.TYPE, PacketSetHotbarItemStack.STREAM_CODEC, wrapServerHandler(PacketSetHotbarItemStack::process))
 				.playToServer(PacketRequestCheatPermission.TYPE, PacketRequestCheatPermission.STREAM_CODEC, wrapServerHandler(PacketRequestCheatPermission::process))
 				.playToClient(PacketCheatPermission.TYPE, PacketCheatPermission.STREAM_CODEC, wrapClientHandler(PacketCheatPermission::process))
-				.playToClient(PacketRecipeTransferResult.TYPE, PacketRecipeTransferResult.STREAM_CODEC, wrapClientHandler(PacketRecipeTransferResult::process));
+				.playToClient(PacketRecipeTransferResult.TYPE, PacketRecipeTransferResult.STREAM_CODEC, wrapClientHandler(PacketRecipeTransferResult::process))
+				.playToServer(PacketHudInspectRequest.TYPE, PacketHudInspectRequest.STREAM_CODEC, wrapServerHandler(PacketHudInspectRequest::process))
+				.playToClient(PacketHudInspectResponse.TYPE, PacketHudInspectResponse.STREAM_CODEC, wrapClientHandler(PacketHudInspectResponse::process));
 		});
 	}
 
