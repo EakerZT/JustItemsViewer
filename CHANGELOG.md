@@ -2,6 +2,11 @@
 
 [English README](README.md) | [中文 README](README-zh-CN.md)
 
+## 0.0.9 — 2026-12-28
+
+- Fix rectangular ingredient overlay avoidance around top-corner exclusions such as vanilla toasts: keep the grid anchored to its configured horizontal alignment and shift downward instead of pushing the entire panel (along with lookup history and the search bar) sideways; hide the overlay if no aligned space remains.
+- 修复矩形布局模式在遇到原版 Toast 等顶角排除区时的避让问题：网格改为始终保持配置的水平贴边对齐并向下让位，不再将整个面板（连带查询历史与搜索框）横向推离边缘；若贴边方向已无可用空间则直接隐藏覆盖层。
+
 ## 0.0.8 — 2026-12-27
 
 - Add a built-in World Inspection HUD (`eakerzt.jiv.api.hud`): inspect targeted blocks, fluids, and entities with server-synchronized energy, fluid, and inventory views (NeoForge 26.1 Capabilities), vanilla block/entity providers, survival camouflage protection, top-right harvest tool badges, bottom-edge breaking progress lines, and smooth transition animations.

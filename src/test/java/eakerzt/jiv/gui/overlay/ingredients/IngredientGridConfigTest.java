@@ -997,12 +997,13 @@ public class IngredientGridConfigTest {
 	@ParameterizedTest
 	@ValueSource(booleans = {false, true})
 	public void rectangularLayoutChoosesMoreSlotsOverMovingBelowStackedExclusions(boolean drawBackground) {
-		// Setup: stacked tabs leave more room beside them than below them.
+		// Setup: stacked tabs on the container side leave more room beside them while staying right-aligned.
 		ImmutableRect2i availableArea = largeAvailableArea();
 		TestGridConfig gridConfig = config()
 			.maxColumns(100)
 			.maxRows(100)
 			.drawBackground(drawBackground)
+			.horizontalAlignment(HorizontalAlignment.RIGHT)
 			.layoutMode(IngredientGridLayoutMode.RECTANGULAR)
 			.navigationVisibility(NavigationVisibility.ENABLED);
 		IngredientGridWithNavigationLayout unobstructedLayout = IngredientGridButtonNavigationLayout.calculate(
@@ -1082,6 +1083,104 @@ public class IngredientGridConfigTest {
 		assertEquals(unobstructedLayout.ingredientGridArea(), obstructedLayout.ingredientGridArea());
 		assertEquals(unobstructedLayout.navigationArea(), obstructedLayout.navigationArea());
 		assertEquals(unobstructedLayout.availableSlotCount() - 1, obstructedLayout.availableSlotCount());
+	}
+
+	@ParameterizedTest
+	@ValueSource(booleans = {false, true})
+	public void rectangularLayoutMovesBelowTopRightToastInsteadOfShiftingLeft(boolean drawBackground) {
+		// Setup: a wide right-aligned overlay has plenty of horizontal room left of a top-right toast.
+		ImmutableRect2i availableArea = new ImmutableRect2i(500, 0, 460, 400);
+		TestGridConfig gridConfig = config()
+			.maxColumns(9)
+			.maxRows(100)
+			.drawBackground(drawBackground)
+			.horizontalAlignment(HorizontalAlignment.RIGHT)
+			.layoutMode(IngredientGridLayoutMode.RECTANGULAR)
+			.navigationVisibility(NavigationVisibility.ENABLED);
+		IngredientGridWithNavigationLayout unobstructedLayout = IngredientGridButtonNavigationLayout.calculate(
+			gridConfig, availableArea, Set.of(), 0
+		);
+		ImmutableRect2i toastArea = new ImmutableRect2i(
+			availableArea.x() + availableArea.width() - 160,
+			0,
+			160,
+			32
+		);
+
+		// Operation: recalculate layout while the top-right toast is visible.
+		IngredientGridWithNavigationLayout obstructedLayout = IngredientGridButtonNavigationLayout.calculate(
+			gridConfig, availableArea, Set.of(toastArea), 0
+		);
+
+		// Assertions: the overlay stays right-aligned and moves below the toast rather than shifting left.
+		assertTrue(obstructedLayout.hasRoom());
+		assertEquals(unobstructedLayout.ingredientGridArea().x(), obstructedLayout.ingredientGridArea().x());
+		assertEquals(unobstructedLayout.ingredientGridArea().width(), obstructedLayout.ingredientGridArea().width());
+		assertTrue(obstructedLayout.navigationArea().y() >= bottom(toastArea));
+		assertFalse(obstructedLayout.navigationArea().intersects(toastArea));
+	}
+
+	@ParameterizedTest
+	@ValueSource(booleans = {false, true})
+	public void rectangularLayoutMovesBelowStackedToastsWithoutShiftingLeft(boolean drawBackground) {
+		// Setup: multiple stacked toasts cover a taller strip at the top-right corner.
+		ImmutableRect2i availableArea = new ImmutableRect2i(500, 0, 460, 400);
+		TestGridConfig gridConfig = config()
+			.maxColumns(9)
+			.maxRows(100)
+			.drawBackground(drawBackground)
+			.horizontalAlignment(HorizontalAlignment.RIGHT)
+			.layoutMode(IngredientGridLayoutMode.RECTANGULAR)
+			.navigationVisibility(NavigationVisibility.ENABLED);
+		IngredientGridWithNavigationLayout unobstructedLayout = IngredientGridButtonNavigationLayout.calculate(
+			gridConfig, availableArea, Set.of(), 0
+		);
+		ImmutableRect2i stackedToastsArea = new ImmutableRect2i(
+			availableArea.x() + availableArea.width() - 160,
+			0,
+			160,
+			96
+		);
+
+		// Operation: recalculate layout with stacked toasts.
+		IngredientGridWithNavigationLayout obstructedLayout = IngredientGridButtonNavigationLayout.calculate(
+			gridConfig, availableArea, Set.of(stackedToastsArea), 0
+		);
+
+		// Assertions: the overlay still stays right-aligned and moves below all stacked toasts.
+		assertTrue(obstructedLayout.hasRoom());
+		assertEquals(unobstructedLayout.ingredientGridArea().x(), obstructedLayout.ingredientGridArea().x());
+		assertEquals(unobstructedLayout.ingredientGridArea().width(), obstructedLayout.ingredientGridArea().width());
+		assertTrue(obstructedLayout.navigationArea().y() >= bottom(stackedToastsArea));
+		assertFalse(obstructedLayout.navigationArea().intersects(stackedToastsArea));
+	}
+
+	@ParameterizedTest
+	@ValueSource(booleans = {false, true})
+	public void rectangularLayoutHasNoRoomWhenRightEdgeExclusionCoversFullHeight(boolean drawBackground) {
+		// Setup: a full-height exclusion along the right edge leaves no room while right-aligned.
+		ImmutableRect2i availableArea = new ImmutableRect2i(500, 0, 460, 400);
+		TestGridConfig gridConfig = config()
+			.maxColumns(9)
+			.maxRows(100)
+			.drawBackground(drawBackground)
+			.horizontalAlignment(HorizontalAlignment.RIGHT)
+			.layoutMode(IngredientGridLayoutMode.RECTANGULAR)
+			.navigationVisibility(NavigationVisibility.ENABLED);
+		ImmutableRect2i fullHeightRightExclusion = new ImmutableRect2i(
+			availableArea.x() + availableArea.width() - 160,
+			0,
+			160,
+			availableArea.height()
+		);
+
+		// Operation: recalculate layout with the full-height right-edge exclusion.
+		IngredientGridWithNavigationLayout obstructedLayout = IngredientGridButtonNavigationLayout.calculate(
+			gridConfig, availableArea, Set.of(fullHeightRightExclusion), 0
+		);
+
+		// Assertions: the overlay hides instead of detaching from the right edge to shift left.
+		assertFalse(obstructedLayout.hasRoom());
 	}
 
 	@Test

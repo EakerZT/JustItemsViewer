@@ -8,9 +8,9 @@ Just Items Viewer (**JIV**) is an item and recipe viewer for **Minecraft 26.1.2 
 
 | Minecraft | Mod Loader | Current Version |
 | --- | --- | --- |
-| 26.1.2 | NeoForge | 0.0.8 |
+| 26.1.2 | NeoForge | 0.0.9 |
 
-[Release notes](CHANGELOG.md) · [Download JIV 0.0.8 from Eaker Maven](https://maven.eaker.xyz/releases/io/github/eakerzt/jiv-26.1.2-neoforge/0.0.8/jiv-26.1.2-neoforge-0.0.8.jar)
+[Release notes](CHANGELOG.md) · [Download JIV 0.0.9 from Eaker Maven](https://maven.eaker.xyz/releases/io/github/eakerzt/jiv-26.1.2-neoforge/0.0.9/jiv-26.1.2-neoforge-0.0.9.jar)
 
 ## Features
 

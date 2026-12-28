@@ -168,7 +168,6 @@ public final class IngredientGridButtonNavigationLayout {
 		int navigationToGridOffset = IngredientGridWithNavigationLayout.NAVIGATION_HEIGHT +
 			IngredientGridWithNavigationLayout.INNER_PADDING +
 			gridPadding;
-		int availableGridRight = availableGridArea.x() + availableGridArea.width();
 		int availableGridBottom = availableGridArea.y() + availableGridArea.height();
 
 		// A clear navigation strip starts or ends at an exclusion edge, so these positions cover
@@ -187,18 +186,8 @@ public final class IngredientGridButtonNavigationLayout {
 		RectangularLayoutCandidate bestCandidate = null;
 		for (int columns = gridConfig.getMinColumns(); columns <= maxColumns; columns++) {
 			int gridWidth = columns * IngredientGridLayout.INGREDIENT_WIDTH;
-			// Keep navigation at the grid's full width and place it immediately beside exclusions.
-			Set<Integer> xPositions = new LinkedHashSet<>();
-			xPositions.add(initialGridArea.x());
-			xPositions.add(availableGridArea.x());
-			xPositions.add(availableGridRight - gridWidth);
-			xPositions.add(
-				availableGridArea.x() + gridConfig.horizontalAlignment().get().getXPos(availableGridArea.width(), gridWidth)
-			);
-			for (ImmutableRect2i exclusionArea : guiExclusionAreas) {
-				xPositions.add(exclusionArea.x() + exclusionArea.width() + gridPadding);
-				xPositions.add(exclusionArea.x() - gridWidth - gridPadding);
-			}
+			// Keep the grid anchored to its configured horizontal alignment instead of shifting away from the screen edge.
+			int gridX = availableGridArea.x() + gridConfig.horizontalAlignment().get().getXPos(availableGridArea.width(), gridWidth);
 
 			for (int gridY : yPositions) {
 				int availableHeight = availableGridBottom - gridY;
@@ -208,27 +197,25 @@ public final class IngredientGridButtonNavigationLayout {
 				}
 
 				int gridHeight = rows * IngredientGridLayout.INGREDIENT_HEIGHT;
-				for (int gridX : xPositions) {
-					ImmutableRect2i ingredientGridArea = new ImmutableRect2i(gridX, gridY, gridWidth, gridHeight);
-					if (!contains(availableGridArea, ingredientGridArea)) {
-						continue;
-					}
+				ImmutableRect2i ingredientGridArea = new ImmutableRect2i(gridX, gridY, gridWidth, gridHeight);
+				if (!contains(availableGridArea, ingredientGridArea)) {
+					continue;
+				}
 
-					IngredientGridWithNavigationLayout layout = createRectangularLayout(
-						gridConfig,
-						ingredientGridArea,
-						guiExclusionAreas
-					);
-					if (!layout.hasRoom()) {
-						continue;
-					}
+				IngredientGridWithNavigationLayout layout = createRectangularLayout(
+					gridConfig,
+					ingredientGridArea,
+					guiExclusionAreas
+				);
+				if (!layout.hasRoom()) {
+					continue;
+				}
 
-					int displacement = Math.abs(ingredientGridArea.x() - initialGridArea.x()) +
-						Math.abs(ingredientGridArea.y() - initialGridArea.y());
-					RectangularLayoutCandidate candidate = new RectangularLayoutCandidate(layout, displacement);
-					if (candidate.isBetterThan(bestCandidate)) {
-						bestCandidate = candidate;
-					}
+				int displacement = Math.abs(ingredientGridArea.x() - initialGridArea.x()) +
+					Math.abs(ingredientGridArea.y() - initialGridArea.y());
+				RectangularLayoutCandidate candidate = new RectangularLayoutCandidate(layout, displacement);
+				if (candidate.isBetterThan(bestCandidate)) {
+					bestCandidate = candidate;
 				}
 			}
 		}
