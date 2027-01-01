@@ -2,6 +2,7 @@ package eakerzt.jiv.hud;
 
 import eakerzt.jiv.api.hud.HudElement;
 import net.minecraft.network.chat.Component;
+import net.neoforged.neoforge.fluids.FluidStack;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -41,5 +42,19 @@ class HudElementTest {
 		HudElement.Row row = assertInstanceOf(HudElement.Row.class, elements.get(2));
 		assertEquals(3, row.children().size());
 		assertInstanceOf(HudElement.ProgressArrow.class, row.children().get(1));
+	}
+
+	@Test
+	void hudBuilderConstructsFluidIconElements() {
+		HudBuilder builder = new HudBuilder();
+		builder.fluid(FluidStack.EMPTY)
+			.fluid(FluidStack.EMPTY, 12)
+			.smallFluid(FluidStack.EMPTY);
+
+		List<HudElement> elements = builder.build();
+		assertEquals(3, elements.size());
+		assertEquals(16, assertInstanceOf(HudElement.Fluid.class, elements.get(0)).size());
+		assertEquals(12, assertInstanceOf(HudElement.Fluid.class, elements.get(1)).size());
+		assertEquals(10, assertInstanceOf(HudElement.Fluid.class, elements.get(2)).size());
 	}
 }

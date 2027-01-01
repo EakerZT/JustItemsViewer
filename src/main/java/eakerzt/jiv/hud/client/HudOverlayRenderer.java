@@ -582,6 +582,8 @@ public final class HudOverlayRenderer {
 				new Size(font.width(text), font.lineHeight);
 			case HudElement.Item(ItemStack stack, boolean showCount, int size) ->
 				new Size(size, size);
+			case HudElement.Fluid(FluidStack fluid, int size) ->
+				new Size(size, size);
 			case HudElement.ItemGrid(var items, int maxColumns, int maxRows, int extraCount) -> {
 				if (items.isEmpty()) {
 					yield new Size(0, 0);
@@ -684,6 +686,11 @@ public final class HudOverlayRenderer {
 					renderScaledItem(graphics, font, stack, x, y, size, showCount, showHideAlpha);
 				}
 			}
+			case HudElement.Fluid(FluidStack fluid, int size) -> {
+				if (!fluid.isEmpty() && size > 0) {
+					renderFluidFill(graphics, fluid, x, y, size, size, visibilityAlpha);
+				}
+			}
 			case HudElement.ItemGrid(var items, int maxColumns, int maxRows, int extraCount) -> {
 				int cols = Math.min(Math.max(1, maxColumns), Math.max(1, items.size()));
 				int maxCells = cols * Math.max(1, maxRows);
@@ -744,7 +751,7 @@ public final class HudOverlayRenderer {
 				float displayRatio = smoothBarProgress(ratio, delta, true);
 				int fillW = Math.round(displayRatio * innerW);
 				if (fillW > 0 && innerH > 0 && !fluid.isEmpty()) {
-					renderFluidFill(graphics, fluid, x + 1, y + 1, fillW, innerH);
+					renderFluidFill(graphics, fluid, x + 1, y + 1, fillW, innerH, visibilityAlpha);
 				}
 				if (label != null) {
 					int textY = y + (barH - font.lineHeight) / 2 + 1;
@@ -808,7 +815,7 @@ public final class HudOverlayRenderer {
 		}
 	}
 
-	private static void renderFluidFill(GuiGraphicsExtractor graphics, FluidStack fluid, int x, int y, int width, int height) {
+	private static void renderFluidFill(GuiGraphicsExtractor graphics, FluidStack fluid, int x, int y, int width, int height, float alpha) {
 		var fluidHelper = Services.PLATFORM.getFluidHelper();
 		@SuppressWarnings("unchecked")
 		Optional<TextureAtlasSprite> spriteOpt = ((eakerzt.jiv.common.platform.IPlatformFluidHelperInternal<FluidStack>) fluidHelper)
@@ -816,12 +823,12 @@ public final class HudOverlayRenderer {
 		@SuppressWarnings("unchecked")
 		int tint = ((eakerzt.jiv.common.platform.IPlatformFluidHelperInternal<FluidStack>) fluidHelper)
 			.getColorTint(fluid);
+		int color = applyAlpha(ARGB.opaque(tint), alpha);
 		if (spriteOpt.isPresent()) {
 			TextureAtlasSprite sprite = spriteOpt.get();
-			int color = ARGB.opaque(tint);
 			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, width, height, color);
 		} else {
-			graphics.fill(x, y, x + width, y + height, ARGB.opaque(tint));
+			graphics.fill(x, y, x + width, y + height, color);
 		}
 	}
 

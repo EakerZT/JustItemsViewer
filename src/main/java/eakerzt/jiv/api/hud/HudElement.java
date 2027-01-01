@@ -29,6 +29,7 @@ public sealed interface HudElement {
 	int KIND_DIVIDER = 9;
 	int KIND_HEALTH = 10;
 	int KIND_ARMOR = 11;
+	int KIND_FLUID = 12;
 
 	enum BarKind {
 		GENERIC,
@@ -66,6 +67,12 @@ public sealed interface HudElement {
 		int backgroundColor,
 		BarKind kind
 	) implements HudElement {
+	}
+
+	record Fluid(FluidStack fluid, int size) implements HudElement {
+		public Fluid(FluidStack fluid) {
+			this(fluid, 16);
+		}
 	}
 
 	record FluidBar(
@@ -174,6 +181,10 @@ public sealed interface HudElement {
 				case KIND_DIVIDER -> new Divider(buf.readInt());
 				case KIND_HEALTH -> new Health(buf.readFloat(), buf.readFloat(), buf.readFloat());
 				case KIND_ARMOR -> new Armor(buf.readVarInt());
+				case KIND_FLUID -> new Fluid(
+					FluidStack.OPTIONAL_STREAM_CODEC.decode(buf),
+					buf.readVarInt()
+				);
 				default -> new Spacer(0, 0);
 			};
 		}
@@ -262,6 +273,11 @@ public sealed interface HudElement {
 				case Armor(int armor) -> {
 					buf.writeVarInt(KIND_ARMOR);
 					buf.writeVarInt(armor);
+				}
+				case Fluid(FluidStack fluid, int size) -> {
+					buf.writeVarInt(KIND_FLUID);
+					FluidStack.OPTIONAL_STREAM_CODEC.encode(buf, fluid);
+					buf.writeVarInt(size);
 				}
 			}
 		}

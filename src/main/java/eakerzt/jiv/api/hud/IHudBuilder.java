@@ -59,6 +59,18 @@ public interface IHudBuilder {
 		return add(new HudElement.ProgressBar(ratio, label, 0, 0, HudElement.BarKind.ENERGY));
 	}
 
+	default IHudBuilder fluid(FluidStack fluid) {
+		return add(new HudElement.Fluid(fluid));
+	}
+
+	default IHudBuilder fluid(FluidStack fluid, int size) {
+		return add(new HudElement.Fluid(fluid, size));
+	}
+
+	default IHudBuilder smallFluid(FluidStack fluid) {
+		return add(new HudElement.Fluid(fluid, 10));
+	}
+
 	default IHudBuilder fluidBar(FluidStack fluid, long amount, long capacity) {
 		return add(new HudElement.FluidBar(fluid, amount, capacity, null));
 	}

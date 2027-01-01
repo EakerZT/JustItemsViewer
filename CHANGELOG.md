@@ -2,6 +2,11 @@
 
 [English README](README.md) | [中文 README](README-zh-CN.md)
 
+## 0.0.10 — 2027-01-01
+
+- Add `HudElement.Fluid` and `IHudBuilder.fluid(...)` / `smallFluid(...)` to render borderless fluid icons in the World Inspection HUD, and apply HUD visibility alpha consistently when rendering fluid fills.
+- 为世界信息 HUD 新增 `HudElement.Fluid` 及 `IHudBuilder.fluid(...)` / `smallFluid(...)`，支持无边框流体图标渲染，并统一将 HUD 显隐透明度应用到流体填充绘制。
+
 ## 0.0.9 — 2026-12-28
 
 - Fix rectangular ingredient overlay avoidance around top-corner exclusions such as vanilla toasts: keep the grid anchored to its configured horizontal alignment and shift downward instead of pushing the entire panel (along with lookup history and the search bar) sideways; hide the overlay if no aligned space remains.

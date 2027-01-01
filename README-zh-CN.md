@@ -8,9 +8,9 @@ Just Items Viewer（**JIV**）是一款面向 **Minecraft 26.1.2 / NeoForge** �
 
 | Minecraft | 模组加载器 | 当前版本 |
 | --- | --- | --- |
-| 26.1.2 | NeoForge | 0.0.9 |
+| 26.1.2 | NeoForge | 0.0.10 |
 
-[更新说明](CHANGELOG.md) · [从 Eaker Maven 下载 JIV 0.0.9](https://maven.eaker.xyz/releases/io/github/eakerzt/jiv-26.1.2-neoforge/0.0.9/jiv-26.1.2-neoforge-0.0.9.jar)
+[更新说明](CHANGELOG.md) · [从 Eaker Maven 下载 JIV 0.0.10](https://maven.eaker.xyz/releases/io/github/eakerzt/jiv-26.1.2-neoforge/0.0.10/jiv-26.1.2-neoforge-0.0.10.jar)
 
 ## 功能
 
